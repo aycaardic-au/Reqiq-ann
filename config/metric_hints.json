@@ -1,5 +1,5 @@
 {
-  "source": "2026_Requirement_Metrics_Scorable_v6.4.18_TR_Added.xlsx / Metrics_ENG_TR",
+  "source": "6_metrics_for_web_tool.xlsx / Metrics_ENG_TR",
   "metrics": [
     {
       "id": "M_IND_01",
@@ -7,13 +7,11 @@
       "rules": {
         "en": [
           "The requirement shall specify what the system shall do, not how it is to be implemented or designed, unless there is a documented justification for restricting the available solutions.",
-          "The requirement shall not prescribe a specific implementation technology, product brand-name, or hardware component unless there is a documented justification for restricting the available solutions.",
-          "The requirement shall be stated at the proper level of abstraction for the specific system or system element addressed."
+          "The requirement shall not prescribe a specific implementation technology, product brand-name, or hardware component unless there is a documented justification for restricting the available solutions."
         ],
         "tr": [
           "Gereksinim, olası çözümleri sınırlandırmak için dokümante edilmiş bir gerekçe bulunmadıkça, sistemin nasıl gerçekleştirileceğini veya tasarlanacağını değil, ne yapması gerektiğini belirtmelidir.",
-          "Gereksinim, olası çözümleri sınırlandırmak için dokümante edilmiş bir gerekçe bulunmadıkça, belirli bir gerçekleştirim teknolojisini, ürün markasını veya donanım bileşenini şart koşmamalıdır.",
-          "Gereksinim, ilgili sistem veya sistem öğesi için uygun soyutlama düzeyinde ifade edilmelidir."
+          "Gereksinim, olası çözümleri sınırlandırmak için dokümante edilmiş bir gerekçe bulunmadıkça, belirli bir gerçekleştirim teknolojisini, ürün markasını veya donanım bileşenini şart koşmamalıdır."
         ]
       },
       "bad": {
@@ -52,8 +50,8 @@
           "Topic 2 (Track ranking):\n0 - Fixes the algorithm (bubble sort) and the programming language (C++), excluding other solutions that could meet the need.\n1 - Outcome is clear; a limited implementation choice (standard sorting library) is imposed."
         ],
         "tr": [
-          "Konu 1 (Bileşen durumu gösterimi):\n0 - Gösterge paneli düzenini, renklerini ve kaydırma çubuklarını sabitliyor; bu ayrıntılı tasarım, ihtiyacı karşılayabilecek diğer çözümleri dışlıyor (çapa 0).\n1 - Sonuç açık; sınırlı bir arayüz teknolojisi tercihi (web tabanlı gösterge paneli) dayatılıyor (çapa 1).",
-          "Konu 2 (İz sıralama):\n0 - Algoritmayı (kabarcık sıralama) ve programlama dilini (C++) sabitliyor; ihtiyacı karşılayabilecek diğer çözümleri dışlıyor (çapa 0).\n1 - Sonuç açık; sınırlı bir gerçekleştirim tercihi (standart sıralama kütüphanesi) dayatılıyor (çapa 1)."
+          "Konu 1 (Bileşen durumu gösterimi):\n0 - Gösterge paneli düzenini, renklerini ve kaydırma çubuklarını sabitliyor; bu ayrıntılı tasarım, ihtiyacı karşılayabilecek diğer çözümleri dışlıyor.\n1 - Sonuç açık; sınırlı bir arayüz teknolojisi tercihi (web tabanlı gösterge paneli) dayatılıyor.",
+          "Konu 2 (İz sıralama):\n0 - Algoritmayı (kabarcık sıralama) ve programlama dilini (C++) sabitliyor; ihtiyacı karşılayabilecek diğer çözümleri dışlıyor.\n1 - Sonuç açık; sınırlı bir gerçekleştirim tercihi (standart sıralama kütüphanesi) dayatılıyor."
         ]
       }
     },
@@ -62,30 +60,28 @@
       "name_en": "Unambiguous",
       "rules": {
         "en": [
-          "The requirement shall be formulated such that it can be interpreted in only one way by all readers.",
+          "The requirement shall be written so that all intended readers understand it in the same way.",
           "Qualitative, subjective, or vague words without clear definitions or limits (e.g., 'fast', 'user-friendly', 'easy-to-use', 'cost-effective', 'robust', 'adequate', 'suitable', 'optimal', 'minimal', 'reliable', 'higher quality', 'better than', 'flexible', 'easy', 'safe', 'usable', 'portable', 'light-weight', 'small', 'large', 'best', 'most', 'quickly', 'easily', 'clearly') and weak quantifiers implying unspecified quantities (e.g., 'several', 'various', 'numerous', 'a number of', 'a lot of', 'nearly', 'sufficient') shall not make the requirement unclear in its context.",
           "Pronouns with unclear referents (e.g., 'it', 'this', 'that', 'these', 'the other') and open-ended clauses (e.g., 'including but not limited to', 'provide support', 'as a minimum', 'etc.', 'and so on') shall not make the requirement unclear in its context.",
-          "Superfluous infinitives that make the requirement unclear (e.g., 'to be able to', 'to be capable of', 'to be designed to') should not be used.",
-          "Escape clauses that allow evasion of fulfillment (e.g., 'if possible', 'as appropriate', 'where applicable', 'to the extent possible', 'as required') should not be used.",
+          "Superfluous infinitives that make the requirement unclear (e.g., 'to be able to', 'to be capable of', 'to be designed to') shall not be used.",
+          "Escape clauses that allow evasion of fulfillment (e.g., 'if possible', 'as appropriate', 'where applicable', 'to the extent possible', 'as required') shall not be used.",
           "The oblique symbol ('/') shall not be used to indicate logical alternatives.",
           "Double negative constructions (e.g., 'shall not allow unless', 'shall not without') that make the meaning unclear are prohibited.",
           "Universal quantifiers (e.g., 'all', 'always', 'never', 'none', 'every', '100%') shall not make the requirement unclear in its context.",
           "Temporal expressions (e.g., 'eventually', 'soon', 'before long', 'as soon as possible') shall not make the requirement unclear in its context.",
-          "Adverbs and adjectives (e.g., 'almost always', 'significant') and logical connectives (e.g., 'or', 'and/or') shall not make the requirement unclear in its context.",
-          "Each reference shall unambiguously identify the referenced document by name, by a reference-list label (e.g., [1]), or both, and the applicable part (e.g., section, message) when the document does not apply in full. Applicable edition, date, and publishing organization belong in the reference list."
+          "Adverbs and adjectives (e.g., 'almost always', 'significant') and logical connectives (e.g., 'or', 'and/or') shall not make the requirement unclear in its context."
         ],
         "tr": [
-          "Gereksinim, bütün okuyucuların yalnızca tek bir şekilde anlayabileceği biçimde yazılmalıdır.",
+          "Gereksinim, hedeflenen tüm okuyucular tarafından aynı şekilde anlaşılacak biçimde yazılmalıdır.",
           "Açık tanımı veya sınırı olmayan nitel, öznel ya da belirsiz sözcükler (ör. \"hızlı\", \"kullanıcı dostu\", \"kullanımı kolay\", \"maliyet açısından verimli\", \"sağlam\", \"yeterli\", \"uygun\", \"en uygun\", \"asgari düzeyde\", \"güvenilir\", \"daha yüksek kaliteli\", \"daha iyi\", \"esnek\", \"kolay\", \"güvenli\", \"kullanılabilir\", \"taşınabilir\", \"hafif\", \"küçük\", \"büyük\", \"en iyi\", \"en çok\", \"hızlıca\", \"kolayca\", \"açıkça\") ve belirsiz miktar belirten ifadeler (ör. \"birkaç\", \"çeşitli\", \"çok sayıda\", \"birtakım\", \"çok fazla\", \"neredeyse\", \"yeterince\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
           "Gönderme yaptığı öğe açıkça belirlenemeyen zamirler (ör. \"o\", \"bu\", \"şu\", \"bunlar\", \"diğeri\") ve açık uçlu ifadeler (ör. \"bunlarla sınırlı olmamak üzere\", \"destek sağlamak\", \"en azından\", \"vb.\", \"ve benzerleri\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
-          "Gereksinimi belirsizleştiren gereksiz yeterlilik ifadelerinin (ör. \"yapabilecek durumda olmak\", \"yapabilme yeteneğine sahip olmak\", \"yapmak üzere tasarlanmış olmak\") kullanılmaması önerilir.",
-          "Gereksinimin yerine getirilmesinden kaçınmaya olanak veren ifadelerin (ör. \"mümkünse\", \"uygun olduğu şekilde\", \"geçerli olduğu durumlarda\", \"mümkün olduğu ölçüde\", \"gerektiğinde\") kullanılmaması önerilir.",
+          "Gereksinimi belirsizleştiren gereksiz yeterlilik ifadeleri (ör. \"yapabilecek durumda olmak\", \"yapabilme yeteneğine sahip olmak\", \"yapmak üzere tasarlanmış olmak\") kullanılmamalıdır.",
+          "Gereksinimin yerine getirilmesinden kaçınmaya olanak veren ifadeler (ör. \"mümkünse\", \"uygun olduğu şekilde\", \"geçerli olduğu durumlarda\", \"mümkün olduğu ölçüde\", \"gerektiğinde\") kullanılmamalıdır.",
           "Eğik çizgi (\"/\"), mantıksal alternatifleri göstermek için kullanılmamalıdır.",
           "Anlamı belirsizleştiren çift olumsuzluk yapıları (ör. \"engellememezlik etmemelidir\", \"gönderilmemesini önlememelidir\") yasaktır.",
           "Evrensel niceleyiciler (ör. \"tüm\", \"her zaman\", \"asla\", \"hiçbiri\", \"her\", \"%100\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
           "Zamana ilişkin ifadeler (ör. \"eninde sonunda\", \"yakında\", \"çok geçmeden\", \"mümkün olan en kısa sürede\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
-          "Zarf ve sıfatlar (ör. \"neredeyse her zaman\", \"önemli\") ile mantıksal bağlaçlar (ör. \"veya\", \"ve/veya\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
-          "Her atıf, ilgili dokümanı adıyla, referans listesi etiketiyle (ör. [1]) ya da her ikisiyle açık biçimde tanımlamalı; dokümanın tamamı geçerli değilse geçerli kısmı (ör. bölüm, mesaj) belirtmelidir. Geçerli sürüm, yayın tarihi ve yayımlayan kuruluş referans listesinde yer alır."
+          "Zarf ve sıfatlar (ör. \"neredeyse her zaman\", \"önemli\") ile mantıksal bağlaçlar (ör. \"veya\", \"ve/veya\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir."
         ]
       },
       "bad": {
@@ -124,8 +120,8 @@
           "Topic 2 (Target tracking capacity):\n0 - 'several' is an undefined quantity in the main obligation.\n1 - The main quantity ('at least 50') is clear; 'reasonable accuracy' is a vague secondary attribute."
         ],
         "tr": [
-          "Konu 1 (Sipariş kimliği ataması):\n0 - 'hızlıca' tanımsız; ana zamanlama yükümlülüğü birden fazla yoruma açık (çapa 0).\n1 - 2 saniyelik zamanlama açık; ikincil nitelik ('uygun numaralandırma şeması') muğlak (çapa 1).",
-          "Konu 2 (Hedef izleme kapasitesi):\n0 - 'birkaç' ana yükümlülükte yer alan tanımsız bir nicelik (çapa 0).\n1 - Ana nicelik ('en az 50') açık; 'makul doğruluk' muğlak bir ikincil nitelik (çapa 1)."
+          "Konu 1 (Sipariş kimliği ataması):\n0 - 'hızlıca' tanımsız; ana zamanlama yükümlülüğü birden fazla yoruma açık.\n1 - 2 saniyelik zamanlama açık; ikincil nitelik ('uygun numaralandırma şeması') muğlak.",
+          "Konu 2 (Hedef izleme kapasitesi):\n0 - 'birkaç' ana yükümlülükte yer alan tanımsız bir nicelik.\n1 - Ana nicelik ('en az 50') açık; 'makul doğruluk' muğlak bir ikincil nitelik."
         ]
       }
     },
@@ -135,21 +131,15 @@
       "rules": {
         "en": [
           "The requirement or referenced document shall provide the information needed for implementation, including applicable inputs, outputs, conditions, operational states, and environmental boundaries.",
-          "Each performance constraint shall specify its associated function in the requirement text or in a referenced document.",
           "The requirement shall not contain unresolved 'To Be Determined' (TBD), 'To Be Resolved' (TBR), 'To Be Confirmed' (TBC), or equivalent placeholder markers.",
           "Each condition or qualification and the logical relationship between multiple conditions shall be stated explicitly.",
-          "When a requirement applies to multiple system or product elements, it shall identify each covered element, either by listing the elements explicitly or by referencing a uniquely identified document or definition that specifies them.",
-          "Supporting models, diagrams, or Interface Control Documents (ICDs) shall be referenced, with their applicable scope, where necessary to describe complex behavior.",
-          "The requirement shall not rely on a heading to supply information essential to understanding the requirement statement."
+          "When a requirement applies to multiple system or product elements, it shall identify each covered element, either by listing the elements explicitly or by referencing a uniquely identified document or definition that specifies them."
         ],
         "tr": [
           "Gereksinim veya atıf yapılan doküman, ilgili girdiler, çıktılar, koşullar, çalışma durumları ve çevresel sınırlar dâhil olmak üzere gerçekleştirim için gereken bilgileri sağlamalıdır.",
-          "Her performans kısıtı, ilişkili olduğu işlevi gereksinim metninde veya atıf yapılan bir dokümanda belirtmelidir.",
           "Gereksinim, çözümlenmemiş DSB veya TBD (Daha Sonra Belirlenecek / To Be Determined), DSÇ veya TBR (Daha Sonra Çözümlenecek / To Be Resolved), DST veya TBC (Daha Sonra Teyit Edilecek / To Be Confirmed) veya eşdeğer yer tutucu ifadeler içermemelidir.",
           "Her koşul veya sınırlayıcı ifade ile birden fazla koşul arasındaki mantıksal ilişki açıkça belirtilmelidir.",
-          "Bir gereksinim birden fazla sistem veya ürün öğesi için geçerliyse, gereksinimin hangi öğeler için geçerli olduğu açıkça listelenerek veya bu öğeleri tanımlayan benzersiz kimliği olan bir dokümana ya da tanıma atıf yapılarak belirtilmelidir.",
-          "Karmaşık davranışların açıklanması için gerekli olduğunda destekleyici modellere, diyagramlara veya Arayüz Kontrol Dokümanlarına (Interface Control Documents, ICDs), geçerli kapsamlarıyla birlikte atıf yapılmalıdır.",
-          "Gereksinim ifadesinin anlaşılması için zorunlu olan bilgiler başlıktan sağlanmamalıdır."
+          "Bir gereksinim birden fazla sistem veya ürün öğesi için geçerliyse, gereksinimin hangi öğeler için geçerli olduğu açıkça listelenerek veya bu öğeleri tanımlayan benzersiz kimliği olan bir dokümana ya da tanıma atıf yapılarak belirtilmelidir."
         ]
       },
       "bad": {
@@ -164,21 +154,21 @@
       },
       "partial": {
         "en": [
-          "The system shall transmit the daily status report specified in Report Specification RS-01 [1] to the control station after the operator requests report transmission.",
+          "The system shall transmit the daily status report specified in Report Template RT-01 [1] to the control station after the operator requests report transmission.",
           "The monitoring system shall display the connection status of applicable sensors."
         ],
         "tr": [
-          "Operatör rapor iletimini istediğinde sistem, Rapor Spesifikasyonu RS-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
+          "Operatör rapor iletimini istediğinde sistem, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
           "İzleme sistemi, ilgili sensörlerin bağlantı durumunu göstermelidir."
         ]
       },
       "good": {
         "en": [
-          "The system shall transmit the daily status report specified in Report Specification RS-01 [1] to the control station within 5 seconds after the operator requests report transmission.",
+          "The system shall transmit the daily status report specified in Report Template RT-01 [1] to the control station within 5 seconds after the operator requests report transmission.",
           "The monitoring system shall display the connection status of the sensors listed in Sensor List SL-01 [1]."
         ],
         "tr": [
-          "Operatör rapor iletimini istediğinde sistem, Rapor Spesifikasyonu RS-01 [1]'de belirtilen günlük durum raporunu istekten sonraki 5 saniye içinde kontrol istasyonuna iletmelidir.",
+          "Operatör rapor iletimini istediğinde sistem, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu istekten sonraki 5 saniye içinde kontrol istasyonuna iletmelidir.",
           "İzleme sistemi, Sensör Listesi SL-01 [1]'de listelenen sensörlerin bağlantı durumunu göstermelidir."
         ]
       },
@@ -188,8 +178,8 @@
           "Topic 2 (Sensor connection status):\n0 - 'the relevant connection status ... as needed' states neither whose connection status nor when it is displayed, so the demanded behavior cannot be determined.\n1 - The behavior is known; 'applicable sensors' does not identify which sensors are covered."
         ],
         "tr": [
-          "Konu 1 (Günlük durum raporu iletimi):\n0 - 'gerektiği gibi işlemek' hangi davranışın istendiğini belirlemiyor; temel davranış belirlenemiyor (çapa 0).\n1 - Davranış (raporu iletmek) belirlenmiş; zamanlama değeri eksik (çapa 1).",
-          "Konu 2 (Sensör bağlantı durumu):\n0 - 'ilgili bağlantı durumu ... gerektiği gibi' ifadesi ne hangi öğelerin bağlantı durumunu ne de ne zaman gösterileceğini belirtiyor; talep edilen davranış belirlenemiyor (çapa 0).\n1 - Davranış biliniyor; 'ilgili sensörler' hangi sensörlerin kapsandığını belirtmiyor (çapa 1)."
+          "Konu 1 (Günlük durum raporu iletimi):\n0 - 'gerektiği gibi işlemek' hangi davranışın istendiğini belirlemiyor; temel davranış belirlenemiyor.\n1 - Davranış (raporu iletmek) belirlenmiş; zamanlama değeri eksik.",
+          "Konu 2 (Sensör bağlantı durumu):\n0 - 'ilgili bağlantı durumu ... gerektiği gibi' ifadesi ne hangi öğelerin bağlantı durumunu ne de ne zaman gösterileceğini belirtiyor; talep edilen davranış belirlenemiyor.\n1 - Davranış biliniyor; 'ilgili sensörler' hangi sensörlerin kapsandığını belirtmiyor."
         ]
       }
     },
@@ -199,13 +189,13 @@
       "rules": {
         "en": [
           "The requirement shall express exactly one discrete function, capability, characteristic, or constraint. Verbs within conditions, triggers, or qualifications shall not by themselves constitute singularity defects.",
-          "Coordinating conjunctions ('and', 'or', 'and/or', 'as well as') shall not be used to join multiple distinct functional actions in one requirement; each independent action shall be stated as a separate requirement. Compound proper nouns, domain terminology, or standardized interface labels (e.g., 'Park and Ride', 'Command and Control') are recognized as nominal entities and shall not be treated as grammatical combinator defects.",
+          "Coordinating conjunctions ('and', 'or', 'and/or', 'as well as') shall not be used to join multiple distinct functional actions in one requirement; each independent action shall be stated as a separate requirement. Compound proper nouns, domain terminology, or standardized interface labels (e.g., 'Park and Ride', 'Command and Control') are recognized as nominal entities and shall not be treated as singularity defects.",
           "Additional functionalities shall not be embedded within enumerated subclauses; each shall be stated as a separate requirement.",
           "Parentheses and brackets shall not inject additional functionalities. Parenthetical information that adds no independent requirement is not a singularity defect."
         ],
         "tr": [
           "Gereksinim, tam olarak tek bir bağımsız işlevi, yeteneği, özelliği veya kısıtı ifade etmelidir. Koşul, tetikleyici veya sınırlayıcı ifadelerdeki fiiller tek başına tekillik kusuru sayılmamalıdır.",
-          "Bağlaçlar (\"ve\", \"veya\", \"ve/veya\", \"ile\", \"hem … hem de\", \"yanı sıra\") ve zarf-fiil ekleri (\"-ıp/-ip\", \"-arak/-erek\") bir gereksinimde birbirinden farklı birden fazla işlevsel eylemi birleştirmek için kullanılmamalıdır. Her bağımsız eylem ayrı bir gereksinim olarak belirtilmelidir. Birleşik özel isimler, alan terminolojisi veya standartlaştırılmış arayüz etiketleri (ör. \"Park Et ve Devam Et\", \"Komuta ve Kontrol\") ad öbeği olarak kabul edilir; yalnızca bağlaç içerdiği için birleştirme kusuru sayılmamalıdır.",
+          "Bağlaçlar (\"ve\", \"veya\", \"ve/veya\", \"ile\", \"hem … hem de\", \"yanı sıra\") ve zarf-fiil ekleri (\"-ıp/-ip\", \"-arak/-erek\") bir gereksinimde birbirinden farklı birden fazla işlevsel eylemi birleştirmek için kullanılmamalıdır. Her bağımsız eylem ayrı bir gereksinim olarak belirtilmelidir. Birleşik özel isimler, alan terminolojisi veya standartlaştırılmış arayüz etiketleri (ör. \"Park Et ve Devam Et\", \"Komuta ve Kontrol\") ad öbeği olarak kabul edilir; yalnızca bağlaç içerdiği için tekillik kusuru sayılmamalıdır.",
           "Ek işlevler, numaralandırılmış alt maddelere yerleştirilmemeli; her biri ayrı bir gereksinim olarak belirtilmelidir.",
           "Parantezler ve köşeli ayraçlar ek işlevler getirmemelidir. Bağımsız bir gereksinim oluşturmayan parantez içi bilgi tekillik kusuru değildir."
         ]
@@ -213,11 +203,11 @@
       "bad": {
         "en": [
           "When smoke is detected, the system shall activate the audible alarm, display the evacuation route, and record the event.",
-          "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1], log each status change, and, on the first day of each month, generate the monthly maintenance report specified in Report Specification RS-02 [2]."
+          "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1], log each status change, and, on the first day of each month, generate the monthly maintenance report specified in Report Template RT-02 [2]."
         ],
         "tr": [
           "Duman algılandığında sistem, sesli alarmı etkinleştirmeli, tahliye güzergâhını göstermeli ve olayı kaydetmelidir.",
-          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipman kaleminin güncel durumunu göstermeli, her durum değişikliğini kaydetmeli ve Rapor Spesifikasyonu RS-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
+          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermeli, her durum değişikliğini kaydetmeli ve Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
         ]
       },
       "partial": {
@@ -227,17 +217,17 @@
         ],
         "tr": [
           "Duman algılandığında sistem, sesli alarmı etkinleştirmeli ve olayı kaydetmelidir.",
-          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipman kaleminin güncel durumunu göstermeli ve her durum değişikliğini kaydetmelidir."
+          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermeli ve her durum değişikliğini kaydetmelidir."
         ]
       },
       "good": {
         "en": [
           "1.1. When smoke is detected, the system shall activate the audible alarm.\n1.2. When smoke is detected, the system shall display the evacuation route.\n1.3. When smoke is detected, the system shall record the event.",
-          "2.1. The system shall display the current status of each equipment item listed in Equipment List EL-01 [1].\n2.2. The system shall log each status change of each equipment item listed in Equipment List EL-01 [1].\n2.3. On the first day of each month, the system shall generate the monthly maintenance report specified in Report Specification RS-02 [2]."
+          "2.1. The system shall display the current status of each equipment item listed in Equipment List EL-01 [1].\n2.2. The system shall log each status change of each equipment item listed in Equipment List EL-01 [1].\n2.3. On the first day of each month, the system shall generate the monthly maintenance report specified in Report Template RT-02 [2]."
         ],
         "tr": [
           "1.1. Duman algılandığında sistem, sesli alarmı etkinleştirmelidir.\n1.2. Duman algılandığında sistem, tahliye güzergâhını göstermelidir.\n1.3. Duman algılandığında sistem, olayı kaydetmelidir.",
-          "2.1. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipman kaleminin güncel durumunu göstermelidir.\n2.2. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipman kaleminin her durum değişikliğini kaydetmelidir.\n2.3. Sistem, Rapor Spesifikasyonu RS-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
+          "2.1. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermelidir.\n2.2. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın her durum değişikliğini kaydetmelidir.\n2.3. Sistem, Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
         ]
       },
       "rationale": {
@@ -246,8 +236,8 @@
           "Topic 2 (Equipment status display):\n0 - Generating the monthly maintenance report is a core function independent of the status display, with its own trigger and output.\n1 - One core function (status display) with an attached, separable secondary function (change logging)."
         ],
         "tr": [
-          "Konu 1 (Duman alarmı yanıtı):\n0 - Tahliye güzergâhını göstermek ikinci bir temel işlev; uyarıdan farklı bir işletimsel amaca (tahliyeye yön verme) hizmet ediyor ve alarm etkinleştirmenin parçası değil; olay kaydı yalnızca alarm yanıtını belgeliyor (çapa 0).\n1 - Bir temel işlev (alarmı etkinleştirme) ile buna eklenmiş, ayrılabilir bir ikincil işlev (alarmın yanıt verdiği olayın kaydı) (çapa 1).",
-          "Konu 2 (Ekipman durumu gösterimi):\n0 - Aylık bakım raporu üretmek, kendi tetikleyicisi ve çıktısı olan, durum gösteriminden bağımsız bir temel işlev (çapa 0).\n1 - Bir temel işlev (durum gösterimi) ile buna eklenmiş, ayrılabilir bir ikincil işlev (değişiklik kaydı) (çapa 1)."
+          "Konu 1 (Duman alarmı yanıtı):\n0 - Tahliye güzergâhını göstermek ikinci bir temel işlev; uyarıdan farklı bir işletimsel amaca (tahliyeye yön verme) hizmet ediyor ve alarm etkinleştirmenin parçası değil; olay kaydı yalnızca alarm yanıtını belgeliyor.\n1 - Bir temel işlev (alarmı etkinleştirme) ile buna eklenmiş, ayrılabilir bir ikincil işlev (alarmın yanıt verdiği olayın kaydı).",
+          "Konu 2 (Ekipman durumu gösterimi):\n0 - Aylık bakım raporu üretmek, kendi tetikleyicisi ve çıktısı olan, durum gösteriminden bağımsız bir temel işlev.\n1 - Bir temel işlev (durum gösterimi) ile buna eklenmiş, ayrılabilir bir ikincil işlev (değişiklik kaydı)."
         ]
       }
     },
@@ -271,41 +261,49 @@
       "bad": {
         "en": [
           "The alarm panel shall make active alarms easy to distinguish.",
-          "The controller shall handle command acknowledgments appropriately."
+          "The controller shall handle command acknowledgments appropriately.",
+          "The heater controller shall maintain the water temperature at 70."
         ],
         "tr": [
           "Alarm paneli, aktif alarmları kolayca ayırt edilebilir kılmalıdır.",
-          "Kontrol birimi, komut onaylarını uygun şekilde işlemelidir."
+          "Kontrol birimi, komut onaylarını uygun şekilde işlemelidir.",
+          "Isıtıcı kontrol birimi, su sıcaklığını 70 değerinde tutmalıdır."
         ]
       },
       "partial": {
         "en": [
           "The alarm panel shall display active alarms in the alarm list with a high level of clarity.",
-          "If no acknowledgment is received within 100 ms after a command is transmitted, the controller shall retransmit the command until an acknowledgment is received."
+          "If no acknowledgment is received within 100 ms after a command is transmitted, the controller shall retransmit the command until an acknowledgment is received.",
+          "The heater controller shall maintain the water temperature at 70 °C with a tolerance of 2."
         ],
         "tr": [
           "Alarm paneli, aktif alarmları alarm listesinde yüksek düzeyde netlikle göstermelidir.",
-          "Komut iletildikten sonra 100 ms içinde onay alınmazsa kontrol birimi, onay alınana kadar komutu yeniden iletmelidir."
+          "Komut iletildikten sonra 100 ms içinde onay alınmazsa kontrol birimi, onay alınana kadar komutu yeniden iletmelidir.",
+          "Isıtıcı kontrol birimi, su sıcaklığını 2 toleransla 70 °C'de tutmalıdır."
         ]
       },
       "good": {
         "en": [
           "The alarm panel shall display the status label 'ACTIVE' next to each active alarm in the alarm list.",
-          "If no acknowledgment is received within 100 ms after a command is transmitted, the controller shall retransmit the command up to three times, waiting up to 100 ms for an acknowledgment after each retransmission."
+          "If no acknowledgment is received within 100 ms after a command is transmitted, the controller shall retransmit the command up to three times, waiting up to 100 ms for an acknowledgment after each retransmission.",
+          "The heater controller shall maintain the water temperature at 70 °C with a tolerance of ±2 °C."
         ],
         "tr": [
           "Alarm paneli, alarm listesindeki her aktif alarmın yanında 'ACTIVE' durum etiketini göstermelidir.",
-          "Komut iletildikten sonra 100 ms içinde onay alınmazsa kontrol birimi, her yeniden iletimden sonra onay için en fazla 100 ms bekleyerek komutu en fazla üç kez yeniden iletmelidir."
+          "Komut iletildikten sonra 100 ms içinde onay alınmazsa kontrol birimi, her yeniden iletimden sonra onay için en fazla 100 ms bekleyerek komutu en fazla üç kez yeniden iletmelidir.",
+          "Isıtıcı kontrol birimi, su sıcaklığını ±2 °C toleransla 70 °C'de tutmalıdır."
         ]
       },
       "rationale": {
         "en": [
           "Topic 1 (Active alarm presentation):\n0 - 'easy to distinguish' has no objective pass/fail criterion; the core behavior cannot be verified.\n1 - Displaying alarms is verifiable, but 'high level of clarity' is an undefined acceptance criterion.",
-          "Topic 2 (Command retransmission):\n0 - 'handle ... appropriately' names no observable behavior; not verifiable.\n1 - The core behavior and the initial 100 ms timeout are verifiable; the number of retransmissions and the wait after each retransmission are not bounded."
+          "Topic 2 (Command retransmission):\n0 - 'handle ... appropriately' names no observable behavior; not verifiable.\n1 - The core behavior and the initial 100 ms timeout are verifiable; the number of retransmissions and the wait after each retransmission are not bounded.",
+          "Topic 3 (Heater setpoint):\n0 - The only quantity (70) has no unit, so no objective compliance decision is possible.\n1 - The setpoint (70 °C) is clear and the core behavior can be verified; the unit of the tolerance is missing."
         ],
         "tr": [
-          "Konu 1 (Aktif alarm gösterimi):\n0 - 'kolayca ayırt edilebilir' nesnel bir geçme/kalma ölçütü içermiyor; temel davranış doğrulanamaz (çapa 0).\n1 - Alarmların gösterimi doğrulanabilir; ancak 'yüksek düzeyde netlik' tanımsız bir kabul ölçütü (çapa 1).",
-          "Konu 2 (Komut yeniden iletimi):\n0 - 'uygun şekilde işlemek' gözlemlenebilir bir davranış belirtmiyor; doğrulanamaz (çapa 0).\n1 - Temel davranış ve ilk 100 ms zaman aşımı doğrulanabilir; yeniden iletim sayısı ve her yeniden iletimden sonraki bekleme süresi sınırlandırılmamış (çapa 1)."
+          "Konu 1 (Aktif alarm gösterimi):\n0 - 'kolayca ayırt edilebilir' nesnel bir geçme/kalma ölçütü içermiyor; temel davranış doğrulanamaz.\n1 - Alarmların gösterimi doğrulanabilir; ancak 'yüksek düzeyde netlik' tanımsız bir kabul ölçütü.",
+          "Konu 2 (Komut yeniden iletimi):\n0 - 'uygun şekilde işlemek' gözlemlenebilir bir davranış belirtmiyor; doğrulanamaz.\n1 - Temel davranış ve ilk 100 ms zaman aşımı doğrulanabilir; yeniden iletim sayısı ve her yeniden iletimden sonraki bekleme süresi sınırlandırılmamış.",
+          "Konu 3 (Isıtıcı ayar değeri):\n0 - Tek nicel değer (70) birimsiz; nesnel uygunluk kararı verilemez.\n1 - Ayar değeri (70 °C) açık ve temel davranış doğrulanabilir; toleransın birimi eksik."
         ]
       }
     },
@@ -364,8 +362,8 @@
           "Topic 2 (Fault recording):\n0 - Passive main clause ('will be recorded'): no responsible subject (decisive defect); 'will' is an additional modal mismatch.\n1 - Active structure with the controller as subject is preserved; only a modal mismatch ('will' instead of 'shall')."
         ],
         "tr": [
-          "Konu 1 (Oturum kapatma):\n0 - Edilgen ana cümle ('etkin oturum sonlandırılmalıdır'): sorumlu sistem öğesi dil bilgisel özne değil; '-malıdır' bulunsa da zorunluluk yapısı bozuk (belirleyici kusur, çapa 0).\n1 - Etken yapı ve sorumlu özne korunmuş; yalnızca sınırlı bir dil bilgisi hatası ('sonlandırmalıyor') var (çapa 1).",
-          "Konu 2 (Arıza kaydı):\n0 - Edilgen ana cümle ('kaydedilecektir'): sorumlu özne yok (belirleyici kusur); '-ecektir' ayrıca bir kip uyumsuzluğu (çapa 0).\n1 - Kontrol birimi özne olarak korunmuş etken yapı; yalnızca kip uyumsuzluğu ('-malıdır' yerine '-ecektir') var (çapa 1)."
+          "Konu 1 (Oturum kapatma):\n0 - Edilgen ana cümle ('etkin oturum sonlandırılmalıdır'): sorumlu sistem öğesi dil bilgisel özne değil; '-malıdır' bulunsa da zorunluluk yapısı bozuk (belirleyici kusur).\n1 - Etken yapı ve sorumlu özne korunmuş; yalnızca sınırlı bir dil bilgisi hatası ('sonlandırmalıyor') var.",
+          "Konu 2 (Arıza kaydı):\n0 - Edilgen ana cümle ('kaydedilecektir'): sorumlu özne yok (belirleyici kusur); '-ecektir' ayrıca bir kip uyumsuzluğu.\n1 - Kontrol birimi özne olarak korunmuş etken yapı; yalnızca kip uyumsuzluğu ('-malıdır' yerine '-ecektir') var."
         ]
       }
     }
