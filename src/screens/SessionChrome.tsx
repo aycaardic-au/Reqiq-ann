@@ -5,8 +5,9 @@ import type { CommonTexts, SessionBarTexts, UiLang } from '../lib/config'
 export function LangToggle({ value, onChange }: { value: UiLang; onChange: (l: UiLang) => void }) {
   return (
     <div className="langtoggle" role="group" aria-label="Arayüz dili / Interface language">
-      <button type="button" lang="tr" aria-pressed={value === 'tr'} onClick={() => onChange('tr')}>Türkçe</button>
-      <button type="button" lang="en" aria-pressed={value === 'en'} onClick={() => onChange('en')}>English</button>
+      <button type="button" lang="tr" aria-pressed={value === 'tr'} aria-label="TR – Türkçe" onClick={() => onChange('tr')}>TR</button>
+      <span className="langsep" aria-hidden="true">|</span>
+      <button type="button" lang="en" aria-pressed={value === 'en'} aria-label="EN – English" onClick={() => onChange('en')}>EN</button>
     </div>
   )
 }
