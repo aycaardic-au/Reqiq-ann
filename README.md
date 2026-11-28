@@ -19,7 +19,7 @@ src/admin/                   admin views; exportData.ts = pure export builder (f
 src/lib/                     config loader, session + RPC client (retry), admin client, error boundary/reporting
 config/                      ui_texts.json (screen texts), rubric_v1.4.json, metric_hints.json
 scripts/                     build_ui_texts_sql.py, build_hints.py (generate versioned config SQL)
-supabase/migrations/         0001–0041, forward-only, run in order in the Supabase SQL Editor
+supabase/migrations/         0001–0044, forward-only, run in order in the Supabase SQL Editor
                              (0036 was never applied; 0037 supersedes it)
 ```
 

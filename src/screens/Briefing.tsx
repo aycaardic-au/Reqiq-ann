@@ -43,20 +43,21 @@ const DEFAULTS_EN = {
   sample_label: 'Example',
 }
 
-export default function Briefing({ config, sessionId, language, onDone, onEnded }: {
+export default function Briefing({ config, sessionId, language, uiLang, onDone, onEnded }: {
   config: RubricContent
   sessionId: string
   language: LanguagePref | null
+  /** Interface language chosen in the top bar (22 Nov 2026 comments, item 6): texts and metric content follow it, not the requirement language. */
+  uiLang: UiLang
   onDone: () => void
   onEnded?: () => void // audit B1: the session was closed elsewhere (ended or withdrawn)
 }) {
-  const english = language === 'EN'
-  const t = { ...DEFAULTS, ...(config.briefing?.tr ?? {}), ...(english ? (config.briefing?.en ?? {}) : {}) }
+  const english = uiLang === 'en'
+  const t = { ...DEFAULTS, ...(config.briefing?.tr ?? {}), ...(english ? { ...DEFAULTS_EN, ...(config.briefing?.en ?? {}) } : {}) }
   const c = pickLang(config.common, english)
-  const te = { ...DEFAULTS_EN, ...((config as unknown as { briefing?: { en?: Partial<typeof DEFAULTS_EN> } }).briefing?.en ?? {}) }
   const metrics = config.metrics
   const pref: LanguagePref = language ?? 'TR'
-  const langs: UiLang[] = pref === 'EN' ? ['en'] : pref === 'BOTH' ? ['tr', 'en'] : ['tr']
+  const langs: UiLang[] = [uiLang] // one block in the interface language, also for BOTH sessions (item 5a)
 
   const [batchId, setBatchId] = useState<string | null>(null)
   const [minSeconds, setMinSeconds] = useState(10)
@@ -174,27 +175,26 @@ export default function Briefing({ config, sessionId, language, onDone, onEnded 
 
         {langs.map((lang) => (
           <div key={lang} className="bf-block" lang={lang}>
-            {langs.length > 1 && <p className="bf-lang">{lang === 'tr' ? t.block_tr : t.block_en}</p>}
             <p className="question">{m.question[lang]}</p>
 
             {hint && (
               <div className="hint-panel">
-                <h3 className="bf-h">{lang === 'en' ? te.hints_heading : t.hints_heading}</h3>
-                <h4>{lang === 'tr' ? t.hint_rules : te.hint_rules}</h4>
+                <h3 className="bf-h">{t.hints_heading}</h3>
+                <h4>{t.hint_rules}</h4>
                 <ol>{hint.rules[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-                <h4>{lang === 'tr' ? t.hint_bad : te.hint_bad}</h4>
+                <h4>{t.hint_bad}</h4>
                 <ol>{hint.bad[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
                 {hint.partial?.[lang]?.length ? (
                   <>
-                    <h4>{lang === 'tr' ? t.hint_partial : te.hint_partial}</h4>
+                    <h4>{t.hint_partial}</h4>
                     <ol>{hint.partial[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
                   </>
                 ) : null}
-                <h4>{lang === 'tr' ? t.hint_good : te.hint_good}</h4>
+                <h4>{t.hint_good}</h4>
                 <ol>{hint.good[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
                 {hint.rationale?.[lang]?.length ? (
                   <>
-                    <h4>{lang === 'tr' ? t.hint_rationale : te.hint_rationale}</h4>
+                    <h4>{t.hint_rationale}</h4>
                     <ol className="rationale">{hint.rationale[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
                   </>
                 ) : null}
@@ -202,7 +202,7 @@ export default function Briefing({ config, sessionId, language, onDone, onEnded 
             )}
 
             <div className="details-panel">
-              <h3 className="bf-h">{lang === 'en' ? te.guidance_heading : t.guidance_heading}</h3>
+              <h3 className="bf-h">{t.guidance_heading}</h3>
               <p>{m.guidance[lang]}</p>
               <dl>
                 {(['0', '1', '2'] as const).map((k) => {
@@ -214,7 +214,7 @@ export default function Briefing({ config, sessionId, language, onDone, onEnded 
                       <dt><b>{k}</b> {config.scale[k].label[lang]}</dt>
                       <dd>{m.anchors[k][lang]}</dd>
                       {sampleText && (
-                        <dd className="sample"><span className="sample-label">{lang === 'en' ? te.sample_label : t.sample_label}:</span> “{sampleText}”{reason && <span className="muted"> — {reason}</span>}</dd>
+                        <dd className="sample"><span className="sample-label">{t.sample_label}:</span> “{sampleText}”{reason && <span className="muted"> — {reason}</span>}</dd>
                       )}
                     </div>
                   )

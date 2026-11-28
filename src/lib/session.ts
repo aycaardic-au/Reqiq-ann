@@ -143,6 +143,14 @@ export const saveScores = (sessionId: string, itemId: number, scores: MetricScor
 export const completeBatch = (sessionId: string, batchId: string) =>
   rpcData<CompleteResult>('complete_batch', { p_session_id: sessionId, p_batch_id: batchId })
 
+/**
+ * Best-effort record of the interface language chosen in the top bar (migration 0044, D-86). Never throws:
+ * an old database without the function, or a network error, must not disturb the annotation flow.
+ */
+export function saveUiLang(sessionId: string, uiLang: 'tr' | 'en'): void {
+  rpcData<null>('set_ui_lang', { p_session_id: sessionId, p_ui_lang: uiLang }).then(() => undefined, () => undefined)
+}
+
 export const endSession = (sessionId: string) => rpcData<null>('end_session', { p_session_id: sessionId })
 
 export const withdrawSession = (sessionId: string) => rpcData<null>('withdraw_session', { p_session_id: sessionId })
@@ -168,7 +176,7 @@ function devRpc(fn: string, args: Record<string, unknown>): unknown {
   if (fn === 'assign_batch') {
     if (devDone >= 2) return { status: 'max_reached' }
     if (!devBatch) {
-      const items: BatchItem[] = Array.from({ length: 6 }, (_, i) => ({
+      const items: BatchItem[] = Array.from({ length: 20 }, (_, i) => ({
         batch_item_id: devDone * 100 + i + 1,
         position: i + 1,
         language_tag: i % 2 ? 'TR' : 'EN',
