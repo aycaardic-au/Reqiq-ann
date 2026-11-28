@@ -6,6 +6,7 @@ type Draft = Record<string, MetricScore>
 
 /** Longest visible note: this many lines, then the field scrolls. */
 const NOTE_MAX_LINES = 2
+const PAGE = 10 // numbers shown at once in the number bar
 const DRAFT_KEY = 'reqiq_ann_drafts'
 const toDraft = (scores: MetricScore[]): Draft => Object.fromEntries(scores.map((s) => [s.metric_id, { ...s }]))
 const filled = (d: Draft | undefined) => (d ? Object.values(d).filter((s) => s.score !== null).length : 0)
@@ -63,6 +64,8 @@ export default function Annotate({
   // Furthest item reached so far: the number bar allows jumps up to it, never beyond (D-28 stays: no skipping unseen items)
   const [frontier, setFrontier] = useState(() => firstOpenIndex(items, metrics.length))
   const pagerRef = useRef<HTMLElement>(null)
+  // Number bar shows PAGE numbers at a time; it follows the current item and the arrows peek at the other groups (derived, no effect)
+  const [peek, setPeek] = useState<{ page: number; forIdx: number } | null>(null)
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -71,6 +74,8 @@ export default function Annotate({
   const reqRef = useRef<HTMLElement>(null)
 
   const item = items[idx]
+  const pageCount = Math.max(1, Math.ceil(items.length / PAGE))
+  const pageNow = peek && peek.forIdx === idx ? peek.page : Math.floor(idx / PAGE)
   const lang = uiLang // rubric content (questions, guidance, hints) follows the interface language
   const reqLang = rubricLangFor(item.language_tag) // only the requirement text keeps its own language
   const draft = drafts[item.batch_item_id] ?? {}
@@ -97,9 +102,9 @@ export default function Annotate({
   // Keep the current number visible when the number bar scrolls sideways (narrow screens)
   useEffect(() => {
     const nav = pagerRef.current
-    const cur = nav?.children[idx] as HTMLElement | undefined
+    const cur = nav?.querySelector<HTMLElement>('[aria-current="step"]')
     if (nav && cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2
-  }, [idx])
+  }, [idx, peek])
 
   // Warn before leaving with unsaved selections on this item
   useEffect(() => {
@@ -164,7 +169,6 @@ export default function Annotate({
       <section className="req" aria-labelledby="req-label" ref={reqRef} tabIndex={-1}>
         <div id="req-label" className="req-label">
           <span>{ui.requirement_title}</span>
-          <span className="req-meta">{ui.lang_names[item.language_tag]}</span>
         </div>
         <p className="req-text" lang={reqLang}>{item.text}</p>
       </section>
@@ -203,7 +207,12 @@ export default function Annotate({
           ← {ui.prev}
         </button>
         <nav className="pager" ref={pagerRef} aria-label={lbl.pager_label}>
-          {items.map((it, i) => {
+          {pageCount > 1 && (
+            <button type="button" className="pg arrow" disabled={pageNow === 0 || busy} aria-label={lbl.pager_prev}
+              onClick={() => setPeek({ page: pageNow - 1, forIdx: idx })}>‹</button>
+          )}
+          {items.slice(pageNow * PAGE, pageNow * PAGE + PAGE).map((it, k) => {
+            const i = pageNow * PAGE + k
             const state = i === idx ? 'cur' : saved.has(it.batch_item_id) ? 'done' : i <= frontier ? 'open' : 'locked'
             return (
               <button key={it.batch_item_id} type="button" className={`pg ${state}`} disabled={i > frontier || busy}
@@ -211,6 +220,10 @@ export default function Annotate({
                 onClick={() => goTo(i)}>{i + 1}</button>
             )
           })}
+          {pageCount > 1 && (
+            <button type="button" className="pg arrow" disabled={pageNow >= pageCount - 1 || busy} aria-label={lbl.pager_next}
+              onClick={() => setPeek({ page: pageNow + 1, forIdx: idx })}>›</button>
+          )}
         </nav>
         <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>
           {busy ? cm.saving : finalSave ? ui.finish : ui.next}
@@ -242,8 +255,8 @@ function Bulb() {
 function tableLabels(english: boolean, ui: object) {
   const u = ui as Record<string, string | undefined>
   const d = english
-    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric', details_short: 'Scoring', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}' }
-    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik', details_short: 'Puanlama', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}' }
+    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
+    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, u[k] ?? v])) as typeof d
 }
 
@@ -342,7 +355,7 @@ function MetricRow({
 
       {hintOpen && hint && (
         <div className="hint-panel" lang={lang}>
-          <h3 className="panel-title">{t.hint_heading ?? 'Metrik Açıklamaları'}</h3>
+          <h3 className="panel-title">{t.hint_heading ?? 'Metrik Rehberi'}</h3>
           <h4>{t.hint_rules}</h4>
           <ol>{hint.rules[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
           <h4>{t.hint_bad}</h4>
@@ -366,7 +379,7 @@ function MetricRow({
 
       {detailsOpen && (
         <div className="details-panel" lang={lang}>
-          <h3 className="panel-title">{t.details_heading ?? 'Puanlama Açıklamaları'}</h3>
+          <h3 className="panel-title">{t.details_heading ?? 'Puanlama Rehberi'}</h3>
           <p>{m.guidance[lang]}</p>
           <dl>
             {(['0', '1', '2'] as const).map((k) => {
