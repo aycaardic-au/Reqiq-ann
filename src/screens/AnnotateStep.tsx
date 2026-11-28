@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react'
-import { pickLang, type RubricContent } from '../lib/config'
+import { pickLang, type RubricContent, type UiLang } from '../lib/config'
 import { assignBatch, completeBatch, isSessionClosed, saveScores, type BatchResult, type CompleteResult } from '../lib/session'
 import Annotate from './Annotate'
 
 /** Loads (or resumes) the session's batch, then runs K5. */
 export default function AnnotateStep({
-  config, sessionId, language, onProgress, onBatchDone, onNoMore, onEnded,
+  config, sessionId, uiLang, onProgress, onBatchDone, onNoMore, onEnded,
 }: {
   config: RubricContent
   sessionId: string
-  language?: string | null
+  uiLang: UiLang
   onProgress: (done: number, total: number) => void
   onBatchDone: (r: CompleteResult) => void
   onNoMore: () => void
   onEnded: () => void
 }) {
-  const english = language === 'EN'
+  const english = uiLang === 'en'
   const t = pickLang(config.annotate, english)
   const c = pickLang(config.common, english)
   const [batch, setBatch] = useState<BatchResult | null>(null)
@@ -52,7 +52,7 @@ export default function AnnotateStep({
       key={batch.batch_id}
       config={config}
       items={batch.items}
-      sessionLang={language}
+      uiLang={uiLang}
       onProgress={onProgress}
       onSave={async (item, scores, seconds) => { await saveScores(sessionId, item.batch_item_id, scores, seconds) }}
       onFinish={async () => onBatchDone(await completeBatch(sessionId, batch.batch_id))}

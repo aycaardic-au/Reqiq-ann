@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { fill, rubricLangFor, type RubricContent, type RubricMetric } from '../lib/config'
+import { fill, rubricLangFor, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
 import { isSessionClosed, type BatchItem, type MetricScore } from '../lib/session'
 
 type Draft = Record<string, MetricScore>
@@ -10,6 +10,11 @@ const DRAFT_KEY = 'reqiq_ann_drafts'
 const toDraft = (scores: MetricScore[]): Draft => Object.fromEntries(scores.map((s) => [s.metric_id, { ...s }]))
 const filled = (d: Draft | undefined) => (d ? Object.values(d).filter((s) => s.score !== null).length : 0)
 const sameDraft = (a: Draft | undefined, b: Draft | undefined) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {})
+/** First item without a full score set (resume point); the last item when everything is saved. */
+const firstOpenIndex = (items: BatchItem[], metricCount: number) => {
+  const first = items.findIndex((it) => it.scores.length < metricCount)
+  return first === -1 ? items.length - 1 : first
+}
 
 /** NFR-REL-005: unsaved selections survive a reload or crash (kept per batch item in localStorage). */
 function loadDrafts(): Record<number, Draft> {
@@ -25,24 +30,26 @@ function storeDrafts(d: Record<number, Draft>): void {
  * visible-time measurement (FR-QC-001); draft persistence (NFR-REL-005).
  */
 export default function Annotate({
-  config, items, sessionLang, onSave, onFinish, onProgress, onClosed,
+  config, items, uiLang, onSave, onFinish, onProgress, onClosed,
 }: {
   config: RubricContent
   items: BatchItem[]
-  sessionLang?: string | null
+  /** Interface language (top-bar toggle): all texts and metric content; the requirement text keeps its own language. */
+  uiLang: UiLang
   onSave: (item: BatchItem, scores: MetricScore[], seconds: number) => Promise<void>
   onFinish: () => Promise<void>
   onProgress: (done: number, total: number) => void
   onClosed: () => void
 }) {
   const t = config.annotate.tr
-  // Session-level texts (ui_texts 2.18): English only when the participant chose EN; TR and BOTH keep Turkish
+  // All texts follow the interface language (item 6, 28 Nov 2026), independent of the requirement language
+  const english = uiLang === 'en'
   const enA = (config.annotate as unknown as { en?: Partial<typeof t> }).en ?? {}
-  const ui = (sessionLang === 'EN' ? { ...t, ...enA } : t) as typeof t
+  const ui = (english ? { ...t, ...enA } : t) as typeof t
   const cEn = (config.common as unknown as { en?: Partial<typeof config.common.tr> }).en ?? {}
-  const cm = (sessionLang === 'EN' ? { ...config.common.tr, ...cEn } : config.common.tr) as typeof config.common.tr
+  const cm = (english ? { ...config.common.tr, ...cEn } : config.common.tr) as typeof config.common.tr
   const metrics = config.metrics
-  const lbl = tableLabels(sessionLang === 'EN', ui)
+  const lbl = tableLabels(english, ui)
   const [serverDrafts, setServerDrafts] = useState<Record<number, Draft>>(() => Object.fromEntries(items.map((it) => [it.batch_item_id, toDraft(it.scores)])))
   const [drafts, setDrafts] = useState<Record<number, Draft>>(() => {
     const local = loadDrafts()
@@ -52,10 +59,10 @@ export default function Annotate({
   })
   const [saved, setSaved] = useState<Set<number>>(() =>
     new Set(items.filter((it) => it.scores.length === metrics.length).map((it) => it.batch_item_id)))
-  const [idx, setIdx] = useState(() => {
-    const first = items.findIndex((it) => it.scores.length < metrics.length)
-    return first === -1 ? items.length - 1 : first
-  })
+  const [idx, setIdx] = useState(() => firstOpenIndex(items, metrics.length))
+  // Furthest item reached so far: the number bar allows jumps up to it, never beyond (D-28 stays: no skipping unseen items)
+  const [frontier, setFrontier] = useState(() => firstOpenIndex(items, metrics.length))
+  const pagerRef = useRef<HTMLElement>(null)
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -64,7 +71,8 @@ export default function Annotate({
   const reqRef = useRef<HTMLElement>(null)
 
   const item = items[idx]
-  const lang = rubricLangFor(item.language_tag)
+  const lang = uiLang // rubric content (questions, guidance, hints) follows the interface language
+  const reqLang = rubricLangFor(item.language_tag) // only the requirement text keeps its own language
   const draft = drafts[item.batch_item_id] ?? {}
   const dirty = !sameDraft(draft, serverDrafts[item.batch_item_id])
   const restored = dirty && filled(draft) > 0 && !tried
@@ -84,7 +92,14 @@ export default function Annotate({
   }, [idx])
 
   useEffect(() => { storeDrafts(drafts) }, [drafts])
-  useEffect(() => { onProgress(saved.size, items.length) }, [saved, items.length, onProgress])
+  // Top bar shows the requirement being worked on (1/N), not the number finished (item 2, 28 Nov 2026)
+  useEffect(() => { onProgress(idx + 1, items.length) }, [idx, items.length, onProgress])
+  // Keep the current number visible when the number bar scrolls sideways (narrow screens)
+  useEffect(() => {
+    const nav = pagerRef.current
+    const cur = nav?.children[idx] as HTMLElement | undefined
+    if (nav && cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2
+  }, [idx])
 
   // Warn before leaving with unsaved selections on this item
   useEffect(() => {
@@ -104,6 +119,12 @@ export default function Annotate({
   const complete = filled(draft) === metrics.length
   const last = idx === items.length - 1
   const finalSave = items.every((it) => it.batch_item_id === item.batch_item_id || saved.has(it.batch_item_id))
+
+  const goTo = (i: number) => {
+    if (busy || i === idx || i < 0 || i > frontier) return
+    setTried(false)
+    setIdx(i)
+  }
 
   const save = async () => {
     setTried(true)
@@ -126,7 +147,9 @@ export default function Annotate({
         await onFinish()
         return
       }
-      setIdx(!last ? idx + 1 : items.findIndex((it) => !nextSaved.has(it.batch_item_id)))
+      const nextIdx = !last ? idx + 1 : items.findIndex((it) => !nextSaved.has(it.batch_item_id))
+      setIdx(nextIdx)
+      setFrontier((f) => Math.max(f, nextIdx))
     } catch (e) {
       console.error(e)
       if (isSessionClosed(e)) { onClosed(); return }
@@ -143,7 +166,7 @@ export default function Annotate({
           <span>{ui.requirement_title}</span>
           <span className="req-meta">{ui.lang_names[item.language_tag]}</span>
         </div>
-        <p className="req-text" lang={lang}>{item.text}</p>
+        <p className="req-text" lang={reqLang}>{item.text}</p>
       </section>
 
       {restored && ui.draft_restored && <p className="notice" role="status">{ui.draft_restored}</p>}
@@ -166,7 +189,6 @@ export default function Annotate({
             m={m}
             lang={lang}
             config={config}
-            sessionLang={sessionLang}
             value={draft[m.id]}
             showError={tried && (draft[m.id]?.score ?? null) === null}
             onChange={(p) => setMetric(m.id, p)}
@@ -180,6 +202,16 @@ export default function Annotate({
         <button type="button" className="btn btn-quiet" disabled={idx === 0 || busy} onClick={() => { setTried(false); setIdx(idx - 1) }}>
           ← {ui.prev}
         </button>
+        <nav className="pager" ref={pagerRef} aria-label={lbl.pager_label}>
+          {items.map((it, i) => {
+            const state = i === idx ? 'cur' : saved.has(it.batch_item_id) ? 'done' : i <= frontier ? 'open' : 'locked'
+            return (
+              <button key={it.batch_item_id} type="button" className={`pg ${state}`} disabled={i > frontier || busy}
+                aria-current={i === idx ? 'step' : undefined} aria-label={fill(lbl.pager_item, { n: String(i + 1) })}
+                onClick={() => goTo(i)}>{i + 1}</button>
+            )
+          })}
+        </nav>
         <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>
           {busy ? cm.saving : finalSave ? ui.finish : ui.next}
         </button>
@@ -210,29 +242,28 @@ function Bulb() {
 function tableLabels(english: boolean, ui: object) {
   const u = ui as Record<string, string | undefined>
   const d = english
-    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric', details_short: 'Scoring' }
-    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik', details_short: 'Puanlama' }
+    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric', details_short: 'Scoring', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}' }
+    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik', details_short: 'Puanlama', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}' }
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, u[k] ?? v])) as typeof d
 }
 
 function MetricRow({
-  n, m, lang, config, sessionLang, value, showError, onChange,
+  n, m, lang, config, value, showError, onChange,
 }: {
   n: number
   m: RubricMetric
-  lang: 'en' | 'tr'
+  lang: UiLang
   config: RubricContent
-  sessionLang?: string | null
   value: MetricScore | undefined
   showError: boolean
   onChange: (p: Partial<MetricScore>) => void
 }) {
-  // Labels of the K5 panels follow the requirement language (ui_texts 2.17); session-level labels follow the participant's choice
+  // Panel labels and metric content follow the interface language (item 6, 28 Nov 2026)
   const trT = config.annotate.tr
   const enT = (config.annotate as unknown as { en?: Partial<typeof trT> }).en ?? {}
   const t = (lang === 'en' ? { ...trT, ...enT } : trT) as typeof trT & { hint_heading?: string; details_heading?: string }
-  const st = (sessionLang === 'EN' ? { ...trT, ...enT } : trT) as typeof trT
-  const lbl = tableLabels(sessionLang === 'EN', st)
+  const st = t as typeof trT
+  const lbl = tableLabels(lang === 'en', st)
   const hint = useMemo(() => config.hints?.metrics?.find((h) => h.id === m.id), [config, m.id])
   const [hintOpen, setHintOpen] = useState(false)
   const [detailsOpen, setDetailsOpen] = useState(false)
@@ -273,15 +304,15 @@ function MetricRow({
       <legend className="sr-only">{fill(st.metric_label, { n: String(n) })}: {m.name_tr} / {m.name_en}</legend>
       <div className="mrow-main">
         <div className="mc-name">
-          <span className="metric-name">{m.name_tr}</span>
-          <span className="metric-en">{m.name_en}</span>
+          <span className="metric-name">{m.name_en}</span>
+          <span className="metric-en">{m.name_tr}</span>
         </div>
         <div className="mc-tools">
           {hint && (
-            <button type="button" className="chip hint-link" aria-expanded={hintOpen} aria-label={hintOpen ? t.hint_hide : t.hint_button} title={hintOpen ? t.hint_hide : t.hint_button}
+            <button type="button" className="chip chip-metric hint-link" aria-expanded={hintOpen} aria-label={hintOpen ? t.hint_hide : t.hint_button} title={hintOpen ? t.hint_hide : t.hint_button}
               onClick={() => setHintOpen(!hintOpen)}><Bulb />{lbl.hint_short}</button>
           )}
-          <button type="button" className="chip hint-link" aria-expanded={detailsOpen} aria-label={detailsOpen ? t.details_hide : t.details_button} title={detailsOpen ? t.details_hide : t.details_button}
+          <button type="button" className="chip chip-scoring hint-link" aria-expanded={detailsOpen} aria-label={detailsOpen ? t.details_hide : t.details_button} title={detailsOpen ? t.details_hide : t.details_button}
             onClick={() => setDetailsOpen(!detailsOpen)}><Bulb />{lbl.details_short}</button>
         </div>
         <p className="question" lang={lang}>{m.question[lang]}</p>

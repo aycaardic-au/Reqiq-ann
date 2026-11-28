@@ -1,4 +1,4 @@
-import type { LanguagePref } from './config'
+import type { LanguagePref, UiLang } from './config'
 
 /**
  * Flow progress kept in localStorage (D-24):
@@ -12,6 +12,8 @@ export interface BatchSummary { batchCount: number; batchNumber?: number; total:
 export interface FlowState {
   step: Step
   language: LanguagePref | null
+  /** Interface language from the top-bar toggle; missing = Turkish (D-86). */
+  uiLang?: UiLang
   summary?: BatchSummary
 }
 
@@ -24,7 +26,7 @@ export function readFlow(): FlowState {
     const raw = localStorage.getItem(KEY)
     if (!raw) return INITIAL_FLOW
     const s = JSON.parse(raw) as FlowState
-    if (STEPS.includes(s.step)) return s
+    if (STEPS.includes(s.step)) return s.uiLang === 'en' ? s : { ...s, uiLang: 'tr' }
   } catch {
     /* storage unavailable or corrupt: start again */
   }

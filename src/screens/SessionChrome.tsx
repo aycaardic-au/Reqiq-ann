@@ -1,14 +1,31 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { CommonTexts, SessionBarTexts } from '../lib/config'
+import type { CommonTexts, SessionBarTexts, UiLang } from '../lib/config'
 
-/** Top bar with step label (and progress on K5). */
-export function TopBar({ appName, step, right, wide }: { appName: string; step: string; right?: ReactNode; wide?: boolean }) {
+/** Interface-language toggle (28 Nov 2026, item 6): Türkçe | English. Not shown on K1 and K2. */
+export function LangToggle({ value, onChange }: { value: UiLang; onChange: (l: UiLang) => void }) {
+  return (
+    <div className="langtoggle" role="group" aria-label="Arayüz dili / Interface language">
+      <button type="button" lang="tr" aria-pressed={value === 'tr'} onClick={() => onChange('tr')}>Türkçe</button>
+      <button type="button" lang="en" aria-pressed={value === 'en'} onClick={() => onChange('en')}>English</button>
+    </div>
+  )
+}
+
+/** Top bar with step label, progress (K5) and the interface-language toggle. */
+export function TopBar({ appName, step, right, wide, uiLang, onUiLang }: {
+  appName: string; step: string; right?: ReactNode; wide?: boolean; uiLang?: UiLang; onUiLang?: (l: UiLang) => void
+}) {
   return (
     <header className="top">
       <div className={`top-in${wide ? ' wide' : ''}`}>
         <span className="appname">{appName}</span>
         <span className="stepnow">{step}</span>
-        {right && <div className="top-end">{right}</div>}
+        {(right || (uiLang && onUiLang)) && (
+          <div className="top-end">
+            {right}
+            {uiLang && onUiLang && <LangToggle value={uiLang} onChange={onUiLang} />}
+          </div>
+        )}
       </div>
     </header>
   )

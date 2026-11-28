@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { fill, loadActiveConfig, UI_LANG, type RubricContent } from '../lib/config'
+import { fill, loadActiveConfig, pickLang, type RubricContent, type UiLang } from '../lib/config'
 import { clearLocal, consumeResetHash, INITIAL_FLOW, readFlow, writeFlow, type FlowState } from '../lib/flowState'
-import { createSession, endSession, finishSession, readSession, saveBackground, withdrawSession } from '../lib/session'
+import { createSession, endSession, finishSession, readSession, saveBackground, saveUiLang, withdrawSession } from '../lib/session'
 import ConsentPage from '../screens/ConsentPage'
 import InfoForm from '../screens/InfoForm'
 import Intro from '../screens/Intro'
@@ -13,7 +13,8 @@ import { Ended, EndSession, TopBar, type EndChoice } from '../screens/SessionChr
 /**
  * Annotator flow (D-24):
  * K1 Giriş + Onam → K3 Bilgi formu → K4 Yönerge → K5 Değerlendirme → K6 Set tamamlandı → Teşekkürler
- * Implemented: K1–K6 and Teşekkürler. Screen texts Turkish (D-23), all from rubric_config (FR-CFG-TXT-001).
+ * Implemented: K1–K6 and Teşekkürler. Texts all from rubric_config (FR-CFG-TXT-001). K1 and K2 are Turkish; from K3 on the interface
+ * language follows the top-bar toggle (default Turkish, D-86) and is independent of the requirement language chosen in K3.
  */
 export default function AnnotatorApp() {
   const [config, setConfig] = useState<RubricContent | null>(null)
@@ -51,11 +52,17 @@ export default function AnnotatorApp() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  const uiLang: UiLang = flow.uiLang === 'en' ? 'en' : 'tr'
+  const english = uiLang === 'en'
+  const pick = <T extends object>(section: { tr: T; en?: Partial<T> }) => pickLang(section, english)
+
   useEffect(() => {
     if (!config) return
-    document.documentElement.lang = UI_LANG
-    document.title = config.app_name[UI_LANG]
-  }, [config])
+    // K1 and K2 are Turkish regardless of the toggle
+    const shownLang: UiLang = flow.step === 'consent' ? 'tr' : uiLang
+    document.documentElement.lang = shownLang
+    document.title = config.app_name[shownLang]
+  }, [config, uiLang, flow.step])
 
   const update = (s: FlowState) => {
     writeFlow(s)
@@ -77,20 +84,29 @@ export default function AnnotatorApp() {
   }
   if (!config) return <main className="narrow" aria-busy="true"><div className="spinner" /></main>
 
-  const bar = config.session_bar.tr
-  const appName = config.app_name[UI_LANG]
+  const bar = pick(config.session_bar)
+  const common = pick(config.common)
+  const appName = config.app_name[uiLang]
+  const changeUiLang = (l: UiLang) => {
+    if (l === uiLang) return
+    const s = { ...flow, uiLang: l }
+    writeFlow(s)
+    setFlow(s)
+    const sid = readSession()?.session_id
+    if (sid) saveUiLang(sid, l) // best effort; no effect on the flow when it fails
+  }
   const choose = async (choice: EndChoice) => {
     const sid = readSession()?.session_id
     if (choice === 'pause') { setEnded('pause'); return }
     if (sid) await (choice === 'withdraw' ? withdrawSession(sid) : endSession(sid))
-    clearLocal(); setFlow(INITIAL_FLOW); setEnded(!sid && choice === 'end' ? 'unsaved' : choice) // A15: no session yet, nothing was saved
+    clearLocal(); setFlow({ ...INITIAL_FLOW, uiLang }); setEnded(!sid && choice === 'end' ? 'unsaved' : choice) // A15: no session yet, nothing was saved
   }
-  const end = <EndSession t={bar} c={config.common.tr} hasSession={Boolean(readSession())} onChoose={choose} />
+  const end = <EndSession t={bar} c={common} hasSession={Boolean(readSession())} onChoose={choose} />
 
   if (ended === 'pause') return <Ended title={bar.paused_title} body={bar.paused_body} button={bar.paused_button} onRestart={() => setEnded(null)} />
   if (ended) {
     return <Ended title={bar.ended_title}
-      body={ended === 'withdraw' ? bar.withdrawn_body : ended === 'closed' ? (config.common.tr.session_closed ?? bar.ended_body) : ended === 'unsaved' ? (bar.ended_body_unsaved ?? bar.ended_body) : bar.ended_body}
+      body={ended === 'withdraw' ? bar.withdrawn_body : ended === 'closed' ? (common.session_closed ?? bar.ended_body) : ended === 'unsaved' ? (bar.ended_body_unsaved ?? bar.ended_body) : bar.ended_body}
       button={bar.ended_button} onRestart={() => setEnded(null)} />
   }
 
@@ -100,14 +116,15 @@ export default function AnnotatorApp() {
     case 'form':
       return (
         <>
-          <TopBar appName={appName} step={config.form.tr.step} />
+          <TopBar appName={appName} step={pick(config.form).step} uiLang={uiLang} onUiLang={changeUiLang} />
           <InfoForm
-            t={config.form.tr}
-            c={config.common.tr}
+            t={pick(config.form)}
+            c={common}
             onSubmit={async (lang, background) => {
               const s = await createSession(lang, config.ui_texts_version)
               await saveBackground(s.session_id, background)
-              update({ step: 'intro', language: lang })
+              saveUiLang(s.session_id, uiLang) // best effort (migration 0044)
+              update({ step: 'intro', language: lang, uiLang })
             }}
           />
           {end}
@@ -116,8 +133,8 @@ export default function AnnotatorApp() {
     case 'intro':
       return (
         <>
-          <TopBar appName={appName} step={config.intro.tr.step} />
-          <Intro t={config.intro.tr} config={config} onStart={() => update({ ...flow, step: 'briefing' })} />
+          <TopBar appName={appName} step={pick(config.intro).step} uiLang={uiLang} onUiLang={changeUiLang} />
+          <Intro t={pick(config.intro)} config={config} english={english} onStart={() => update({ ...flow, step: 'briefing' })} />
           {end}
         </>
       )
@@ -125,18 +142,18 @@ export default function AnnotatorApp() {
       // K4b (SRS FR-BRF): one page per metric before the first item of every batch
       return (
         <>
-          <TopBar appName={appName} step={(config.briefing?.tr as { step?: string } | undefined)?.step ?? 'Adım 3 / 4: Metrik bilgilendirmesi'} />
-          <Briefing config={config} sessionId={readSession()!.session_id} language={flow.language}
+          <TopBar appName={appName} step={(config.briefing ? pick(config.briefing).step : undefined) ?? (english ? 'Step 3 / 4: Metric briefing' : 'Adım 3 / 4: Metrik bilgilendirmesi')} uiLang={uiLang} onUiLang={changeUiLang} />
+          <Briefing config={config} sessionId={readSession()!.session_id} language={flow.language} uiLang={uiLang}
             onDone={() => update({ ...flow, step: 'annotate' })}
-            onEnded={() => { clearLocal(); setFlow(INITIAL_FLOW); setEnded('closed') }} />
+            onEnded={() => { clearLocal(); setFlow({ ...INITIAL_FLOW, uiLang }); setEnded('closed') }} />
           {end}
         </>
       )
     case 'annotate': {
-      const t = config.annotate.tr
+      const t = pick(config.annotate)
       return (
         <>
-          <TopBar appName={appName} step={t.step} wide
+          <TopBar appName={appName} step={t.step} wide uiLang={uiLang} onUiLang={changeUiLang}
             right={progress && (
               <span className="progress" aria-live="polite">
                 <span className="bar"><span style={{ width: `${(100 * progress.done) / Math.max(1, progress.total)}%` }} /></span>
@@ -146,12 +163,12 @@ export default function AnnotatorApp() {
           <AnnotateStep
             config={config}
             sessionId={readSession()!.session_id}
-            language={flow.language}
+            uiLang={uiLang}
             onProgress={onProgress}
             onBatchDone={(r) => update({ ...flow, step: 'batch_complete',
               summary: { batchCount: r.batch_count, batchNumber: r.batch_number, total: r.total, canContinue: r.can_continue } })}
             onNoMore={() => update({ ...flow, step: 'thankyou' })}
-            onEnded={() => { clearLocal(); setFlow(INITIAL_FLOW); setEnded('closed') }}
+            onEnded={() => { clearLocal(); setFlow({ ...INITIAL_FLOW, uiLang }); setEnded('closed') }}
           />
           {end}
         </>
@@ -160,7 +177,7 @@ export default function AnnotatorApp() {
     case 'batch_complete':
       return (
         <BatchComplete
-          t={config.batch_complete.tr}
+          t={pick(config.batch_complete)}
           batchCount={flow.summary?.batchCount ?? 0}
           batchNumber={flow.summary?.batchNumber}
           total={flow.summary?.total ?? 0}
@@ -173,8 +190,8 @@ export default function AnnotatorApp() {
       const sid = readSession()!.session_id
       return (
         <ThankYou
-          t={config.thankyou.tr}
-          c={config.common.tr}
+          t={pick(config.thankyou)}
+          c={common}
           total={flow.summary?.total ?? 0}
           sessionId={sid}
           onSubmit={async (comment) => { await finishSession(sid, comment); clearLocal() }}

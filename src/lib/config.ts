@@ -181,7 +181,7 @@ export interface RubricContent {
   app_name: Record<UiLang, string>
   consent: { tr: ConsentTexts }
   declined: { tr: DeclinedTexts }
-  form: { tr: FormTexts }
+  form: { tr: FormTexts; en?: Partial<FormTexts> }
   intro: { tr: IntroTexts; en?: Partial<IntroTexts> }
   annotate: { tr: AnnotateTexts; en?: Partial<AnnotateTexts> }
   annotate_rubric: Record<UiLang, AnnotateRubricTexts>
@@ -197,8 +197,8 @@ export interface RubricContent {
 }
 
 /**
- * D-23: screen texts are Turkish for every session (EN, TR, BOTH).
- * The rubric (metric guidance, examples, score labels) follows each requirement's language.
+ * D-23 (changed 28 Nov 2026, D-86): the interface language is chosen with a toggle from the information form on (default Turkish)
+ * and is independent of the requirement language. K1 and K2 stay Turkish. This constant is only the default.
  */
 export const UI_LANG: UiLang = 'tr'
 
