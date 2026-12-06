@@ -107,11 +107,9 @@ function JsonImport() {
   const run = async () => {
     if (!obj) return
     const patch = kind === 'hints' ? { hints: obj.hints ?? obj } : obj
-    // Sürüm adı: elle girilmediyse dosyanın kendi sürüm bilgisi (ör. ui_texts_version 2.14, rubrik version_label).
-    // Veritabanı önceki sürümün etiketinden türetmesin diye istemci tarafında verilir.
-    const fileVersion = typeof obj.ui_texts_version === 'string' ? obj.ui_texts_version
-      : typeof obj.version_label === 'string' ? obj.version_label : null
-    const { data, error } = await adminDb!.rpc('admin_merge_config', { p_patch: patch, p_label: label.trim() || fileVersion, p_note: note || null })
+    // Sürüm adı: yalnız elle girilirse gönderilir. Girilmezse veritabanı (migrasyon 0045) birleşik içerikten
+    // "UI <ekran metni sürümü> | Rubrik <rubrik sürümü>" biçiminde üretir.
+    const { data, error } = await adminDb!.rpc('admin_merge_config', { p_patch: patch, p_label: label.trim() || null, p_note: note || null })
     if (error) { setMsg(`Hata: ${error.message}`); return }
     const unchanged = String(data).endsWith('(unchanged)')
     setMsg(unchanged ? `Değişiklik yok; mevcut etkin sürüm: ${String(data).replace(' (unchanged)', '')}` : `Yeni etkin sürüm: ${data}`)
@@ -128,7 +126,7 @@ function JsonImport() {
         </select>
         <input type="file" accept=".json" onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
       </div>
-      <div className="row"><input type="text" placeholder="Sürüm adı (isteğe bağlı)" value={label} onChange={(e) => setLabel(e.target.value)} />
+      <div className="row"><input type="text" placeholder="Sürüm adı (boşsa otomatik: UI … | Rubrik …)" value={label} onChange={(e) => setLabel(e.target.value)} />
         <input type="text" placeholder="Not (isteğe bağlı)" value={note} onChange={(e) => setNote(e.target.value)} /></div>
       {obj && <p>Anahtarlar: <code>{Object.keys(obj).filter((k) => k !== '_comment').join(', ')}</code></p>}
       {obj && <button className="btn btn-primary" onClick={run}>Yükle</button>}

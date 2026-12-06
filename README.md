@@ -2,7 +2,7 @@
 
 Bilingual (EN/TR) web annotation tool for the MSc thesis "Büyük Dil Modelleri Kullanarak Gereksinim
 Belirtimlerinin Otomatik Kalite Değerlendirmesi" (Ankara University).
-Specification: Drive `TEZ/5.Rubrick/Web_Tool/` — SRS v1.9 + ADD-01 v0.4 (sampling) + ADD-02 v1.3 (screens and texts).
+Specification: Drive `TEZ/5.Rubrick/Web_Tool/` — SRS v2.1 + Addendum 01 v0.5 (sampling) + Addendum 02 v1.5 (screens and texts).
 Decision register and open work: Drive `TEZ/ReqIQ_Control/` (`annotation_tool.md`, `ToDO.md`). Export dictionary: `TEZ/5.Rubrick/Web_Tool/Data_Output/export_sozlugu.md`.
 
 ## Stack
@@ -18,8 +18,9 @@ src/pages/AdminApp.tsx       admin shell (/#/admin): Özet, Oturumlar, Gereksini
 src/admin/                   admin views; exportData.ts = pure export builder (filters, sanitising)
 src/lib/                     config loader, session + RPC client (retry), admin client, error boundary/reporting
 config/                      ui_texts.json (screen texts), rubric_v1.4.json, metric_hints.json
-scripts/                     build_ui_texts_sql.py, build_hints.py (generate versioned config SQL)
-supabase/migrations/         0001–0044, forward-only, run in order in the Supabase SQL Editor
+scripts/                     build_rubric.py (rubric workbook -> rubric_v1.4.json), build_hints.py (metric workbook -> metric_hints.json),
+                             build_ui_texts_sql.py (versioned config SQL)
+supabase/migrations/         0001–0045, forward-only, run in order in the Supabase SQL Editor
                              (0036 was never applied; 0037 supersedes it)
 ```
 
@@ -42,7 +43,12 @@ migration has run; old code keeps working after a migration.
 
 ## Operations
 - Change screen texts / hints / rubric: edit the JSON in `config/`, then admin → İçe aktar (creates a new configuration
-  version; older versions stay and can be re-activated).
+  version; older versions stay and can be re-activated). The rubric JSON is generated from the rubric workbook with
+  `python scripts/build_rubric.py <Scoring_Rubric_v1.x.xlsx>`, the hints JSON from the metric workbook with
+  `python scripts/build_hints.py <6_metrics_for_web_tool.xlsx>`; these two JSON files are not edited by hand.
+- Version label (migration 0045): a new configuration version is named `UI <ui_texts_version> | Rubrik <rubric version_label>`
+  from the merged content, so the label does not depend on which file was uploaded last. A label typed in İçe aktar
+  overrides it. Hints carry no version, so a hints-only upload keeps the same label (see date and note in the list).
 - Load the full requirement pool / reference labels: admin → İçe aktar (Excel/CSV, template provided).
 - Back up: admin → Dışa aktar → Excel, regularly and before any reset.
 - After the pilot: admin → Parametreler → "Çalışma verilerini sıfırla" (type SIFIRLA). Rater codes restart at R001.
