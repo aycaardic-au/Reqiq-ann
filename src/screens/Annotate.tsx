@@ -183,7 +183,7 @@ export default function Annotate({
           <span className="mh-tools" />
           <span className="mh-q">
             <span>{lbl.col_question}</span>
-            <span className="mh-legend" lang={lang}>{(['0', '1', '2'] as const).map((k) => `${k} ${config.scale[k].label[lang]}`).join(' · ')}</span>
+            <span className="mh-legend" lang={lang}>{lbl.scale_prefix} {(['0', '1', '2'] as const).map((k) => `${k} ${config.scale[k].label[lang]}`).join(' · ')}</span>
           </span>
           <span className="mh-score">{lbl.col_score}</span>
           <span className="mh-note">{lbl.col_note}</span>
@@ -266,8 +266,8 @@ function Bulb() {
 function tableLabels(english: boolean, ui: object) {
   const u = ui as Record<string, string | undefined>
   const d = english
-    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', close_short: 'Close', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
-    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', close_short: 'Kapat', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
+    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', close_short: 'Close', scale_prefix: 'Score scale:', reason_label: 'Rationale', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
+    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', close_short: 'Kapat', scale_prefix: 'Puan ölçeği:', reason_label: 'Gerekçe', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, u[k] ?? v])) as typeof d
 }
 
@@ -393,7 +393,7 @@ function MetricRow({
                       {sampleItems(sample).map((it, i) => (
                         <div key={i}>
                           <span className="sample-label">{t.sample_label ?? 'Örnek'}:</span> “{it.text}”
-                          {it.reason && <span className="muted"> — {it.reason}</span>}
+                          {it.reason && <span className="muted"> — <span className="sample-label">{lbl.reason_label}:</span> {it.reason}</span>}
                         </div>
                       ))}
                     </dd>

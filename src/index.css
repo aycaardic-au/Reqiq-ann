@@ -282,8 +282,9 @@ dialog::backdrop { background: rgba(51, 65, 85, .28); }
 .mtable { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .mt-head, .mrow-main { display: grid; grid-template-columns: 140px 176px minmax(0, 1fr) 158px 92px; column-gap: 12px; align-items: center; padding: 0 16px; }
 .mt-head { min-height: 34px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: .82rem; font-weight: 800; color: var(--muted); }
-.mh-q { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.mh-legend { font-weight: 600; font-size: .78rem; }
+.mh-q { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; padding: 2px 0; }
+/* Scale legend sits right next to the Score column and is styled as a hint, not as a column title (7 Dec 2026) */
+.mh-legend { font-weight: 400; font-size: .76rem; color: var(--muted); margin-left: auto; margin-right: -40px; white-space: nowrap; }
 .mh-score, .mh-note { text-align: center; }
 .mrow { border-bottom: 1px solid var(--line); min-width: 0; }
 .mrow:last-child { border-bottom: 0; }

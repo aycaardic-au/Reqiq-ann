@@ -201,7 +201,7 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
                           {sampleItems(sample, lang).map((it, i) => (
                             <div key={i}>
                               <span className="sample-label">{t.sample_label}:</span> “{it.text}”
-                              {it.reason && <span className="muted"> — {it.reason}</span>}
+                              {it.reason && <span className="muted"> — <span className="sample-label">{lang === 'en' ? 'Rationale' : 'Gerekçe'}:</span> {it.reason}</span>}
                             </div>
                           ))}
                         </dd>

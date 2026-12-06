@@ -14,7 +14,7 @@ React 19 + Vite + TypeScript · HashRouter · Supabase (PostgreSQL, Auth) · Git
 src/pages/AnnotatorApp.tsx   annotator flow K1–K6 + thank-you (state machine, localStorage resume)
                              K3 information form: InfoForm.tsx (required language and type, optional follow-ups by type)
 src/screens/                 ConsentPage, InfoForm, Intro, AnnotateStep, Annotate, Briefing, BatchEnd, SessionChrome
-                             HintLists.tsx = scoring-guide lists (examples + rationale), shared by Annotate and Briefing
+                             HintLists.tsx = metric-guide lists (examples + labelled rationale), shared by Annotate and Briefing
 src/pages/AdminApp.tsx       admin shell (/#/admin): Özet, Oturumlar, Gereksinimler, Parametreler, Dışa aktar, İçe aktar
 src/admin/                   admin views; exportData.ts = pure export builder (filters, sanitising)
 src/lib/                     config loader, session + RPC client (retry), admin client, error boundary/reporting,
@@ -49,8 +49,12 @@ migration has run; old code keeps working after a migration.
   `python scripts/build_rubric.py <Scoring_Rubric_v1.x.xlsx>`, the hints JSON from the metric workbook with
   `python scripts/build_hints.py <6_metrics_for_web_tool.xlsx>`; these two JSON files are not edited by hand.
 - Hint rationales: in `metric_hints.json` each bad (0) and partial (1) example carries its rationale (workbook columns M/R),
-  shown under that example in the scoring guide (Annotate and Briefing, TR and EN). If a hint has no per-example
-  rationales, the old single "Rationale" section is shown instead.
+  shown under that example in the metric guide (`HintLists.tsx`) and as "— Rationale: …" after each scoring-guide example
+  (Annotate and Briefing, TR and EN). The labels "Gerekçe" / "Rationale" and the headings "… and Rationales (Score=0/1)" are
+  set in code (defaults, no `ui_texts.json` key); the leading "0 - " / "1 - " of a metric-guide rationale line is dropped in the
+  display. If a hint has no per-example rationales, the old single "Rationale" section is shown instead (headings unchanged).
+- Score scale legend (annotation screen header, "Score scale: 0 Non-Compliant · 1 Partially Compliant · 2 Compliant"):
+  label in `tableLabels` (`Annotate.tsx`), style `.mh-legend` in `index.css`; hidden below 1100 px width.
 - Version label (migration 0045): a new configuration version is named `UI <ui_texts_version> | Rubrik <rubric version_label>`
   from the merged content, so the label does not depend on which file was uploaded last. A label typed in İçe aktar
   overrides it. Hints carry no version, so a hints-only upload keeps the same label (see date and note in the list).
