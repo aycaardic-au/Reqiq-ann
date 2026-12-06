@@ -197,7 +197,7 @@
         "Her metriğe isteğe bağlı not ekleyerek puan gerekçenizi açıklayabilirsiniz.",
         "Her sette yer alan gereksinim sayısı ve ilerleme durumunuz sağ üstte gösterilir. İhtiyaç duyduğunuzda önceki gereksinimlere dönüp puanlarınızı değiştirebilirsiniz.",
         "Ara vermek veya oturumu sonlandırmak için sayfanın altındaki \"Ara ver / Oturumu sonlandır\" bağlantısını kullanınız. Ara verdiğiniz çalışmaya aynı tarayıcıdan (browser) devam edebilirsiniz.",
-        "Yalnızca gereksinim metninde görülen bilgiyi puanlayınız. Görülmeyen doküman, sözlük, bağlam, üst gereksinim veya gerekçenin varlığı ya da yokluğu konusunda varsayımda bulunmayınız. Bağlam görülemiyor olsa da her metriği puanlayınız.",
+        "Yalnızca gereksinim metninde görülen bilgiyi puanlayınız. Görülmeyen doküman, sözlük, bağlam, üst seviye gereksinim veya gerekçenin varlığı ya da yokluğu konusunda varsayımda bulunmayınız. Bağlam görülemiyor olsa da her metriği puanlayınız.",
         "\"Hızlı\", \"kolay\" gibi belirsizliğe yol açabilecek ifadeleri otomatik olarak kusur saymayınız; gereksinimde belirsizlik yaratıp yaratmadıklarını değerlendiriniz.",
         "Kusur sayısını otomatik olarak puana dönüştürmeyiniz; kusurun ciddiyetini değerlendiriniz. Tek bir ciddi kusur birkaç küçük kusurdan daha belirleyici olabilir.",
         "Aynı kusur birden fazla metriği etkiliyorsa her metrikte ayrı ayrı değerlendiriniz."
@@ -226,7 +226,7 @@
     "tr": {
       "step": "Adım 3 / 4: Metrik bilgilendirmesi",
       "title": "Metrik bilgilendirmesi",
-      "lede": "Değerlendirmeye başlamadan önce her metriğin açıklamalarını ve örneklerini inceleyiniz. Her sayfa için \"Sonraki\" düğmesi, kısa bir okuma süresinden sonra etkinleşir.",
+      "lede": "Değerlendirmeye başlamadan önce her metriğin açıklamalarını ve örneklerini incelemeniz önemlidir.",
       "progress": "Metrik {n} / {total}",
       "guidance_heading": "Puanlama Açıklamaları ve Örnek Gereksinimler",
       "hints_heading": "Metriğe ait kurallar ve örnek gereksinimler",
@@ -254,7 +254,7 @@
       "sample_label": "Example",
       "step": "Step 3 / 4: Metric briefing",
       "title": "Metric briefing",
-      "lede": "Before you start evaluating, review the explanations and examples for each metric. The \"Next\" button becomes active after a short reading time on each page.",
+      "lede": "Before you begin the evaluation, it is important to review the descriptions and examples for each metric.",
       "progress": "Metric {n} / {total}",
       "wait": "You can move to the next page after {seconds} seconds.",
       "prev_button": "← Previous",
