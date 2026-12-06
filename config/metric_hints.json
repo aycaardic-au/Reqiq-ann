@@ -16,32 +16,32 @@
       },
       "bad": {
         "en": [
-          "The system shall display the operational status of each component listed in System Component List SCL-01 [1] to the operator on a dashboard using three equal-width columns, blue panel backgrounds, and horizontal and vertical scrollbars.",
-          "The combat management system shall rank detected tracks in descending order of threat score using a bubble-sort algorithm implemented in C++."
+          "The system shall display the operational status of each component listed in Component List SCL-01 [1] to the operator on a dashboard using three equal-width columns, blue panel backgrounds, and horizontal and vertical scrollbars.",
+          "The Combat Management System shall rank detected tracks in descending order of threat score using a bubble-sort algorithm implemented in C++."
         ],
         "tr": [
-          "Sistem, Sistem Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre, eşit genişlikte üç sütun, mavi panel arka planı ve yatay ile dikey kaydırma çubukları kullanan bir gösterge paneli üzerinde göstermelidir.",
-          "Muharebe yönetim sistemi, algılanan izleri C++ dilinde gerçekleştirilmiş bir kabarcık sıralama (bubble sort) algoritması kullanarak tehdit puanına göre azalan sırada sıralamalıdır."
+          "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre, eşit genişlikte üç sütun, mavi panel arka planı ve yatay ile dikey kaydırma çubukları kullanan bir gösterge paneli üzerinde göstermelidir.",
+          "Muharebe Yönetim Sistemi, algılanan izleri C++ dilinde gerçekleştirilmiş bir kabarcık sıralama (bubble sort) algoritması kullanarak tehdit puanına göre azalan düzende sıralamalıdır."
         ]
       },
       "partial": {
         "en": [
-          "The system shall display the operational status of each component listed in System Component List SCL-01 [1] to the operator on a web-based dashboard.",
-          "The combat management system shall rank detected tracks in descending order of threat score using a standard sorting library."
+          "The system shall display the operational status of each component listed in Component List SCL-01 [1] to the operator on a web-based dashboard.",
+          "The Combat Management System shall rank detected tracks in descending order of threat score using a standard sorting library."
         ],
         "tr": [
-          "Sistem, Sistem Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre, web tabanlı bir gösterge paneli üzerinde göstermelidir.",
-          "Muharebe yönetim sistemi, algılanan izleri standart bir sıralama kütüphanesi kullanarak tehdit puanına göre azalan sırada sıralamalıdır."
+          "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre, web tabanlı bir gösterge paneli üzerinde göstermelidir.",
+          "Muharebe Yönetim Sistemi, algılanan izleri standart bir sıralama kütüphanesi kullanarak tehdit puanına göre azalan düzende sıralamalıdır."
         ]
       },
       "good": {
         "en": [
-          "The system shall display the operational status of each component listed in System Component List SCL-01 [1] to the operator.",
-          "The combat management system shall rank detected tracks in descending order of threat score."
+          "The system shall display the operational status of each component listed in Component List SCL-01 [1] to the operator.",
+          "The Combat Management System shall rank detected tracks in descending order of threat score."
         ],
         "tr": [
-          "Sistem, Sistem Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre göstermelidir.",
-          "Muharebe yönetim sistemi, algılanan izleri tehdit puanına göre azalan sırada sıralamalıdır."
+          "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre göstermelidir.",
+          "Muharebe Yönetim Sistemi, algılanan izleri tehdit puanına göre azalan düzende sıralamalıdır."
         ]
       },
       "rationale": {
@@ -60,7 +60,6 @@
       "name_en": "Unambiguous",
       "rules": {
         "en": [
-          "The requirement shall be written so that all intended readers understand it in the same way.",
           "Qualitative, subjective, or vague words without clear definitions or limits (e.g., 'fast', 'user-friendly', 'easy-to-use', 'cost-effective', 'robust', 'adequate', 'suitable', 'optimal', 'minimal', 'reliable', 'higher quality', 'better than', 'flexible', 'easy', 'safe', 'usable', 'portable', 'light-weight', 'small', 'large', 'best', 'most', 'quickly', 'easily', 'clearly') and weak quantifiers implying unspecified quantities (e.g., 'several', 'various', 'numerous', 'a number of', 'a lot of', 'nearly', 'sufficient') shall not make the requirement unclear in its context.",
           "Pronouns with unclear referents (e.g., 'it', 'this', 'that', 'these', 'the other') and open-ended clauses (e.g., 'including but not limited to', 'provide support', 'as a minimum', 'etc.', 'and so on') shall not make the requirement unclear in its context.",
           "Superfluous infinitives that make the requirement unclear (e.g., 'to be able to', 'to be capable of', 'to be designed to') shall not be used.",
@@ -72,7 +71,6 @@
           "Adverbs and adjectives (e.g., 'almost always', 'significant') and logical connectives (e.g., 'or', 'and/or') shall not make the requirement unclear in its context."
         ],
         "tr": [
-          "Gereksinim, hedeflenen tüm okuyucular tarafından aynı şekilde anlaşılacak biçimde yazılmalıdır.",
           "Açık tanımı veya sınırı olmayan nitel, öznel ya da belirsiz sözcükler (ör. \"hızlı\", \"kullanıcı dostu\", \"kullanımı kolay\", \"maliyet açısından verimli\", \"sağlam\", \"yeterli\", \"uygun\", \"en uygun\", \"asgari düzeyde\", \"güvenilir\", \"daha yüksek kaliteli\", \"daha iyi\", \"esnek\", \"kolay\", \"güvenli\", \"kullanılabilir\", \"taşınabilir\", \"hafif\", \"küçük\", \"büyük\", \"en iyi\", \"en çok\", \"hızlıca\", \"kolayca\", \"açıkça\") ve belirsiz miktar belirten ifadeler (ör. \"birkaç\", \"çeşitli\", \"çok sayıda\", \"birtakım\", \"çok fazla\", \"neredeyse\", \"yeterince\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
           "Gönderme yaptığı öğe açıkça belirlenemeyen zamirler (ör. \"o\", \"bu\", \"şu\", \"bunlar\", \"diğeri\") ve açık uçlu ifadeler (ör. \"bunlarla sınırlı olmamak üzere\", \"destek sağlamak\", \"en azından\", \"vb.\", \"ve benzerleri\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
           "Gereksinimi belirsizleştiren gereksiz yeterlilik ifadeleri (ör. \"yapabilecek durumda olmak\", \"yapabilme yeteneğine sahip olmak\", \"yapmak üzere tasarlanmış olmak\") kullanılmamalıdır.",
@@ -90,7 +88,7 @@
           "The tracking system shall track several targets simultaneously."
         ],
         "tr": [
-          "Operatör bir siparişi onayladığında sipariş yönetim sistemi, siparişe hızlıca benzersiz bir kimlik atamalıdır.",
+          "Sipariş yönetim sistemi, operatör bir siparişi onayladığında, siparişe hızlıca benzersiz bir kimlik atamalıdır.",
           "Takip sistemi, birkaç hedefi aynı anda izlemelidir."
         ]
       },
@@ -100,7 +98,7 @@
           "The tracking system shall track at least 50 targets simultaneously with reasonable accuracy."
         ],
         "tr": [
-          "Operatör bir siparişi onayladığında sipariş yönetim sistemi, siparişe onaydan sonraki 2 saniye içinde, uygun bir numaralandırma şeması kullanarak benzersiz bir kimlik atamalıdır.",
+          "Sipariş yönetim sistemi, operatör bir siparişi onayladığında, siparişe onaydan sonraki 2 saniye içinde, uygun bir numaralandırma şeması kullanarak benzersiz bir kimlik atamalıdır.",
           "Takip sistemi, en az 50 hedefi makul bir doğrulukla aynı anda izlemelidir."
         ]
       },
@@ -110,7 +108,7 @@
           "The tracking system shall track at least 50 targets simultaneously."
         ],
         "tr": [
-          "Operatör bir siparişi onayladığında sipariş yönetim sistemi, siparişe onaydan sonraki 2 saniye içinde benzersiz bir kimlik atamalıdır.",
+          "Sipariş yönetim sistemi, operatör bir siparişi onayladığında, siparişe onaydan sonraki 2 saniye içinde benzersiz bir kimlik atamalıdır.",
           "Takip sistemi, en az 50 hedefi aynı anda izlemelidir."
         ]
       },
@@ -132,24 +130,24 @@
         "en": [
           "The requirement or referenced document shall provide the information needed for implementation, including applicable inputs, outputs, conditions, operational states, and environmental boundaries.",
           "The requirement shall not contain unresolved 'To Be Determined' (TBD), 'To Be Resolved' (TBR), 'To Be Confirmed' (TBC), or equivalent placeholder markers.",
-          "Each condition or qualification and the logical relationship between multiple conditions shall be stated explicitly.",
+          "Each condition or limitation to which the requirement applies shall be stated explicitly. Where there are several conditions, it shall be stated explicitly whether they apply together (AND) or as alternatives (OR).",
           "When a requirement applies to multiple system or product elements, it shall identify each covered element, either by listing the elements explicitly or by referencing a uniquely identified document or definition that specifies them."
         ],
         "tr": [
           "Gereksinim veya atıf yapılan doküman, ilgili girdiler, çıktılar, koşullar, çalışma durumları ve çevresel sınırlar dâhil olmak üzere gerçekleştirim için gereken bilgileri sağlamalıdır.",
           "Gereksinim, çözümlenmemiş DSB veya TBD (Daha Sonra Belirlenecek / To Be Determined), DSÇ veya TBR (Daha Sonra Çözümlenecek / To Be Resolved), DST veya TBC (Daha Sonra Teyit Edilecek / To Be Confirmed) veya eşdeğer yer tutucu ifadeler içermemelidir.",
-          "Her koşul veya sınırlayıcı ifade ile birden fazla koşul arasındaki mantıksal ilişki açıkça belirtilmelidir.",
+          "Gereksinimin geçerli olduğu her koşul ve sınırlama açıkça yazılmalıdır. Birden fazla koşul varsa, bunların birlikte mi (VE) yoksa alternatif olarak mı (VEYA) geçerli olduğu açıkça belirtilmelidir.",
           "Bir gereksinim birden fazla sistem veya ürün öğesi için geçerliyse, gereksinimin hangi öğeler için geçerli olduğu açıkça listelenerek veya bu öğeleri tanımlayan benzersiz kimliği olan bir dokümana ya da tanıma atıf yapılarak belirtilmelidir."
         ]
       },
       "bad": {
         "en": [
-          "The system shall handle the daily status report for the control station as needed.",
-          "The monitoring system shall display the relevant connection status as needed."
+          "The system shall handle the daily status report for the control station.",
+          "The monitoring system shall display the status."
         ],
         "tr": [
-          "Sistem, kontrol istasyonuna yönelik günlük durum raporunu gerektiği gibi işlemelidir.",
-          "İzleme sistemi, ilgili bağlantı durumunu gerektiği gibi göstermelidir."
+          "Sistem, kontrol istasyonuna yönelik günlük durum raporunu işlemelidir.",
+          "İzleme sistemi, durumu göstermelidir."
         ]
       },
       "partial": {
@@ -158,7 +156,7 @@
           "The monitoring system shall display the connection status of applicable sensors."
         ],
         "tr": [
-          "Operatör rapor iletimini istediğinde sistem, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
+          "Sistem, operatör rapor iletimini istediğinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
           "İzleme sistemi, ilgili sensörlerin bağlantı durumunu göstermelidir."
         ]
       },
@@ -168,18 +166,18 @@
           "The monitoring system shall display the connection status of the sensors listed in Sensor List SL-01 [1]."
         ],
         "tr": [
-          "Operatör rapor iletimini istediğinde sistem, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu istekten sonraki 5 saniye içinde kontrol istasyonuna iletmelidir.",
+          "Sistem, operatör rapor iletimini istediğinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu istekten sonraki 5 saniye içinde kontrol istasyonuna iletmelidir.",
           "İzleme sistemi, Sensör Listesi SL-01 [1]'de listelenen sensörlerin bağlantı durumunu göstermelidir."
         ]
       },
       "rationale": {
         "en": [
-          "Topic 1 (Daily status report transmission):\n0 - 'handle ... as needed' does not identify the required behavior; the core behavior cannot be determined.\n1 - The behavior (transmit the report) is identified; the timing value is missing.",
-          "Topic 2 (Sensor connection status):\n0 - 'the relevant connection status ... as needed' states neither whose connection status nor when it is displayed, so the demanded behavior cannot be determined.\n1 - The behavior is known; 'applicable sensors' does not identify which sensors are covered."
+          "Topic 1 (Daily status report transmission):\n0 - 'handle' does not state what is to be done with the report (e.g., archive it, print it, send it to another system); the core behavior cannot be determined.\n1 - The behavior (transmit the report) is identified; the timing value is missing.",
+          "Topic 2 (Sensor connection status):\n0 - The requirement does not state what status is to be displayed, so the demanded behavior cannot be determined.\n1 - The behavior is known; 'applicable sensors' does not identify which sensors are covered."
         ],
         "tr": [
-          "Konu 1 (Günlük durum raporu iletimi):\n0 - 'gerektiği gibi işlemek' hangi davranışın istendiğini belirlemiyor; temel davranış belirlenemiyor.\n1 - Davranış (raporu iletmek) belirlenmiş; zamanlama değeri eksik.",
-          "Konu 2 (Sensör bağlantı durumu):\n0 - 'ilgili bağlantı durumu ... gerektiği gibi' ifadesi ne hangi öğelerin bağlantı durumunu ne de ne zaman gösterileceğini belirtiyor; talep edilen davranış belirlenemiyor.\n1 - Davranış biliniyor; 'ilgili sensörler' hangi sensörlerin kapsandığını belirtmiyor."
+          "Konu 1 (Günlük durum raporu iletimi):\n0 - 'işlemek' raporla ne yapılacağını (ör. arşivlemek, yazdırmak, başka bir sisteme göndermek) belirtmiyor; temel davranış belirlenemiyor.\n1 - Davranış (raporu iletmek) belirlenmiş; zamanlama değeri eksik.",
+          "Konu 2 (Sensör bağlantı durumu):\n0 - Neyin durumunun gösterileceği belirtilmiyor; talep edilen davranış belirlenemiyor.\n1 - Davranış biliniyor; 'ilgili sensörler' hangi sensörlerin kapsandığını belirtmiyor."
         ]
       }
     },
@@ -206,7 +204,7 @@
           "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1], log each status change, and, on the first day of each month, generate the monthly maintenance report specified in Report Template RT-02 [2]."
         ],
         "tr": [
-          "Duman algılandığında sistem, sesli alarmı etkinleştirmeli, tahliye güzergâhını göstermeli ve olayı kaydetmelidir.",
+          "Sistem, duman algıladığında, sesli alarmı etkinleştirmeli, tahliye güzergâhını göstermeli ve olayı kaydetmelidir.",
           "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermeli, her durum değişikliğini kaydetmeli ve Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
         ]
       },
@@ -216,7 +214,7 @@
           "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1] and log each status change."
         ],
         "tr": [
-          "Duman algılandığında sistem, sesli alarmı etkinleştirmeli ve olayı kaydetmelidir.",
+          "Sistem, duman algıladığında, sesli alarmı etkinleştirmeli ve olayı kaydetmelidir.",
           "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermeli ve her durum değişikliğini kaydetmelidir."
         ]
       },
@@ -226,7 +224,7 @@
           "2.1. The system shall display the current status of each equipment item listed in Equipment List EL-01 [1].\n2.2. The system shall log each status change of each equipment item listed in Equipment List EL-01 [1].\n2.3. On the first day of each month, the system shall generate the monthly maintenance report specified in Report Template RT-02 [2]."
         ],
         "tr": [
-          "1.1. Duman algılandığında sistem, sesli alarmı etkinleştirmelidir.\n1.2. Duman algılandığında sistem, tahliye güzergâhını göstermelidir.\n1.3. Duman algılandığında sistem, olayı kaydetmelidir.",
+          "1.1. Sistem, duman algıladığında, sesli alarmı etkinleştirmelidir.\n1.2. Sistem, duman algıladığında, tahliye güzergâhını göstermelidir.\n1.3. Sistem, duman algıladığında, olayı kaydetmelidir.",
           "2.1. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermelidir.\n2.2. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın her durum değişikliğini kaydetmelidir.\n2.3. Sistem, Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
         ]
       },
@@ -247,14 +245,14 @@
       "rules": {
         "en": [
           "The requirement shall be stated so that its realization can be objectively verified by an appropriate method such as Test, Analysis, Inspection, or Demonstration.",
-          "Quantitative attributes shall be accompanied by appropriate measurement units (e.g., kg, ms, MHz, km/h).",
+          "Numerical values that express a measurable quantity shall be accompanied by appropriate measurement units (e.g., kg, ms, MHz, km/h).",
           "Quantitative performance requirements shall specify applicable numerical thresholds, limits, or acceptable tolerance ranges (e.g., less than, greater than or equal to, plus or minus). Qualitative requirements shall have objective, observable acceptance criteria.",
           "Where timing behavior is relevant to the required performance or successful operation of the system, requirements involving asynchronous operations, communication, or data transfer shall specify appropriate and bounded timing constraints (e.g., maximum latency, response timeout, or retry limits)."
         ],
         "tr": [
           "Gereksinim, gerçekleştirilme durumunun Test, Analiz, Muayene veya Gösterim gibi uygun bir yöntemle nesnel olarak doğrulanabileceği şekilde ifade edilmelidir.",
-          "Nicel özellikler uygun ölçü birimleriyle (ör. kg, ms, MHz, km/sa) birlikte verilmelidir.",
-          "Nicel performans gereksinimleri, ilgili sayısal eşikleri, sınırları veya kabul edilebilir tolerans aralıklarını (ör. küçüktür, büyük veya eşittir, artı veya eksi) belirtmelidir. Nitel gereksinimlerin nesnel ve gözlemlenebilir kabul ölçütleri olmalıdır.",
+          "Ölçülebilir bir büyüklüğü ifade eden sayısal değerler, uygun ölçü birimleriyle (ör. kg, ms, MHz, km/sa) birlikte verilmelidir.",
+          "Performansı sayısal olarak ifade edilen gereksinimler, ilgili eşikleri, sınırları veya kabul edilebilir tolerans aralıklarını (ör. küçüktür, büyük veya eşittir, artı veya eksi) belirtmelidir. Sayısal olmayan gereksinimlerin nesnel ve gözlemlenebilir kabul ölçütleri olmalıdır.",
           "Zamanlama davranışının sistemin gerekli performansı veya başarılı çalışması açısından etkili olduğu durumlarda, eş zamansız işlemleri, haberleşmeyi veya veri aktarımını içeren gereksinimler uygun ve sınırları belirlenmiş zaman kısıtlarını (ör. en yüksek gecikme süresi, yanıt zaman aşımı veya yeniden deneme sınırları) belirtmelidir."
         ]
       },
@@ -278,7 +276,7 @@
         ],
         "tr": [
           "Alarm paneli, aktif alarmları alarm listesinde yüksek düzeyde netlikle göstermelidir.",
-          "Komut iletildikten sonra 100 ms içinde onay alınmazsa kontrol birimi, onay alınana kadar komutu yeniden iletmelidir.",
+          "Kontrol birimi, komut iletildikten sonra 100 ms içinde onay alınmazsa, onay alınana kadar komutu yeniden iletmelidir.",
           "Isıtıcı kontrol birimi, su sıcaklığını 2 toleransla 70 °C'de tutmalıdır."
         ]
       },
@@ -290,7 +288,7 @@
         ],
         "tr": [
           "Alarm paneli, alarm listesindeki her aktif alarmın yanında 'ACTIVE' durum etiketini göstermelidir.",
-          "Komut iletildikten sonra 100 ms içinde onay alınmazsa kontrol birimi, her yeniden iletimden sonra onay için en fazla 100 ms bekleyerek komutu en fazla üç kez yeniden iletmelidir.",
+          "Kontrol birimi, komut iletildikten sonra 100 ms içinde onay alınmazsa, her yeniden iletimden sonra onay için en fazla 100 ms bekleyerek komutu en fazla üç kez yeniden iletmelidir.",
           "Isıtıcı kontrol birimi, su sıcaklığını ±2 °C toleransla 70 °C'de tutmalıdır."
         ]
       },
@@ -303,7 +301,7 @@
         "tr": [
           "Konu 1 (Aktif alarm gösterimi):\n0 - 'kolayca ayırt edilebilir' nesnel bir geçme/kalma ölçütü içermiyor; temel davranış doğrulanamaz.\n1 - Alarmların gösterimi doğrulanabilir; ancak 'yüksek düzeyde netlik' tanımsız bir kabul ölçütü.",
           "Konu 2 (Komut yeniden iletimi):\n0 - 'uygun şekilde işlemek' gözlemlenebilir bir davranış belirtmiyor; doğrulanamaz.\n1 - Temel davranış ve ilk 100 ms zaman aşımı doğrulanabilir; yeniden iletim sayısı ve her yeniden iletimden sonraki bekleme süresi sınırlandırılmamış.",
-          "Konu 3 (Isıtıcı ayar değeri):\n0 - Tek nicel değer (70) birimsiz; nesnel uygunluk kararı verilemez.\n1 - Ayar değeri (70 °C) açık ve temel davranış doğrulanabilir; toleransın birimi eksik."
+          "Konu 3 (Isıtıcı ayar değeri):\n0 - Tek sayısal değer (70) birimsiz; nesnel uygunluk kararı verilemez.\n1 - Ayar değeri (70 °C) açık ve temel davranış doğrulanabilir; toleransın birimi eksik."
         ]
       }
     },
@@ -312,15 +310,15 @@
       "name_en": "Conforming",
       "rules": {
         "en": [
-          "The requirement shall be a complete sentence with a subject, 'shall', and a verb specifying the required behavior or property. Conditions, objects, and constraints shall be included only where needed; condition clauses shall clearly identify the applicable event, state, or fault.",
-          "Active voice is mandatory. The responsible system, subsystem, software, hardware, or other system element shall be the grammatical subject of the main clause.",
+          "The requirement shall be a complete sentence with a subject, 'shall', and a verb specifying the required behavior or property. Conditions, objects, and constraints shall be included only where needed; condition clauses shall clearly identify the applicable event or state.",
+          "Active voice is mandatory. The responsible system, subsystem, software, hardware, or other system element shall be the grammatical subject of the main clause. A past participle (e.g., 'received') alone is not evidence of passive voice; the subject of the main clause determines the voice.",
           "Positive statements are recommended. Negative requirement statements shall be explicit and logically clear.",
           "The statement shall be free of spelling, grammar, punctuation, and capitalization errors.",
           "The requirement statement shall not include its purpose or rationale. These may be recorded in a separate Rationale attribute."
         ],
         "tr": [
-          "Gereksinim, açıkça belirtilmiş bir sorumlu özne, zorunluluk bildiren \"-malıdır/-melidir\" kipi ve gerekli davranışı veya özelliği belirten bir fiil içeren tam bir cümle olmalıdır. Koşullar, nesneler ve kısıtlar yalnızca gerekli olduklarında eklenmeli; koşul yan cümleleri geçerli olayı, durumu veya arızayı açıkça tanımlamalıdır.",
-          "Etken çatı zorunludur. Sorumlu sistem, alt sistem, yazılım, donanım veya diğer sistem öğesi ana cümlenin açık dil bilgisel öznesi olmalıdır. \"-il\", \"-ıl\", \"-ul\", \"-ül\", \"-in\", \"-ın\", \"-un\", \"-ün\" ekleri ve ünlüden sonra gelen \"-n\" ekleri edilgen yapı açısından değerlendirilir; ancak ekin bulunması tek başına edilgenlik kanıtı değildir.",
+          "Gereksinim, açıkça belirtilmiş bir sorumlu özne, zorunluluk bildiren \"-malıdır/-melidir\" kipi ve gerekli davranışı veya özelliği belirten bir fiil içeren tam bir cümle olmalıdır. Koşullar, nesneler ve kısıtlar yalnızca gerekli olduklarında eklenmeli; koşul yan cümleleri geçerli olayı veya durumu açıkça tanımlamalıdır.",
+          "Etken çatı zorunludur. Sorumlu sistem, alt sistem, yazılım, donanım veya diğer sistem öğesi ana cümlenin açık dil bilgisel öznesi olmalıdır. \"-il\", \"-ıl\", \"-ul\", \"-ül\", \"-in\", \"-ın\", \"-un\", \"-ün\" ekleri ve ünlüden sonra gelen \"-n\" ekleri edilgen yapı açısından değerlendirilir. Edilgen ek (ör. \"alınan\") tek başına edilgenlik kanıtı değildir; ana cümlenin öznesine bakılır.",
           "Olumlu ifadelerin kullanılması önerilir. Olumsuz gereksinim ifadeleri açık ve mantıksal açıdan anlaşılır olmalıdır.",
           "Gereksinim metni yazım, dil bilgisi, noktalama ve büyük-küçük harf hataları içermemelidir.",
           "Gereksinim ifadesi amacını veya gerekçesini içermemelidir. Amaç veya gerekçe ayrı bir gerekçe özniteliğinde kaydedilebilir."

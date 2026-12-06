@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { fill, pickLang, type HintMetric, type LanguagePref, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
 import { assignBatch, fetchBriefingMinSeconds, getBriefingProgress, isSessionClosed, saveBriefingView } from '../lib/session'
+import { sampleItems, sampleText } from '../lib/rubricView'
+import HintLists from './HintLists'
 
 /**
  * K4b Briefing (SRS v1.4 FR-BRF, D-39, D-40).
@@ -180,24 +182,7 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
             {hint && (
               <div className="hint-panel">
                 <h3 className="bf-h">{t.hints_heading}</h3>
-                <h4>{t.hint_rules}</h4>
-                <ol>{hint.rules[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-                <h4>{t.hint_bad}</h4>
-                <ol>{hint.bad[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-                {hint.partial?.[lang]?.length ? (
-                  <>
-                    <h4>{t.hint_partial}</h4>
-                    <ol>{hint.partial[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-                  </>
-                ) : null}
-                <h4>{t.hint_good}</h4>
-                <ol>{hint.good[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-                {hint.rationale?.[lang]?.length ? (
-                  <>
-                    <h4>{t.hint_rationale}</h4>
-                    <ol className="rationale">{hint.rationale[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-                  </>
-                ) : null}
+                <HintLists hint={hint} lang={lang} labels={{ rules: t.hint_rules, bad: t.hint_bad, partial: t.hint_partial, good: t.hint_good, rationale: t.hint_rationale }} />
               </div>
             )}
 
@@ -206,15 +191,20 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
               <p>{m.guidance[lang]}</p>
               <dl>
                 {(['0', '1', '2'] as const).map((k) => {
-                  const sample = m.samples?.find((s) => s.score === Number(k) && (lang === 'en' ? s.text_en : s.text))
-                  const sampleText = sample ? (lang === 'en' ? sample.text_en : sample.text) : null
-                  const reason = sample ? (lang === 'en' ? sample.reason_en : sample.reason_tr) : null
+                  const sample = m.samples?.find((s) => s.score === Number(k) && sampleText(s, lang))
                   return (
                     <div key={k}>
                       <dt><b>{k}</b> {config.scale[k].label[lang]}</dt>
                       <dd>{m.anchors[k][lang]}</dd>
-                      {sampleText && (
-                        <dd className="sample"><span className="sample-label">{t.sample_label}:</span> “{sampleText}”{reason && <span className="muted"> — {reason}</span>}</dd>
+                      {sample && (
+                        <dd className="sample">
+                          {sampleItems(sample, lang).map((it, i) => (
+                            <div key={i}>
+                              <span className="sample-label">{t.sample_label}:</span> “{it.text}”
+                              {it.reason && <span className="muted"> — {it.reason}</span>}
+                            </div>
+                          ))}
+                        </dd>
                       )}
                     </div>
                   )

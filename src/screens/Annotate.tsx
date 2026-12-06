@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { fill, rubricLangFor, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
 import { isSessionClosed, type BatchItem, type MetricScore } from '../lib/session'
+import { sampleItems as sharedSampleItems, sampleText as sharedSampleText, type Sample } from '../lib/rubricView'
+import HintLists from './HintLists'
 
 type Draft = Record<string, MetricScore>
 
@@ -292,16 +294,8 @@ function MetricRow({
   const [noteOpen, setNoteOpen] = useState(Boolean(value?.note))
   const noteRef = useRef<HTMLTextAreaElement>(null)
   const group = `${m.id}-score`
-  const sampleText = (s: NonNullable<RubricMetric['samples']>[number]) => (lang === 'en' ? s.text_en ?? null : s.text)
-  const sampleReason = (s: NonNullable<RubricMetric['samples']>[number]) => (lang === 'en' ? s.reason_en : s.reason_tr)
-  // A sample cell may hold several examples (one per line). If the rationale has the same number of lines, each example is followed by its own rationale; otherwise all examples come first and the rationale follows once.
-  const sampleItems = (s: NonNullable<RubricMetric['samples']>[number]) => {
-    const texts = (sampleText(s) ?? '').split('\n').map((x) => x.trim()).filter(Boolean)
-    const reasons = (sampleReason(s) ?? '').split('\n').map((x) => x.trim()).filter(Boolean)
-    if (texts.length > 1 && reasons.length === texts.length) return texts.map((text, i) => ({ text, reason: reasons[i] }))
-    if (texts.length > 1) return texts.map((text, i) => ({ text, reason: i === texts.length - 1 ? reasons.join(' ') : '' }))
-    return [{ text: texts[0] ?? '', reason: reasons.join(' ') }]
-  }
+  const sampleText = (s: Sample) => sharedSampleText(s, lang)
+  const sampleItems = (s: Sample) => sharedSampleItems(s, lang)
   const noteLen = value?.note?.length ?? 0
   // Note field starts one line high (same height as a metric row) and grows with the text up to NOTE_MAX_LINES lines
   useEffect(() => {
@@ -376,24 +370,7 @@ function MetricRow({
             <h3 className="panel-title">{t.hint_heading ?? 'Metrik Rehberi'}</h3>
             <button type="button" className="panel-close" onClick={() => setHintOpen(false)} aria-label={t.hint_hide}>{lbl.close_short} ✕</button>
           </div>
-          <h4>{t.hint_rules}</h4>
-          <ol>{hint.rules[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-          <h4>{t.hint_bad}</h4>
-          <ol>{hint.bad[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-          {hint.partial?.[lang]?.length ? (
-            <>
-              <h4>{t.hint_partial ?? 'Kısmen uyumlu örnekler'}</h4>
-              <ol>{hint.partial[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-            </>
-          ) : null}
-          <h4>{t.hint_good}</h4>
-          <ol>{hint.good[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-          {hint.rationale?.[lang]?.length ? (
-            <>
-              <h4>{t.hint_rationale ?? 'Puan gerekçeleri (0 ve 1)'}</h4>
-              <ol className="rationale">{hint.rationale[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
-            </>
-          ) : null}
+          <HintLists hint={hint} lang={lang} labels={{ rules: t.hint_rules, bad: t.hint_bad, partial: t.hint_partial ?? 'Kısmen uyumlu örnekler', good: t.hint_good, rationale: t.hint_rationale ?? 'Puan gerekçeleri (0 ve 1)' }} />
         </div>
       )}
 
