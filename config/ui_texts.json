@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of all annotator-facing screen texts (ADD-02 §7). K1 and K2 are Turkish; from the information form on the interface language follows the top-bar toggle (default Turkish, D-86); 'en' blocks are optional and missing English keys fall back to Turkish. Edit here, then run: python scripts/build_ui_texts_sql.py --out <file>.sql and run the SQL in Supabase SQL Editor. Drafts until advisor and ethics approval (NFR-ETH-001).",
-  "ui_texts_version": "2.38",
+  "ui_texts_version": "2.39",
   "app_name": {
     "en": "Requirements Quality Metrics Evaluation Survey",
     "tr": "Gereksinim Kalite Metrikleri Değerlendirme Araştırması"
@@ -16,21 +16,20 @@
           "heading": "",
           "paragraphs": [
             "Sayın gönüllü,",
-            "Ankara Üniversitesi Fen Bilimleri Enstitüsü, Yapay Zekâ Teknolojileri Tezli Yüksek Lisans Programı kapsamında yürütülen “Büyük Dil Modelleri Kullanarak Gereksinim Belirtimlerinin Otomatik Kalite Değerlendirmesi” başlıklı tez çalışmasına katılmak üzere davet edilmiş bulunuyorsunuz. Bu çalışmaya yalnızca 18 yaşını doldurmuş gönüllüler katılabilir. Bu araştırmada yer almayı kabul etmeden önce, araştırmanın ne amaçla yapılmak istendiğini anlamanız ve kararınızı bu bilgilendirme çerçevesinde özgürce vermeniz gerekmektedir.",
-            "Aşağıdaki bilgileri lütfen dikkatlice okuyunuz, sorularınız olursa sorunuz ve açık yanıtlar isteyiniz."
+            "Ankara Üniversitesi Fen Bilimleri Enstitüsü, Yapay Zekâ Teknolojileri Tezli Yüksek Lisans Programı kapsamında yürütülen “Büyük Dil Modelleri Kullanarak Gereksinim Belirtimlerinin Otomatik Kalite Değerlendirmesi” başlıklı tez çalışmasına katılmak üzere davet edilmiş bulunuyorsunuz. Bu çalışmaya yalnızca 18 yaşını doldurmuş gönüllüler katılabilir. Bu araştırmada yer almayı kabul etmeden önce, araştırmanın ne amaçla yapılmak istendiğini anlamanız ve kararınızı bu bilgilendirme çerçevesinde özgürce vermeniz gerekmektedir."
           ]
         },
         {
           "heading": "Araştırmanın Amacı ve Kapsamı",
           "paragraphs": [
-            "Bu araştırmanın amacı, yazılı gereksinim belirtimlerindeki cümlelerin kalitesini altı ölçüt (Uygunluk, Açıklık, Tamlık, Tekillik, Doğrulanabilirlik ve Biçimsel Uyum) açısından puanlamaktır. Bu puanlar, tezin ilerleyen safhalarında verinin etiketlenmesinde ve yerel bilgisayarlarda çalışacak küçük dil modellerinin eğitilmesinde kullanılacaktır. Eğitilen küçük dil modelleri çevrimdışı (yerel) ortamda çalıştırılarak gereksinimlerin kalitesini otomatik olarak değerlendirecektir.",
+            "Bu araştırmanın amacı, yazılı gereksinim belirtimlerindeki cümlelerin kalitesini altı ölçüt (Uygunluk, Açıklık, Tamlık, Tekillik, Doğrulanabilirlik ve Biçimsel Uyum) açısından puanlamaktır. Bu puanlarla üretilecek etiketli veri, tezin ilerleyen safhalarında, yerel bilgisayarlarda çalışacak küçük dil modellerinin eğitilmesinde kullanılacaktır. Gereksinim kalite metrikleri ve ölçütleri ISO/IEC/IEEE 29148:2018, NASA SP-2016-6105 Rev 2, MIL-STD-961E (Change 5) ve INCOSE Guide for Writing Requirements kullanılarak oluşturulmuştur.",
             "Puanlamanız beklenen gereksinimler, açık kaynaklarda yer alan Promise+ veri setinden alınmıştır. Sizden, İngilizce gereksinimleri veya çeviriyle elde edilen Türkçe karşılıklarını, verilen puanlama ölçütüne göre (0, 1 veya 2 puanla) değerlendirmeniz beklenmektedir. İhtiyaç duyacağınız teknik bilgiler ilerleyen sayfalarda yer alacaktır."
           ]
         },
         {
           "heading": "Araştırmaya Katılacak Kişilerin Harcayacağı Süre",
           "paragraphs": [
-            "Araştırma kapsamında gönüllülerden önce Katılımcı Bilgi Formu’nu doldurmaları, ardından çevrimiçi değerlendirme aracında en az 1 set (20 gereksinim) tamamlamaları beklenmektedir. Her bir set, katılımcının bu konudaki tecrübesine bağlı olarak 29–45 dakika süreceği öngörülmektedir. (Aydınlatılmış Onam Formu ve Bilgi formunun doldurulması yaklaşık 3 dakika, ölçüt tanıtımı (brifing) 6–12 dakika, değerlendirme 20–30 dakika). Değerlendirmeyi çevrimiçi olarak yapabilir; istediğiniz zaman ara verebilirsiniz."
+            "Araştırma kapsamında gönüllülerden önce Katılımcı Bilgi Formu’nu doldurmaları, ardından çevrimiçi değerlendirme aracında en az 1 set (20 gereksinim) tamamlamaları beklenmektedir. Her bir setin, katılımcının bu konudaki tecrübesine bağlı olarak 25–45 dakika süreceği öngörülmektedir. Değerlendirmeye istediğiniz zaman ara verip, aynı tarayıcı (browser) kullanarak daha sonra devam edebilirsiniz."
           ]
         },
         {
@@ -44,7 +43,7 @@
         {
           "heading": "Kaydedilen Veriler",
           "paragraphs": [
-            "Araştırma kapsamında yalnızca şu veriler kaydedilir: oturum kimliği, değerlendirici kodu, onam sürümü, oturum zamanları, değerlendirme dili ve katılımcı türü; katılımcı türüne göre isteğe bağlı olarak çalışılan rol, çalışma yılı aralığı, öğrenim seviyesi, lisans sınıfı ve okul / bölüm bilgisi; verdiğiniz puanlar, varsa açıklayıcı notlarınız, her gereksinim değerlendirmesi için harcanan süre, metrik açıklamalarının görüntülenme süreleri, dikkat sorularına verilen yanıtlar ile bu yanıtlardan hesaplanan tutarlılık ve hız kontrol göstergeleri; hata kayıtları (tarayıcı bilgisi, hata mesajı); teşekkür ekranında isteğe bağlı olarak yazılan yorumlar.",
+            "Araştırma kapsamında yalnızca şu veriler kaydedilir: oturum kimliği, değerlendirici kodu, oturum zamanları, değerlendirme dili ve katılımcı türü; katılımcı türüne göre isteğe bağlı olarak çalışılan rol, çalışma yılı aralığı, öğrenim seviyesi, lisans sınıfı ve okul / bölüm bilgisi; verdiğiniz puanlar, varsa açıklayıcı notlarınız, her gereksinim değerlendirmesi için harcanan süre, metrik açıklamalarının görüntülenme süreleri, dikkat sorularına verilen yanıtlar ile bu yanıtlardan hesaplanan tutarlılık ve hız kontrol göstergeleri; hata kayıtları (tarayıcı bilgisi, hata mesajı); teşekkür ekranında isteğe bağlı olarak yazılan yorumlar.",
             "Ses veya görüntü kaydı yapılmayacaktır.",
             "Bilgi formundaki serbest metin yazılabilen “Diğer” ve “Okul / Bölüm” gibi alanlara adınızı ve iletişim bilgilerinizi yazmayınız. Seçmeli isteğe bağlı sorular ve metin alanları boş bırakılabilir. Oturum kimliğiniz, değerlendirme sonunda ekranda size gösterilecektir."
           ]
