@@ -234,6 +234,15 @@ export default function Annotate({
 }
 
 /** Lit yellow bulb (light rays included), shown on both K5 links. */
+/** Open/closed indicator on the guide buttons (down = closed, up = open). */
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg className="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+      <path d={open ? 'M2 8 L6 4 L10 8' : 'M2 4 L6 8 L10 4'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 function Bulb() {
   return (
     <svg className="bulb" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -255,8 +264,8 @@ function Bulb() {
 function tableLabels(english: boolean, ui: object) {
   const u = ui as Record<string, string | undefined>
   const d = english
-    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
-    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
+    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', close_short: 'Close', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
+    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', close_short: 'Kapat', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, u[k] ?? v])) as typeof d
 }
 
@@ -323,10 +332,10 @@ function MetricRow({
         <div className="mc-tools">
           {hint && (
             <button type="button" className="chip chip-metric hint-link" aria-expanded={hintOpen} aria-label={hintOpen ? t.hint_hide : t.hint_button} title={hintOpen ? t.hint_hide : t.hint_button}
-              onClick={() => setHintOpen(!hintOpen)}><Bulb />{lbl.hint_short}</button>
+              onClick={() => setHintOpen(!hintOpen)}><Bulb />{lbl.hint_short}<Chevron open={hintOpen} /></button>
           )}
           <button type="button" className="chip chip-scoring hint-link" aria-expanded={detailsOpen} aria-label={detailsOpen ? t.details_hide : t.details_button} title={detailsOpen ? t.details_hide : t.details_button}
-            onClick={() => setDetailsOpen(!detailsOpen)}><Bulb />{lbl.details_short}</button>
+            onClick={() => setDetailsOpen(!detailsOpen)}><Bulb />{lbl.details_short}<Chevron open={detailsOpen} /></button>
         </div>
         <p className="question" lang={lang}>{m.question[lang]}</p>
         <div className="scores" role="radiogroup" aria-label={`${m.name_tr} / ${m.name_en}`}>
@@ -355,7 +364,10 @@ function MetricRow({
 
       {hintOpen && hint && (
         <div className="hint-panel" lang={lang}>
-          <h3 className="panel-title">{t.hint_heading ?? 'Metrik Rehberi'}</h3>
+          <div className="panel-head">
+            <h3 className="panel-title">{t.hint_heading ?? 'Metrik Rehberi'}</h3>
+            <button type="button" className="panel-close" onClick={() => setHintOpen(false)} aria-label={t.hint_hide}>{lbl.close_short} ✕</button>
+          </div>
           <h4>{t.hint_rules}</h4>
           <ol>{hint.rules[lang].map((r, i) => <li key={i}>{r}</li>)}</ol>
           <h4>{t.hint_bad}</h4>
@@ -379,7 +391,10 @@ function MetricRow({
 
       {detailsOpen && (
         <div className="details-panel" lang={lang}>
-          <h3 className="panel-title">{t.details_heading ?? 'Puanlama Rehberi'}</h3>
+          <div className="panel-head">
+            <h3 className="panel-title">{t.details_heading ?? 'Puanlama Rehberi'}</h3>
+            <button type="button" className="panel-close" onClick={() => setDetailsOpen(false)} aria-label={t.details_hide}>{lbl.close_short} ✕</button>
+          </div>
           <p>{m.guidance[lang]}</p>
           <dl>
             {(['0', '1', '2'] as const).map((k) => {
