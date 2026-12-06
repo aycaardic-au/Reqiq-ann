@@ -294,6 +294,14 @@ function MetricRow({
   const group = `${m.id}-score`
   const sampleText = (s: NonNullable<RubricMetric['samples']>[number]) => (lang === 'en' ? s.text_en ?? null : s.text)
   const sampleReason = (s: NonNullable<RubricMetric['samples']>[number]) => (lang === 'en' ? s.reason_en : s.reason_tr)
+  // A sample cell may hold several examples (one per line). If the rationale has the same number of lines, each example is followed by its own rationale; otherwise all examples come first and the rationale follows once.
+  const sampleItems = (s: NonNullable<RubricMetric['samples']>[number]) => {
+    const texts = (sampleText(s) ?? '').split('\n').map((x) => x.trim()).filter(Boolean)
+    const reasons = (sampleReason(s) ?? '').split('\n').map((x) => x.trim()).filter(Boolean)
+    if (texts.length > 1 && reasons.length === texts.length) return texts.map((text, i) => ({ text, reason: reasons[i] }))
+    if (texts.length > 1) return texts.map((text, i) => ({ text, reason: i === texts.length - 1 ? reasons.join(' ') : '' }))
+    return [{ text: texts[0] ?? '', reason: reasons.join(' ') }]
+  }
   const noteLen = value?.note?.length ?? 0
   // Note field starts one line high (same height as a metric row) and grows with the text up to NOTE_MAX_LINES lines
   useEffect(() => {
@@ -405,8 +413,12 @@ function MetricRow({
                   <dd>{m.anchors[k][lang]}</dd>
                   {sample && (
                     <dd className="sample">
-                      <span className="sample-label">{t.sample_label ?? 'Örnek'}:</span> “{sampleText(sample)}”
-                      {sampleReason(sample) && <span className="muted"> — {sampleReason(sample)}</span>}
+                      {sampleItems(sample).map((it, i) => (
+                        <div key={i}>
+                          <span className="sample-label">{t.sample_label ?? 'Örnek'}:</span> “{it.text}”
+                          {it.reason && <span className="muted"> — {it.reason}</span>}
+                        </div>
+                      ))}
                     </dd>
                   )}
                 </div>

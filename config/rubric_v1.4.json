@@ -1,6 +1,6 @@
 {
   "version_label": "v1.10",
-  "source": "Scoring_Rubric_v1.10.xlsx (Drive: 5.Rubrick)",
+  "source": "new.xlsx (Drive: 5.Rubrick)",
   "status": "Synced from v1.10 workbook: TR verbatim; EN from workbook.",
   "scale": {
     "0": {
@@ -374,8 +374,8 @@
           "score": 2,
           "text": "Sistem, aldığı her ağ alarmını olay günlüğüne kaydetmelidir.\nSistem, operatörün seçtiği tarih aralığındaki olay günlüğü kayıtlarını yazdırabilmelidir.",
           "text_en": "The system shall record each network alarm it receives in the event log.\nThe system shall be able to print the event log records in a date range selected by the operator.",
-          "reason_tr": "etken ana yapı ve \"-malıdır\" kipi uygun. 2 (yetenek örneği): etken ana yapı ve özne var; \"-ebilmelidir\" istek üzerine kullanılan bir yeteneği anlatır, tek başına kusur değildir.",
-          "reason_en": "active main clause and 'shall' usage is compliant. 2 (capability example): active main clause with a responsible subject; 'shall be able to' states a capability used on demand and is not by itself a defect."
+          "reason_tr": "etken ana yapı ve \"-malıdır\" kipi uygun.\netken ana yapı ve özne var; \"-ebilmelidir\" istek üzerine kullanılan bir yeteneği anlatır, tek başına kusur değildir.",
+          "reason_en": "active main clause and 'shall' usage is compliant.\nactive main clause with a responsible subject; 'shall be able to' states a capability used on demand and is not by itself a defect."
         }
       ],
       "name_tr_status": "confirmed (user decision, 11 Nov 2026)"
