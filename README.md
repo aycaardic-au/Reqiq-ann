@@ -53,8 +53,8 @@ migration has run; old code keeps working after a migration.
   (Annotate and Briefing, TR and EN). The labels "Gerekçe" / "Rationale" and the headings "… and Rationales (Score=0/1)" are
   set in code (defaults, no `ui_texts.json` key); the leading "0 - " / "1 - " of a metric-guide rationale line is dropped in the
   display. If a hint has no per-example rationales, the old single "Rationale" section is shown instead (headings unchanged).
-- Score scale legend (annotation screen header, "Score scale: 0 Non-Compliant · 1 Partially Compliant · 2 Compliant"):
-  label in `tableLabels` (`Annotate.tsx`), style `.mh-legend` in `index.css`; hidden below 1100 px width.
+- Score scale (annotation screen, strip above the column headers: "**Score:** 0 Non-Compliant · 1 Partially Compliant · 2 Compliant";
+  Turkish "**Puan:** …"): markup in `Annotate.tsx` (`.mt-scale`), label = the Score column title (`col_score`), style in `index.css`.
 - Version label (migration 0045): a new configuration version is named `UI <ui_texts_version> | Rubrik <rubric version_label>`
   from the merged content, so the label does not depend on which file was uploaded last. A label typed in İçe aktar
   overrides it. Hints carry no version, so a hints-only upload keeps the same label (see date and note in the list).

@@ -178,13 +178,13 @@ export default function Annotate({
       {restored && ui.draft_restored && <p className="notice" role="status">{ui.draft_restored}</p>}
 
       <div className="mtable" role="group" aria-label={ui.requirement_title}>
+        <div className="mt-scale" aria-hidden="true">
+          <b>{lbl.col_score}:</b> {(['0', '1', '2'] as const).map((k) => `${k} ${config.scale[k].label[lang]}`).join(' · ')}
+        </div>
         <div className="mt-head" aria-hidden="true">
           <span className="mh-name">{lbl.col_metric}</span>
           <span className="mh-tools" />
-          <span className="mh-q">
-            <span>{lbl.col_question}</span>
-            <span className="mh-legend" lang={lang}>{lbl.scale_prefix} {(['0', '1', '2'] as const).map((k) => `${k} ${config.scale[k].label[lang]}`).join(' · ')}</span>
-          </span>
+          <span className="mh-q">{lbl.col_question}</span>
           <span className="mh-score">{lbl.col_score}</span>
           <span className="mh-note">{lbl.col_note}</span>
         </div>
@@ -266,8 +266,8 @@ function Bulb() {
 function tableLabels(english: boolean, ui: object) {
   const u = ui as Record<string, string | undefined>
   const d = english
-    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', close_short: 'Close', scale_prefix: 'Score scale:', reason_label: 'Rationale', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
-    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', close_short: 'Kapat', scale_prefix: 'Puan ölçeği:', reason_label: 'Gerekçe', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
+    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', close_short: 'Close', reason_label: 'Rationale', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
+    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', close_short: 'Kapat', reason_label: 'Gerekçe', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, u[k] ?? v])) as typeof d
 }
 
