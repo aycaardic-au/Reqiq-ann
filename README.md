@@ -55,6 +55,8 @@ migration has run; old code keeps working after a migration.
   display. If a hint has no per-example rationales, the old single "Rationale" section is shown instead (headings unchanged).
 - Score scale (annotation screen, strip above the column headers: "**Score:** 0 Non-Compliant · 1 Partially Compliant · 2 Compliant";
   Turkish "**Puan:** …"): markup in `Annotate.tsx` (`.mt-scale`), label = the Score column title (`col_score`), style in `index.css`.
+  The strip and the column headers (`.mt-sticky`) stay under the sticky requirement box while the rows scroll (top offset
+  `--req-h`, measured in `Annotate.tsx`; not sticky when the window is lower than 560 px).
 - Version label (migration 0045): a new configuration version is named `UI <ui_texts_version> | Rubrik <rubric version_label>`
   from the merged content, so the label does not depend on which file was uploaded last. A label typed in İçe aktar
   overrides it. Hints carry no version, so a hints-only upload keeps the same label (see date and note in the list).

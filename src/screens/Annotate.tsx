@@ -76,6 +76,18 @@ export default function Annotate({
   const reqRef = useRef<HTMLElement>(null)
 
   const item = items[idx]
+  // The column headers stick right under the (sticky) requirement box, whose height depends on the text length
+  useEffect(() => {
+    const el = reqRef.current
+    const host = el?.parentElement
+    if (!el || !host) return
+    const set = () => host.style.setProperty('--req-h', `${el.offsetHeight}px`)
+    set()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [item.batch_item_id])
   const pageCount = Math.max(1, Math.ceil(items.length / PAGE))
   const pageNow = peek && peek.forIdx === idx ? peek.page : Math.floor(idx / PAGE)
   const lang = uiLang // rubric content (questions, guidance, hints) follows the interface language
@@ -178,15 +190,17 @@ export default function Annotate({
       {restored && ui.draft_restored && <p className="notice" role="status">{ui.draft_restored}</p>}
 
       <div className="mtable" role="group" aria-label={ui.requirement_title}>
-        <div className="mt-scale" aria-hidden="true">
-          <b>{lbl.col_score}:</b> {(['0', '1', '2'] as const).map((k) => `${k} ${config.scale[k].label[lang]}`).join(' · ')}
-        </div>
-        <div className="mt-head" aria-hidden="true">
-          <span className="mh-name">{lbl.col_metric}</span>
-          <span className="mh-tools" />
-          <span className="mh-q">{lbl.col_question}</span>
-          <span className="mh-score">{lbl.col_score}</span>
-          <span className="mh-note">{lbl.col_note}</span>
+        <div className="mt-sticky" aria-hidden="true">
+          <div className="mt-scale">
+            <b>{lbl.col_score}:</b> {(['0', '1', '2'] as const).map((k) => `${k} ${config.scale[k].label[lang]}`).join(' · ')}
+          </div>
+          <div className="mt-head">
+            <span className="mh-name">{lbl.col_metric}</span>
+            <span className="mh-tools" />
+            <span className="mh-q">{lbl.col_question}</span>
+            <span className="mh-score">{lbl.col_score}</span>
+            <span className="mh-note">{lbl.col_note}</span>
+          </div>
         </div>
         {metrics.map((m, i) => (
           <MetricRow
