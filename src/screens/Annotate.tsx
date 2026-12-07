@@ -60,6 +60,15 @@ export default function Annotate({
     for (const it of items) if (local[it.batch_item_id]) merged[it.batch_item_id] = local[it.batch_item_id]
     return merged
   })
+  // Items whose unsaved selections were loaded from this browser's stored drafts when the screen opened (page reload / return).
+  // Only these get the "selections restored" notice; selections the user has just made on this screen do not.
+  const [restoredIds, setRestoredIds] = useState<Set<number>>(() => {
+    const local = loadDrafts()
+    return new Set(items.filter((it) => {
+      const l = local[it.batch_item_id]
+      return !!l && filled(l) > 0 && !sameDraft(l, toDraft(it.scores))
+    }).map((it) => it.batch_item_id))
+  })
   const [saved, setSaved] = useState<Set<number>>(() =>
     new Set(items.filter((it) => it.scores.length === metrics.length).map((it) => it.batch_item_id)))
   const [idx, setIdx] = useState(() => firstOpenIndex(items, metrics.length))
@@ -94,7 +103,7 @@ export default function Annotate({
   const reqLang = rubricLangFor(item.language_tag) // only the requirement text keeps its own language
   const draft = drafts[item.batch_item_id] ?? {}
   const dirty = !sameDraft(draft, serverDrafts[item.batch_item_id])
-  const restored = dirty && filled(draft) > 0 && !tried
+  const restored = restoredIds.has(item.batch_item_id) && dirty && filled(draft) > 0 && !tried
 
   // FR-QC-001: count only the time the page is visible
   useEffect(() => {
@@ -129,6 +138,11 @@ export default function Annotate({
   }, [dirty])
 
   const setMetric = useCallback((id: string, patch: Partial<MetricScore>) => {
+    // The notice is informational: it goes away as soon as the user changes this item again
+    setRestoredIds((r) => {
+      if (!r.has(item.batch_item_id)) return r
+      const n = new Set(r); n.delete(item.batch_item_id); return n
+    })
     setDrafts((d) => {
       const cur = d[item.batch_item_id]?.[id] ?? { metric_id: id, score: null, note: null }
       return { ...d, [item.batch_item_id]: { ...d[item.batch_item_id], [id]: { ...cur, ...patch } } }

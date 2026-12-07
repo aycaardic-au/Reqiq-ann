@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { adminDb, fetchAll } from '../lib/adminClient'
 import type { Cfg } from './exportData'
 import ParticipantImport from './ParticipantImport'
+import { normalizeHints, normalizeRubric } from '../lib/rationaleText'
 
 type Kind = 'requirements' | 'refs'
 const COLS: Record<Kind, string[]> = {
@@ -106,7 +107,12 @@ function JsonImport() {
   }
   const run = async () => {
     if (!obj) return
-    const patch = kind === 'hints' ? { hints: obj.hints ?? obj } : obj
+    // Gerekçe cümleleri sonundaki ";" "." yapılır (Excel'de ";" kalır; bkz. src/lib/rationaleText.ts).
+    const fixHints = (h: unknown) => (h && typeof h === 'object' ? normalizeHints(h as Record<string, unknown>) : h)
+    const patch: Record<string, unknown> = kind === 'hints' ? { hints: fixHints(obj.hints ?? obj) }
+      : { ...obj, ...(obj.rubric && typeof obj.rubric === 'object' ? { rubric: normalizeRubric(obj.rubric as Record<string, unknown>) } : {}),
+          ...(Array.isArray(obj.metrics) ? normalizeRubric(obj) : {}),
+          ...(obj.hints ? { hints: fixHints(obj.hints) } : {}) }
     // Sürüm adı: yalnız elle girilirse gönderilir. Girilmezse veritabanı (migrasyon 0045) birleşik içerikten
     // "UI <ekran metni sürümü> | Rubrik <rubrik sürümü>" biçiminde üretir.
     const { data, error } = await adminDb!.rpc('admin_merge_config', { p_patch: patch, p_label: label.trim() || null, p_note: note || null })

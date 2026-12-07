@@ -19,12 +19,19 @@ EXISTING = ROOT / "config" / "rubric_v1.4.json"
 SPLIT = re.compile(r"(?:^|\s)([012]):\s+")
 
 
+def end_with_period(text):
+    """Workbook keeps ';' at the end of rationale sentences; the tool shows them ending with '.'.
+    Only a trailing ';' is replaced; ';' inside a sentence stays. (Same rule: src/lib/rationaleText.ts)"""
+    t = str(text).strip()
+    return t[:-1].rstrip() + "." if t.endswith(";") else t
+
+
 def reasons(cell):
     text = str(cell or "").strip()
     parts = SPLIT.split(text)
     out = {}
     for i in range(1, len(parts) - 1, 2):
-        out[int(parts[i])] = parts[i + 1].strip()
+        out[int(parts[i])] = end_with_period(parts[i + 1])
     if set(out) != {0, 1, 2}:
         raise SystemExit(f"Cannot split rationale into 0/1/2: {text[:80]}")
     return out

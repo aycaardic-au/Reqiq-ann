@@ -75,15 +75,15 @@
           "score": 0,
           "text": "Sistem, olay kayıtlarını Oracle Database 23ai üzerinde, Dell PowerEdge R760 sunucularında en az 90 gün saklamalıdır.",
           "text_en": "The system shall retain event logs for at least 90 days in Oracle Database 23ai on Dell PowerEdge R760 servers.",
-          "reason_tr": "belirli ürün/donanım zorunlu tutulmuş;",
-          "reason_en": "a specific product/hardware is mandated;"
+          "reason_tr": "belirli ürün/donanım zorunlu tutulmuş.",
+          "reason_en": "a specific product/hardware is mandated."
         },
         {
           "score": 1,
           "text": "Sistem, olay kayıtlarını ilişkisel bir veri tabanında en az 90 gün saklamalıdır.",
           "text_en": "The system shall retain event logs in a relational database for at least 90 days.",
-          "reason_tr": "genel teknoloji türü zorunlu tutulmuş;",
-          "reason_en": "a general technology type is mandated;"
+          "reason_tr": "genel teknoloji türü zorunlu tutulmuş.",
+          "reason_en": "a general technology type is mandated."
         },
         {
           "score": 2,
@@ -132,15 +132,15 @@
           "score": 0,
           "text": "Sistem, aldığı her alarmı hızlıca göstermelidir.",
           "text_en": "The system shall display each alarm it receives quickly.",
-          "reason_tr": "'hızlıca' belirsiz;",
-          "reason_en": "'quickly' is vague;"
+          "reason_tr": "'hızlıca' belirsiz.",
+          "reason_en": "'quickly' is vague."
         },
         {
           "score": 1,
           "text": "Sistem, normal çalışma koşullarında, aldığı her alarmı alındıktan sonra 10 saniye içinde operatör ekranında göstermelidir.",
           "text_en": "Under normal operating conditions, the system shall display each alarm it receives on the operator screen within 10 seconds of receipt.",
-          "reason_tr": "'normal çalışma koşulları' tanımsız;",
-          "reason_en": "'normal operating conditions' is undefined;"
+          "reason_tr": "'normal çalışma koşulları' tanımsız.",
+          "reason_en": "'normal operating conditions' is undefined."
         },
         {
           "score": 2,
@@ -189,15 +189,15 @@
           "score": 0,
           "text": "Sistem, kullanıcı hesabını kilitlemelidir.",
           "text_en": "The system shall lock the user account.",
-          "reason_tr": "kilitleme koşulu yok;",
-          "reason_en": "no locking condition;"
+          "reason_tr": "kilitleme koşulu yok.",
+          "reason_en": "no locking condition."
         },
         {
           "score": 1,
           "text": "Sistem, art arda beş başarısız oturum açma girişiminden sonra kullanıcı hesabını kilitlemelidir.",
           "text_en": "The system shall lock the user account after five consecutive failed login attempts.",
-          "reason_tr": "zaman penceresi ve kilit süresi eksik;",
-          "reason_en": "time window and lock duration are missing;"
+          "reason_tr": "zaman penceresi ve kilit süresi eksik.",
+          "reason_en": "time window and lock duration are missing."
         },
         {
           "score": 2,
@@ -246,15 +246,15 @@
           "score": 0,
           "text": "Sistem, aldığı her alarm olayını olay günlüğüne kaydetmeli ve kullanıcı parolalarının geçerlilik süresini 90 gün ile sınırlamalıdır.",
           "text_en": "The system shall record each alarm event it receives in the event log and limit the validity period of user passwords to 90 days.",
-          "reason_tr": "birbirinden bağımsız iki temel işlev;",
-          "reason_en": "two mutually independent core functions;"
+          "reason_tr": "birbirinden bağımsız iki temel işlev.",
+          "reason_en": "two mutually independent core functions."
         },
         {
           "score": 1,
           "text": "Sistem, aldığı her alarm olayını olay günlüğüne kaydetmeli ve alarm sayacını bir artırmalıdır.",
           "text_en": "The system shall record each alarm event it receives in the event log and increment the alarm counter by one.",
-          "reason_tr": "kayıt işlevine eklenmiş, ayrılabilir ikincil sayaç artırma işlevi;",
-          "reason_en": "a separable secondary counter-increment function attached to the logging function;"
+          "reason_tr": "kayıt işlevine eklenmiş, ayrılabilir ikincil sayaç artırma işlevi.",
+          "reason_en": "a separable secondary counter-increment function attached to the logging function."
         },
         {
           "score": 2,
@@ -303,15 +303,15 @@
           "score": 0,
           "text": "Sistem, sıcaklık sensörü ölçümlerini kullanıcıya güven verici biçimde göstermelidir.",
           "text_en": "The system shall display temperature sensor measurements to the user in a reassuring manner.",
-          "reason_tr": "ana kabul ölçütü öznel;",
-          "reason_en": "the main acceptance criterion is subjective;"
+          "reason_tr": "ana kabul ölçütü öznel.",
+          "reason_en": "the main acceptance criterion is subjective."
         },
         {
           "score": 1,
           "text": "Sistem, sıcaklık sensöründen aldığı her sıcaklık değerini kullanıcı arayüzünde yüksek doğrulukla °C biriminde göstermelidir.",
           "text_en": "The system shall display each temperature value received from the temperature sensor on the user interface in °C with high accuracy.",
-          "reason_tr": "gösterme işlevi doğrulanabilir ancak 'yüksek doğruluk' doğrulanamaz;",
-          "reason_en": "the display function is verifiable, but 'high accuracy' is not;"
+          "reason_tr": "gösterme işlevi doğrulanabilir ancak 'yüksek doğruluk' doğrulanamaz.",
+          "reason_en": "the display function is verifiable, but 'high accuracy' is not."
         },
         {
           "score": 2,

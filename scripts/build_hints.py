@@ -61,6 +61,12 @@ def items(text):
     return out
 
 
+def end_lines_with_period(block):
+    """Workbook keeps ';' at the end of rationale lines; the tool shows '.'. Only a trailing ';' per line
+    is replaced; ';' inside a line stays. (Same rule: src/lib/rationaleText.ts)"""
+    return "\n".join((l.rstrip()[:-1].rstrip() + "." if l.rstrip().endswith(";") else l) for l in block.split("\n"))
+
+
 def topics(text):
     """Rationale cells: one item per 'Topic n' / 'Konu n' block."""
     if not text:
@@ -73,7 +79,7 @@ def topics(text):
             out.append(line.strip())
         else:
             out[-1] += "\n" + line.strip()
-    return out
+    return [end_lines_with_period(t) for t in out]
 
 
 def main() -> None:
