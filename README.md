@@ -48,6 +48,11 @@ migration has run; old code keeps working after a migration.
   version; older versions stay and can be re-activated). The rubric JSON is generated from the rubric workbook with
   `python scripts/build_rubric.py <Scoring_Rubric_v1.x.xlsx>`, the hints JSON from the metric workbook with
   `python scripts/build_hints.py <6_metrics_for_web_tool.xlsx>`; these two JSON files are not edited by hand.
+- Sources of the rubric texts: `config/rubric_v1.4.json` (score-button tooltips = anchors; scoring guide = questions, guidance,
+  anchors, samples) is built from the rubric workbook (current: `Scoring_Rubric_v1.12.xlsx`, Drive `TEZ/5.Rubrick`);
+  `config/metric_hints.json` (metric guide) from `6_metrics_for_web_tool.xlsx` (Drive `TEZ/2.Metrics/Final`). The assessment
+  guideline on the intro screen (`intro.tr.items` / `intro.en.items` in `config/ui_texts.json`) is a copy of the workbook sheet
+  `Degerlendirme_Yonerge` (items 1–11) and is updated by hand when that sheet changes (ui_texts 2.40 = rubric v1.12).
 - Hint rationales: in `metric_hints.json` each bad (0) and partial (1) example carries its rationale (workbook columns M/R),
   shown under that example in the metric guide (`HintLists.tsx`) and as "— Rationale: …" after each scoring-guide example
   (Annotate and Briefing, TR and EN). The labels "Gerekçe" / "Rationale" and the headings "… and Rationales (Score=0/1)" are

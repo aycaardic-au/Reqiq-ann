@@ -60,6 +60,7 @@
       "name_en": "Unambiguous",
       "rules": {
         "en": [
+          "The requirement shall be written so that all intended readers understand it in the same way.",
           "Qualitative, subjective, or vague words without clear definitions or limits (e.g., 'fast', 'user-friendly', 'easy-to-use', 'cost-effective', 'robust', 'adequate', 'suitable', 'optimal', 'minimal', 'reliable', 'higher quality', 'better than', 'flexible', 'easy', 'safe', 'usable', 'portable', 'light-weight', 'small', 'large', 'best', 'most', 'quickly', 'easily', 'clearly') and weak quantifiers implying unspecified quantities (e.g., 'several', 'various', 'numerous', 'a number of', 'a lot of', 'nearly', 'sufficient') shall not make the requirement unclear in its context.",
           "Pronouns with unclear referents (e.g., 'it', 'this', 'that', 'these', 'the other') and open-ended clauses (e.g., 'including but not limited to', 'provide support', 'as a minimum', 'etc.', 'and so on') shall not make the requirement unclear in its context.",
           "Superfluous infinitives that make the requirement unclear (e.g., 'to be able to', 'to be capable of', 'to be designed to') shall not be used.",
@@ -71,6 +72,7 @@
           "Adverbs and adjectives (e.g., 'almost always', 'significant') and logical connectives (e.g., 'or', 'and/or') shall not make the requirement unclear in its context."
         ],
         "tr": [
+          "Gereksinim, hedeflenen tüm okuyucular tarafından aynı şekilde anlaşılacak biçimde yazılmalıdır.",
           "Açık tanımı veya sınırı olmayan nitel, öznel ya da belirsiz sözcükler (ör. \"hızlı\", \"kullanıcı dostu\", \"kullanımı kolay\", \"maliyet açısından verimli\", \"sağlam\", \"yeterli\", \"uygun\", \"en uygun\", \"asgari düzeyde\", \"güvenilir\", \"daha yüksek kaliteli\", \"daha iyi\", \"esnek\", \"kolay\", \"güvenli\", \"kullanılabilir\", \"taşınabilir\", \"hafif\", \"küçük\", \"büyük\", \"en iyi\", \"en çok\", \"hızlıca\", \"kolayca\", \"açıkça\") ve belirsiz miktar belirten ifadeler (ör. \"birkaç\", \"çeşitli\", \"çok sayıda\", \"birtakım\", \"çok fazla\", \"neredeyse\", \"yeterince\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
           "Gönderme yaptığı öğe açıkça belirlenemeyen zamirler (ör. \"o\", \"bu\", \"şu\", \"bunlar\", \"diğeri\") ve açık uçlu ifadeler (ör. \"bunlarla sınırlı olmamak üzere\", \"destek sağlamak\", \"en azından\", \"vb.\", \"ve benzerleri\") kullanıldıkları bağlamda gereksinimi belirsizleştirmemelidir.",
           "Gereksinimi belirsizleştiren gereksiz yeterlilik ifadeleri (ör. \"yapabilecek durumda olmak\", \"yapabilme yeteneğine sahip olmak\", \"yapmak üzere tasarlanmış olmak\") kullanılmamalıdır.",
@@ -152,11 +154,11 @@
       },
       "partial": {
         "en": [
-          "The system shall transmit the daily status report specified in Report Template RT-01 [1] to the control station after the operator requests report transmission.",
+          "The system shall transmit the daily status report specified in Report Template RT-01 [1] to the control station within the required time after the operator requests report transmission.",
           "The monitoring system shall display the connection status of applicable sensors."
         ],
         "tr": [
-          "Sistem, operatör rapor iletimini istediğinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
+          "Sistem, operatör rapor iletimini istedikten sonra gerekli süre içinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
           "İzleme sistemi, ilgili sensörlerin bağlantı durumunu göstermelidir."
         ]
       },
@@ -172,11 +174,11 @@
       },
       "rationale": {
         "en": [
-          "Topic 1 (Daily status report transmission):\n0 - 'handle' does not state what is to be done with the report (e.g., archive it, print it, send it to another system); the core behavior cannot be determined.\n1 - The behavior (transmit the report) is identified; the timing value is missing.",
+          "Topic 1 (Daily status report transmission):\n0 - 'handle' does not state what is to be done with the report (e.g., archive it, print it, send it to another system); the core behavior cannot be determined.\n1 - The behavior (transmit the report) is identified; the timing is referred to ('required time') but its value is not given.",
           "Topic 2 (Sensor connection status):\n0 - The requirement does not state what status is to be displayed, so the demanded behavior cannot be determined.\n1 - The behavior is known; 'applicable sensors' does not identify which sensors are covered."
         ],
         "tr": [
-          "Konu 1 (Günlük durum raporu iletimi):\n0 - 'işlemek' raporla ne yapılacağını (ör. arşivlemek, yazdırmak, başka bir sisteme göndermek) belirtmiyor; temel davranış belirlenemiyor.\n1 - Davranış (raporu iletmek) belirlenmiş; zamanlama değeri eksik.",
+          "Konu 1 (Günlük durum raporu iletimi):\n0 - 'işlemek' raporla ne yapılacağını (ör. arşivlemek, yazdırmak, başka bir sisteme göndermek) belirtmiyor; temel davranış belirlenemiyor.\n1 - Davranış (raporu iletmek) belirlenmiş; zamana atıf var ('gerekli süre'), ama değeri verilmemiş.",
           "Konu 2 (Sensör bağlantı durumu):\n0 - Neyin durumunun gösterileceği belirtilmiyor; talep edilen davranış belirlenemiyor.\n1 - Davranış biliniyor; 'ilgili sensörler' hangi sensörlerin kapsandığını belirtmiyor."
         ]
       }
@@ -247,13 +249,13 @@
           "The requirement shall be stated so that its realization can be objectively verified by an appropriate method such as Test, Analysis, Inspection, or Demonstration.",
           "Numerical values that express a measurable quantity shall be accompanied by appropriate measurement units (e.g., kg, ms, MHz, km/h).",
           "Quantitative performance requirements shall specify applicable numerical thresholds, limits, or acceptable tolerance ranges (e.g., less than, greater than or equal to, plus or minus). Qualitative requirements shall have objective, observable acceptance criteria.",
-          "Where timing behavior is relevant to the required performance or successful operation of the system, requirements involving asynchronous operations, communication, or data transfer shall specify appropriate and bounded timing constraints (e.g., maximum latency, response timeout, or retry limits)."
+          "Where the requirement states timing, performance, or duration behavior, it shall specify bounded timing constraints (e.g., maximum latency, response timeout, or retry limit)."
         ],
         "tr": [
           "Gereksinim, gerçekleştirilme durumunun Test, Analiz, Muayene veya Gösterim gibi uygun bir yöntemle nesnel olarak doğrulanabileceği şekilde ifade edilmelidir.",
           "Ölçülebilir bir büyüklüğü ifade eden sayısal değerler, uygun ölçü birimleriyle (ör. kg, ms, MHz, km/sa) birlikte verilmelidir.",
           "Performansı sayısal olarak ifade edilen gereksinimler, ilgili eşikleri, sınırları veya kabul edilebilir tolerans aralıklarını (ör. küçüktür, büyük veya eşittir, artı veya eksi) belirtmelidir. Sayısal olmayan gereksinimlerin nesnel ve gözlemlenebilir kabul ölçütleri olmalıdır.",
-          "Zamanlama davranışının sistemin gerekli performansı veya başarılı çalışması açısından etkili olduğu durumlarda, eş zamansız işlemleri, haberleşmeyi veya veri aktarımını içeren gereksinimler uygun ve sınırları belirlenmiş zaman kısıtlarını (ör. en yüksek gecikme süresi, yanıt zaman aşımı veya yeniden deneme sınırları) belirtmelidir."
+          "Gereksinim bir zamanlama, performans veya süre davranışı belirtiyorsa sınırları belirlenmiş zaman kısıtlarını (ör. en yüksek gecikme süresi, yanıt zaman aşımı veya yeniden deneme sınırı) belirtmelidir."
         ]
       },
       "bad": {
