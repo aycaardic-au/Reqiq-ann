@@ -2,7 +2,7 @@
 
 Bilingual (EN/TR) web annotation tool for the MSc thesis "Büyük Dil Modelleri Kullanarak Gereksinim
 Belirtimlerinin Otomatik Kalite Değerlendirmesi" (Ankara University).
-Specification: Drive `TEZ/5.Rubrick/Web_Tool/` — SRS v2.1 + Addendum 01 v0.5 (sampling) + Addendum 02 v1.5 (screens and texts).
+Specification: Drive `TEZ/5.Rubrick/Web_Tool/` — SRS v2.2 + Addendum 01 v0.5 (sampling) + Addendum 02 v1.6 (screens and texts).
 Decision register and open work: Drive `TEZ/ReqIQ_Control/` (`annotation_tool.md`, `ToDO.md`). Export dictionary: `TEZ/5.Rubrick/Web_Tool/Data_Output/export_sozlugu.md`.
 
 ## Stack
