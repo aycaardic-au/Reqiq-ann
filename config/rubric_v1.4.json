@@ -220,24 +220,24 @@
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "guidance": {
-        "tr": "1. Gereksinimde birden fazla bağımsız işlev, yetenek, özellik veya kısıt bulunması kusurdur. Birden fazla fiil, bağlaç veya zarf-fiil eki (\"-ıp/-ip\", \"-arak/-erek\") tek başına kusur değildir; ancak bunlar birbirinden bağımsız birden fazla işlevi birleştiriyorsa kusurdur.\n2. Ayrı bir cümlede verilen ve kendi yükümlülüğünü taşıyan ifade (çıkarıldığında sistemden beklenen bir şey eksilir) ayrı bir gereksinim sayılır; yalnızca birinci cümleyi açıklayan, örnekleyen, listeleyen veya gerekçelendiren cümle gereksinim sayılmaz.\n3. Aynı eyleme ait değer, öğe veya nesne listesi tek işlevdir. Birleşik özel isimler, alan terimleri ve standartlaştırılmış arayüz etiketleri (ör. \"Komuta ve Kontrol\", \"Park Et ve Devam Et\") tek bir öğedir.\n4. Aynı ifadedeki iki farklı kalite faktörü (ör. gizlilik ve bütünlük) iki ayrı özelliktir.\n5. Alt maddeler, parantezler veya köşeli ayraçlar bağımsız ek işlev getiriyorsa kusurdur; ek işlev getirmeyen açıklayıcı parantez kusur değildir.",
-        "en": "1. A requirement that contains more than one independent function, capability, characteristic, or constraint has a defect. Multiple verbs or conjunctions are not defects by themselves, but joining independent functions is a defect.\n2. A statement in a separate sentence that carries its own obligation (removing it removes something expected of the system) counts as a separate requirement; a sentence that only explains, exemplifies, lists, or justifies the first does not count as a requirement.\n3. A list of values, items, or objects of the same action is one function. Compound proper nouns, domain terms, and standardized interface labels (e.g., 'Command and Control', 'Park and Ride') are single items.\n4. Two different quality factors in one statement (e.g., confidentiality and integrity) are two characteristics.\n5. Enumerated subclauses, parentheses, or brackets are a defect if they add an independent function; an explanatory parenthesis that adds no function is not a defect.",
+        "tr": "1. Birden fazla bağımsız işlev, yetenek, özellik veya kısıt (ör. veriyi yedeklemek ve kullanıcı eklemek) kusurdur. Birden fazla fiil, bağlaç veya zarf-fiil eki (\"-ıp/-ip\", \"-arak/-erek\") tek başına kusur değildir.\n2. Birden fazla cümleli kayıtta kendi yükümlülüğünü veya yeni bir sistem davranışını içeren ek cümle ayrı gereksinimdir ve kusurdur. Açıklama, örnek veya gerekçe veren ek cümle kusur değildir.\n3. Aynı eyleme ait değer, öğe veya nesne listesi ile aynı nesnenin tek biçimini tanımlayan özellikler (ör. parola uzunluğu ve karakter türleri) kusur değildir. Birleşik özel isimler, alan terimleri ve standart arayüz etiketleri (ör. \"Komuta ve Kontrol\") tek öğe kabul edilir.\n4. Aynı gereksinimdeki iki farklı kalite faktörü (ör. gizlilik ve bütünlük) kusurdur.\n5. Alt madde, parantez veya köşeli ayraç bağımsız bir işlev ekliyorsa kusurdur; yalnızca açıklama içeriyorsa kusur değildir.\n6. Aynı cümlede biri diğerinin sonucunu kullanan eylemler (ör. veriyi sıkıştırıp göndermek) ve bir ana işlevin alt adımları (ör. raporu yönetmek: oluşturmak, düzenlemek) ayrılabilir ikincil işlevdir. Birbirine bağlı olmayan eylemler bağımsızdır ve kusurdur.",
+        "en": "1. More than one independent function, capability, characteristic, or constraint (e.g., backing up data and adding users) is a defect. Multiple verbs or conjunctions alone are not a defect.\n2. In a record with more than one sentence, an added sentence that contains its own obligation or a new system behavior is a separate requirement and a defect. An added sentence that gives an explanation, example, or rationale is not a defect.\n3. A list of values, items, or objects of the same action, and properties that together define one format of the same object (e.g., password length and character types), are not a defect. Compound proper nouns, domain terms, and standardized interface labels (e.g., 'Command and Control') are treated as single items.\n4. Two different quality factors in the same requirement (e.g., confidentiality and integrity) are a defect.\n5. A subclause, parenthesis, or bracket that adds an independent function is a defect; one that only explains is not a defect.\n6. Within one sentence, actions where one uses the result of the other (e.g., compressing and sending data) and sub-steps of one main function (e.g., managing reports: creating, editing) are a separable secondary function. Actions that are not linked are independent and a defect.",
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "anchors": {
         "0": {
-          "tr": "Gereksinim, birden fazla açıkça bağımsız temel işlev, yetenek, özellik veya kısıt içerir (ör. bağlaçla birleştirilmiş, ayrı bir cümlede, alt maddede ya da parantez içinde verilmiş vb.).",
-          "en": "The requirement contains more than one clearly independent core function, capability, characteristic, or constraint (e.g., joined by a conjunction, in a separate sentence, or given in a subclause or in parentheses).",
+          "tr": "Gereksinim, birbirine bağlı olmayan birden fazla temel işlev, yetenek, özellik veya kısıt ya da kendi yükümlülüğünü içeren ek bir cümle içerir (ör. bağlaçla birleştirilmiş, alt maddede ya da parantez içinde verilmiş).",
+          "en": "The requirement contains more than one unlinked core function, capability, characteristic, or constraint, or an added sentence with its own obligation (e.g., joined by a conjunction, given in a subclause or in parentheses).",
           "en_status": "v1.12 workbook (EN; reviewed)"
         },
         "1": {
-          "tr": "Gereksinim bir temel işlev, yetenek, özellik veya kısıt belirtir; buna ayrılabilir ikincil bir işlev veya özellik de ekler (ör. bağlaçla veya parantez içinde).",
-          "en": "The requirement states one core function, capability, characteristic, or constraint and adds a separable secondary function or characteristic (e.g., through a conjunction or in parentheses).",
+          "tr": "Gereksinim bir temel işlev, yetenek, özellik veya kısıt belirtir; aynı cümlede buna bağlı, ayrılabilir ikincil bir işlev ekler (ilk işlevin sonucunu kullanan ya da onun alt adımı olan eylem).",
+          "en": "The requirement states one core function, capability, characteristic, or constraint and adds, within the same sentence, a linked, separable secondary function (an action that uses the result of the first or is a sub-step of it).",
           "en_status": "v1.12 workbook (EN; reviewed)"
         },
         "2": {
-          "tr": "Gereksinim tam olarak tek bir bağımsız işlev, yetenek, özellik veya kısıt ifade eder; koşul ve tetikleyiciler kendi başına ek işlev sayılmaz.",
-          "en": "The requirement expresses exactly one independent function, capability, characteristic, or constraint; conditions and triggers do not by themselves count as additional functions.",
+          "tr": "Gereksinim tam olarak tek bir bağımsız işlev, yetenek, özellik veya kısıt ifade eder; koşullar, tetikleyiciler, değer listeleri ve bir nesnenin tek biçimini tanımlayan özellikler ek işlev sayılmaz.",
+          "en": "The requirement expresses exactly one independent function, capability, characteristic, or constraint; conditions, triggers, value lists, and properties that define one format of an object do not count as additional functions.",
           "en_status": "v1.12 workbook (EN; reviewed)"
         }
       },
@@ -246,22 +246,22 @@
           "score": 0,
           "text": "Sistem, aldığı her alarm olayını olay günlüğüne kaydetmelidir. Sistem, kullanıcı parolalarının geçerlilik süresini 90 gün ile sınırlamalıdır.",
           "text_en": "The system shall record each alarm event it receives in the event log. The system shall limit the validity period of user passwords to 90 days.",
-          "reason_tr": "birbirinden bağımsız iki temel işlev (ayrı cümlede).",
-          "reason_en": "two mutually independent core functions (in separate sentences)."
+          "reason_tr": "birbirine bağlı olmayan iki işlev; ikincisi kendi yükümlülüğüyle ayrı cümlede.",
+          "reason_en": "two unlinked functions; the second is in a separate sentence with its own obligation."
         },
         {
           "score": 1,
-          "text": "Sistem, aldığı her alarm olayını olay günlüğüne kaydetmeli ve alarm sayacını bir artırmalıdır.",
-          "text_en": "The system shall record each alarm event it receives in the event log and increment the alarm counter by one.",
-          "reason_tr": "kayıt işlevine eklenmiş, ayrılabilir ikincil sayaç artırma işlevi.",
-          "reason_en": "a separable secondary counter-increment function attached to the logging function."
+          "text": "Sistem, aldığı her alarm olayını olay günlüğüne kaydetmeli ve oluşan kaydı operatör ekranında göstermelidir.",
+          "text_en": "The system shall record each alarm event it receives in the event log and display the resulting entry on the operator screen.",
+          "reason_tr": "kayıt işlevinin sonucunu kullanan bağlı ikincil işlev (gösterme).",
+          "reason_en": "a linked secondary function that uses the result of the logging function (display)."
         },
         {
           "score": 2,
-          "text": "Sistem, aldığı her alarm olayını olay günlüğüne tek bir kayıt olarak kaydetmelidir.",
-          "text_en": "The system shall record each alarm event it receives in the event log as a single entry.",
-          "reason_tr": "kayıt işlevi uygun.",
-          "reason_en": "logging function is compliant."
+          "text": "Sistem, aldığı her alarm olayını tarih, saat ve alarm türüyle birlikte olay günlüğüne kaydetmelidir.",
+          "text_en": "The system shall record each alarm event it receives in the event log with its date, time, and alarm type.",
+          "reason_tr": "tek kayıt işlevi; tarih, saat ve tür aynı kaydın öğeleri.",
+          "reason_en": "one logging function; date, time, and type are items of the same entry."
         }
       ],
       "name_tr_status": "confirmed (user decision, 11 Nov 2026)"

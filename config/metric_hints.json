@@ -168,7 +168,7 @@
           "The monitoring system shall display the connection status of the sensors listed in Sensor List SL-01 [1]."
         ],
         "tr": [
-          "Sistem, operatör rapor iletimini istediğinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu istekten sonraki 5 saniye içinde kontrol istasyonuna iletmelidir.",
+          "Sistem, operatör rapor iletimini istedikten sonra 5 saniye içinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir.",
           "İzleme sistemi, Sensör Listesi SL-01 [1]'de listelenen sensörlerin bağlantı durumunu göstermelidir."
         ]
       },
@@ -212,12 +212,12 @@
       },
       "partial": {
         "en": [
-          "When smoke is detected, the system shall activate the audible alarm and record the event.",
-          "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1] and log each status change."
+          "When smoke is detected, the system shall activate the audible alarm and record the alarm activation time in the event log.",
+          "The system shall log each status change of each equipment item listed in Equipment List EL-01 [1] and display the logged changes to the operator."
         ],
         "tr": [
-          "Sistem, duman algıladığında, sesli alarmı etkinleştirmeli ve olayı kaydetmelidir.",
-          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermeli ve her durum değişikliğini kaydetmelidir."
+          "Sistem, duman algıladığında, sesli alarmı etkinleştirmeli ve alarmın etkinleştirilme zamanını olay günlüğüne kaydetmelidir.",
+          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın her durum değişikliğini kaydetmeli ve kaydedilen değişiklikleri operatöre göstermelidir."
         ]
       },
       "good": {
@@ -232,12 +232,12 @@
       },
       "rationale": {
         "en": [
-          "Topic 1 (Smoke alarm response):\n0 - Displaying the evacuation route is a second core function: it serves a different operational purpose (guiding evacuation) than alerting and is not part of the alarm activation; the event record only documents the alarm response.\n1 - One core function (alarm activation) with an attached, separable secondary function (recording the event that the alarm responds to).",
-          "Topic 2 (Equipment status display):\n0 - Generating the monthly maintenance report is a core function independent of the status display, with its own trigger and output.\n1 - One core function (status display) with an attached, separable secondary function (change logging)."
+          "Topic 1 (Smoke alarm response):\n0 - Activating the alarm, displaying the evacuation route, and recording the event are not linked: none uses the result of another, so they are independent functions.\n1 - One core function (alarm activation) with a linked secondary function in the same sentence that records its result (the activation time).",
+          "Topic 2 (Equipment status display):\n0 - Generating the monthly maintenance report is a core function independent of the status display, with its own trigger and output.\n1 - One core function (change logging) with a linked secondary function in the same sentence that displays its result (the logged changes)."
         ],
         "tr": [
-          "Konu 1 (Duman alarmı yanıtı):\n0 - Tahliye güzergâhını göstermek ikinci bir temel işlev; uyarıdan farklı bir işletimsel amaca (tahliyeye yön verme) hizmet ediyor ve alarm etkinleştirmenin parçası değil; olay kaydı yalnızca alarm yanıtını belgeliyor.\n1 - Bir temel işlev (alarmı etkinleştirme) ile buna eklenmiş, ayrılabilir bir ikincil işlev (alarmın yanıt verdiği olayın kaydı).",
-          "Konu 2 (Ekipman durumu gösterimi):\n0 - Aylık bakım raporu üretmek, kendi tetikleyicisi ve çıktısı olan, durum gösteriminden bağımsız bir temel işlev.\n1 - Bir temel işlev (durum gösterimi) ile buna eklenmiş, ayrılabilir bir ikincil işlev (değişiklik kaydı)."
+          "Konu 1 (Duman alarmı yanıtı):\n0 - Alarmı etkinleştirmek, tahliye güzergâhını göstermek ve olayı kaydetmek birbirine bağlı değil: hiçbiri diğerinin sonucunu kullanmıyor; bağımsız işlevler.\n1 - Bir temel işlev (alarmı etkinleştirme) ile aynı cümlede onun sonucunu (etkinleştirilme zamanı) kaydeden bağlı ikincil işlev.",
+          "Konu 2 (Ekipman durumu gösterimi):\n0 - Aylık bakım raporu üretmek, kendi tetikleyicisi ve çıktısı olan, durum gösteriminden bağımsız bir temel işlev.\n1 - Bir temel işlev (değişiklik kaydı) ile aynı cümlede onun sonucunu (kaydedilen değişiklikler) gösteren bağlı ikincil işlev."
         ]
       }
     },
@@ -246,13 +246,13 @@
       "name_en": "Verifiable",
       "rules": {
         "en": [
-          "The requirement shall be stated so that its realization can be objectively verified by an appropriate method such as Test, Analysis, Inspection, or Demonstration.",
+          "The requirement shall be stated so that its realization can be objectively verified by an appropriate method (such as Test, Analysis, Inspection, or Demonstration).",
           "Numerical values that express a measurable quantity shall be accompanied by appropriate measurement units (e.g., kg, ms, MHz, km/h).",
           "Quantitative performance requirements shall specify applicable numerical thresholds, limits, or acceptable tolerance ranges (e.g., less than, greater than or equal to, plus or minus). Qualitative requirements shall have objective, observable acceptance criteria.",
-          "Where the requirement states timing, performance, or duration behavior, it shall specify bounded timing constraints (e.g., maximum latency, response timeout, or retry limit)."
+          "If the requirement states timing, performance, or duration behavior, it shall specify bounded timing constraints (e.g., maximum latency, response timeout, or retry limit)."
         ],
         "tr": [
-          "Gereksinim, gerçekleştirilme durumunun Test, Analiz, Muayene veya Gösterim gibi uygun bir yöntemle nesnel olarak doğrulanabileceği şekilde ifade edilmelidir.",
+          "Gereksinim, gerçekleştirilme durumunun uygun bir yöntemle (Test, Analiz, Muayene veya Gösterim gibi) nesnel olarak doğrulanabileceği şekilde ifade edilmelidir.",
           "Ölçülebilir bir büyüklüğü ifade eden sayısal değerler, uygun ölçü birimleriyle (ör. kg, ms, MHz, km/sa) birlikte verilmelidir.",
           "Performansı sayısal olarak ifade edilen gereksinimler, ilgili eşikleri, sınırları veya kabul edilebilir tolerans aralıklarını (ör. küçüktür, büyük veya eşittir, artı veya eksi) belirtmelidir. Sayısal olmayan gereksinimlerin nesnel ve gözlemlenebilir kabul ölçütleri olmalıdır.",
           "Gereksinim bir zamanlama, performans veya süre davranışı belirtiyorsa sınırları belirlenmiş zaman kısıtlarını (ör. en yüksek gecikme süresi, yanıt zaman aşımı veya yeniden deneme sınırı) belirtmelidir."
