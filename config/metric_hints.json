@@ -36,12 +36,12 @@
       },
       "good": {
         "en": [
-          "The system shall display the operational status of each component listed in Component List SCL-01 [1] to the operator.",
-          "The Combat Management System shall rank detected tracks in descending order of threat score."
+          "The system shall display the operational status of each component listed in Component List SCL-01 [1] to the operator at the control station.",
+          "The Combat Management System shall rank detected tracks in descending order of threat score using the ranking method specified in Combat System Standard CSS-04 [1]."
         ],
         "tr": [
-          "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre göstermelidir.",
-          "Muharebe Yönetim Sistemi, algılanan izleri tehdit puanına göre azalan düzende sıralamalıdır."
+          "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu kontrol istasyonunda operatöre göstermelidir.",
+          "Muharebe Yönetim Sistemi, algılanan izleri Muharebe Sistemi Standardı CSS-04 [1]'de belirtilen sıralama yöntemiyle tehdit puanına göre azalan düzende sıralamalıdır."
         ]
       },
       "rationale": {
@@ -96,11 +96,11 @@
       },
       "partial": {
         "en": [
-          "When the operator confirms an order, the order management system shall assign a unique identifier to the order within 2 seconds after the confirmation, using an appropriate numbering scheme.",
+          "When the operator confirms an order, the order management system shall assign a unique identifier to the order within 2 seconds after the confirmation, using the numbering scheme defined in Order Register Specification ORS-01 [1] where applicable.",
           "The tracking system shall track at least 50 targets simultaneously with reasonable accuracy."
         ],
         "tr": [
-          "Sipariş yönetim sistemi, operatör bir siparişi onayladığında, siparişe onaydan sonraki 2 saniye içinde, uygun bir numaralandırma şeması kullanarak benzersiz bir kimlik atamalıdır.",
+          "Sipariş yönetim sistemi, operatör bir siparişi onayladığında, siparişe onaydan sonraki 2 saniye içinde, geçerli olduğu durumlarda Sipariş Kaydı Spesifikasyonu ORS-01 [1]'de tanımlanan numaralandırma şemasını kullanarak benzersiz bir kimlik atamalıdır.",
           "Takip sistemi, en az 50 hedefi makul bir doğrulukla aynı anda izlemelidir."
         ]
       },
@@ -116,11 +116,11 @@
       },
       "rationale": {
         "en": [
-          "Topic 1 (Order identifier assignment):\n0 - 'quickly' is undefined, so the main timing obligation is open to more than one interpretation.\n1 - The 2-second timing is clear; the secondary qualifier 'appropriate numbering scheme' is vague.",
+          "Topic 1 (Order identifier assignment):\n0 - 'quickly' is undefined, so the main timing obligation is open to more than one interpretation.\n1 - The 2-second timing is clear; the escape clause 'where applicable' leaves the secondary numbering rule open.",
           "Topic 2 (Target tracking capacity):\n0 - 'several' is an undefined quantity in the main obligation.\n1 - The main quantity ('at least 50') is clear; 'reasonable accuracy' is a vague secondary attribute."
         ],
         "tr": [
-          "Konu 1 (Sipariş kimliği ataması):\n0 - 'hızlıca' tanımsız; ana zamanlama yükümlülüğü birden fazla yoruma açık.\n1 - 2 saniyelik zamanlama açık; ikincil nitelik ('uygun numaralandırma şeması') muğlak.",
+          "Konu 1 (Sipariş kimliği ataması):\n0 - 'hızlıca' tanımsız; ana zamanlama yükümlülüğü birden fazla yoruma açık.\n1 - 2 saniyelik zamanlama açık; kaçınma ifadesi ('geçerli olduğu durumlarda') ikincil numaralandırma kuralını açık bırakıyor.",
           "Konu 2 (Hedef izleme kapasitesi):\n0 - 'birkaç' ana yükümlülükte yer alan tanımsız bir nicelik.\n1 - Ana nicelik ('en az 50') açık; 'makul doğruluk' muğlak bir ikincil nitelik."
         ]
       }
@@ -190,24 +190,22 @@
         "en": [
           "The requirement shall express exactly one discrete function, capability, characteristic, or constraint. Verbs within conditions, triggers, or qualifications shall not by themselves constitute singularity defects.",
           "Coordinating conjunctions ('and', 'or', 'and/or', 'as well as') shall not be used to join multiple distinct functional actions in one requirement; each independent action shall be stated as a separate requirement. Compound proper nouns, domain terminology, or standardized interface labels (e.g., 'Park and Ride', 'Command and Control') are recognized as nominal entities and shall not be treated as singularity defects.",
-          "Additional functionalities shall not be embedded within enumerated subclauses; each shall be stated as a separate requirement.",
-          "Parentheses and brackets shall not inject additional functionalities. Parenthetical information that adds no independent requirement is not a singularity defect."
+          "Enumerated subclauses, parentheses, and brackets shall not introduce additional functionalities; each additional functionality shall be stated as a separate requirement. Parenthetical information that adds no independent requirement is not a singularity defect."
         ],
         "tr": [
           "Gereksinim, tam olarak tek bir bağımsız işlevi, yeteneği, özelliği veya kısıtı ifade etmelidir. Koşul, tetikleyici veya sınırlayıcı ifadelerdeki fiiller tek başına tekillik kusuru sayılmamalıdır.",
           "Bağlaçlar (\"ve\", \"veya\", \"ve/veya\", \"ile\", \"hem … hem de\", \"yanı sıra\") ve zarf-fiil ekleri (\"-ıp/-ip\", \"-arak/-erek\") bir gereksinimde birbirinden farklı birden fazla işlevsel eylemi birleştirmek için kullanılmamalıdır. Her bağımsız eylem ayrı bir gereksinim olarak belirtilmelidir. Birleşik özel isimler, alan terminolojisi veya standartlaştırılmış arayüz etiketleri (ör. \"Park Et ve Devam Et\", \"Komuta ve Kontrol\") ad öbeği olarak kabul edilir; yalnızca bağlaç içerdiği için tekillik kusuru sayılmamalıdır.",
-          "Ek işlevler, numaralandırılmış alt maddelere yerleştirilmemeli; her biri ayrı bir gereksinim olarak belirtilmelidir.",
-          "Parantezler ve köşeli ayraçlar ek işlevler getirmemelidir. Bağımsız bir gereksinim oluşturmayan parantez içi bilgi tekillik kusuru değildir."
+          "Numaralandırılmış alt maddeler, parantezler ve köşeli ayraçlar ek işlev getirmemelidir; her ek işlev ayrı bir gereksinim olarak belirtilmelidir. Bağımsız bir gereksinim oluşturmayan parantez içi bilgi tekillik kusuru değildir."
         ]
       },
       "bad": {
         "en": [
           "When smoke is detected, the system shall activate the audible alarm, display the evacuation route, and record the event.",
-          "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1], log each status change, and, on the first day of each month, generate the monthly maintenance report specified in Report Template RT-02 [2]."
+          "The system shall display the current status of each equipment item listed in Equipment List EL-01 [1] (and generate the monthly maintenance report specified in Report Template RT-02 [2] on the first day of each month)."
         ],
         "tr": [
           "Sistem, duman algıladığında, sesli alarmı etkinleştirmeli, tahliye güzergâhını göstermeli ve olayı kaydetmelidir.",
-          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermeli, her durum değişikliğini kaydetmeli ve Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
+          "Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermelidir (ve her ayın ilk günü Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu üretmelidir)."
         ]
       },
       "partial": {
@@ -233,11 +231,11 @@
       "rationale": {
         "en": [
           "Topic 1 (Smoke alarm response):\n0 - Activating the alarm, displaying the evacuation route, and recording the event are not linked: none uses the result of another, so they are independent functions.\n1 - One core function (alarm activation) with a linked secondary function in the same sentence that records its result (the activation time).",
-          "Topic 2 (Equipment status display):\n0 - Generating the monthly maintenance report is a core function independent of the status display, with its own trigger and output.\n1 - One core function (change logging) with a linked secondary function in the same sentence that displays its result (the logged changes)."
+          "Topic 2 (Equipment status display):\n0 - The parenthesis adds an independent core function (monthly maintenance report) with its own trigger and output.\n1 - One core function (change logging) with a linked secondary function in the same sentence that displays its result (the logged changes)."
         ],
         "tr": [
           "Konu 1 (Duman alarmı yanıtı):\n0 - Alarmı etkinleştirmek, tahliye güzergâhını göstermek ve olayı kaydetmek birbirine bağlı değil: hiçbiri diğerinin sonucunu kullanmıyor; bağımsız işlevler.\n1 - Bir temel işlev (alarmı etkinleştirme) ile aynı cümlede onun sonucunu (etkinleştirilme zamanı) kaydeden bağlı ikincil işlev.",
-          "Konu 2 (Ekipman durumu gösterimi):\n0 - Aylık bakım raporu üretmek, kendi tetikleyicisi ve çıktısı olan, durum gösteriminden bağımsız bir temel işlev.\n1 - Bir temel işlev (değişiklik kaydı) ile aynı cümlede onun sonucunu (kaydedilen değişiklikler) gösteren bağlı ikincil işlev."
+          "Konu 2 (Ekipman durumu gösterimi):\n0 - Parantez, kendi tetikleyicisi ve çıktısı olan bağımsız bir temel işlev (aylık bakım raporu) ekliyor.\n1 - Bir temel işlev (değişiklik kaydı) ile aynı cümlede onun sonucunu (kaydedilen değişiklikler) gösteren bağlı ikincil işlev."
         ]
       }
     },
@@ -249,13 +247,13 @@
           "The requirement shall be stated so that its realization can be objectively verified by an appropriate method (such as Test, Analysis, Inspection, or Demonstration).",
           "Numerical values that express a measurable quantity shall be accompanied by appropriate measurement units (e.g., kg, ms, MHz, km/h).",
           "Quantitative performance requirements shall specify applicable numerical thresholds, limits, or acceptable tolerance ranges (e.g., less than, greater than or equal to, plus or minus). Qualitative requirements shall have objective, observable acceptance criteria.",
-          "If the requirement states timing, performance, or duration behavior, it shall specify bounded timing constraints (e.g., maximum latency, response timeout, or retry limit)."
+          "If the requirement states timing or duration behavior, it shall specify bounded timing constraints (e.g., maximum latency, response timeout, or retry limit)."
         ],
         "tr": [
           "Gereksinim, gerçekleştirilme durumunun uygun bir yöntemle (Test, Analiz, Muayene veya Gösterim gibi) nesnel olarak doğrulanabileceği şekilde ifade edilmelidir.",
           "Ölçülebilir bir büyüklüğü ifade eden sayısal değerler, uygun ölçü birimleriyle (ör. kg, ms, MHz, km/sa) birlikte verilmelidir.",
           "Performansı sayısal olarak ifade edilen gereksinimler, ilgili eşikleri, sınırları veya kabul edilebilir tolerans aralıklarını (ör. küçüktür, büyük veya eşittir, artı veya eksi) belirtmelidir. Sayısal olmayan gereksinimlerin nesnel ve gözlemlenebilir kabul ölçütleri olmalıdır.",
-          "Gereksinim bir zamanlama, performans veya süre davranışı belirtiyorsa sınırları belirlenmiş zaman kısıtlarını (ör. en yüksek gecikme süresi, yanıt zaman aşımı veya yeniden deneme sınırı) belirtmelidir."
+          "Gereksinim bir zamanlama veya süre davranışı belirtiyorsa sınırları belirlenmiş zaman kısıtlarını (ör. en yüksek gecikme süresi, yanıt zaman aşımı veya yeniden deneme sınırı) belirtmelidir."
         ]
       },
       "bad": {
@@ -329,41 +327,41 @@
       "bad": {
         "en": [
           "When the user selects 'Logout', the active session shall be terminated.",
-          "Each detected fault will be recorded in the event log."
+          "Recording of each detected fault in the event log."
         ],
         "tr": [
           "Kullanıcı 'Oturumu Kapat' seçeneğini seçtiğinde etkin oturum sonlandırılmalıdır.",
-          "Tespit edilen her arıza olay günlüğüne kaydedilecektir."
+          "Tespit edilen her arızanın olay günlüğüne kaydedilmesi."
         ]
       },
       "partial": {
         "en": [
-          "When the user selects 'Logout', the system shall terminates the active session.",
-          "The controller will record each detected fault in the event log."
+          "When the user selects 'Logout', the system shall terminates the active session",
+          "The controller will record each detected fault in the event log so that faults can be analysed during maintenance."
         ],
         "tr": [
-          "Kullanıcı 'Oturumu Kapat' seçeneğini seçtiğinde sistem, etkin oturumu sonlandırmalıyor.",
-          "Kontrol birimi, tespit edilen her arızayı olay günlüğüne kaydedecektir."
+          "Kullanıcı 'Oturumu Kapat' seçeneğini seçtiğinde sistem, etkin oturumu sonlandırmalıyor",
+          "Kontrol birimi, bakım sırasında arızaların incelenebilmesi için tespit edilen her arızayı olay günlüğüne kaydedecektir."
         ]
       },
       "good": {
         "en": [
           "When the user selects 'Logout', the system shall terminate the active session.",
-          "The controller shall record each detected fault in the event log."
+          "The controller shall record each detected fault in the event log. The event log is used to analyse faults during maintenance."
         ],
         "tr": [
           "Kullanıcı 'Oturumu Kapat' seçeneğini seçtiğinde sistem, etkin oturumu sonlandırmalıdır.",
-          "Kontrol birimi, tespit edilen her arızayı olay günlüğüne kaydetmelidir."
+          "Kontrol birimi, tespit edilen her arızayı olay günlüğüne kaydetmelidir. Olay günlüğü, bakım sırasında arızaların incelenmesi için kullanılır."
         ]
       },
       "rationale": {
         "en": [
-          "Topic 1 (Logout session termination):\n0 - Passive main clause ('the active session shall be terminated'): no responsible system element is the grammatical subject, so the obligation structure is broken even though 'shall' is present (decisive defect).\n1 - Active structure and responsible subject are preserved; only a limited grammatical error ('terminates' after 'shall').",
-          "Topic 2 (Fault recording):\n0 - Passive main clause ('will be recorded'): no responsible subject (decisive defect); 'will' is an additional modal mismatch.\n1 - Active structure with the controller as subject is preserved; only a modal mismatch ('will' instead of 'shall')."
+          "Topic 1 (Logout session termination):\n0 - Passive main clause ('the active session shall be terminated'): no responsible system element is the grammatical subject, so the obligation structure is broken even though 'shall' is present (decisive defect).\n1 - Active structure and responsible subject are preserved; only limited errors: a grammatical error ('terminates' after 'shall') and a punctuation error (no sentence-final period).",
+          "Topic 2 (Fault recording):\n0 - Incomplete sentence: no responsible subject, no 'shall', no main verb (decisive defect).\n1 - Active structure with the controller as subject is preserved; two limited defects: a modal mismatch ('will' instead of 'shall') and a purpose stated inside the requirement sentence ('so that faults can be analysed during maintenance'); the same explanation in a separate sentence (score 2) is not a defect."
         ],
         "tr": [
-          "Konu 1 (Oturum kapatma):\n0 - Edilgen ana cümle ('etkin oturum sonlandırılmalıdır'): sorumlu sistem öğesi dil bilgisel özne değil; '-malıdır' bulunsa da zorunluluk yapısı bozuk (belirleyici kusur).\n1 - Etken yapı ve sorumlu özne korunmuş; yalnızca sınırlı bir dil bilgisi hatası ('sonlandırmalıyor') var.",
-          "Konu 2 (Arıza kaydı):\n0 - Edilgen ana cümle ('kaydedilecektir'): sorumlu özne yok (belirleyici kusur); '-ecektir' ayrıca bir kip uyumsuzluğu.\n1 - Kontrol birimi özne olarak korunmuş etken yapı; yalnızca kip uyumsuzluğu ('-malıdır' yerine '-ecektir') var."
+          "Konu 1 (Oturum kapatma):\n0 - Edilgen ana cümle ('etkin oturum sonlandırılmalıdır'): sorumlu sistem öğesi dil bilgisel özne değil; '-malıdır' bulunsa da zorunluluk yapısı bozuk (belirleyici kusur).\n1 - Etken yapı ve sorumlu özne korunmuş; yalnızca sınırlı hatalar var: dil bilgisi hatası ('sonlandırmalıyor') ve noktalama hatası (cümle sonunda nokta yok).",
+          "Konu 2 (Arıza kaydı):\n0 - Tam cümle değil: sorumlu özne, kip ve yüklem yok (belirleyici kusur).\n1 - Kontrol birimi özne olarak korunmuş etken yapı; iki sınırlı kusur: kip uyumsuzluğu ('-malıdır' yerine '-ecektir') ve gereksinim cümlesinin içinde amaç ('bakım sırasında arızaların incelenebilmesi için'); aynı açıklamanın ayrı bir cümlede verilmesi (puan 2) kusur değildir."
         ]
       }
     }

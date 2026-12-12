@@ -106,7 +106,7 @@
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "guidance": {
-        "tr": "1. Belirsiz sıfat, zarf ve miktar ifadeleri, evrensel niceleyiciler, zaman ifadeleri, göndergesi belirsiz zamirler, açık uçlu ifadeler, gereksiz yeterlilik ifadeleri, çift olumsuzluk ve mantık bağlaçları (ör. \"veya\", \"ve/veya\") yalnızca bağlamda anlamı belirsiz bırakıyorsa kusurdur; bulunmaları tek başına kusur değildir.\n2. Hedeflenen okuyucular sistemden ne beklendiğini farklı anlayabiliyorsa gereksinim belirsizdir. Ayrıntısı verilmemiş bir kapsam veya nesne tek başına belirsizlik sayılmaz. Puan 0 yalnızca gereksinimdeki nesne veya eylem iki farklı biçimde okunabiliyorsa verilir.\n3. Kaçamak ifadeler ve mantıksal alternatif için kullanılan eğik çizgi (/) ise doğrudan kusurdur.\n4. Yalnızca gereksinim metninde tespit edilen kusurlar için puanlayınız. Terim sözlüğünün veya referans listesinin görülmemesini kusur saymayınız.",
+        "tr": "1. Belirsiz sıfat, zarf ve miktar ifadeleri, evrensel niceleyiciler, zaman ifadeleri, göndergesi belirsiz zamirler, açık uçlu ifadeler, gereksiz yeterlilik ifadeleri, çift olumsuzluk ve mantık bağlaçları (ör. \"veya\", \"ve/veya\") yalnızca bağlamda anlamı belirsiz bırakıyorsa kusurdur; bulunmaları tek başına kusur değildir.\n2. Hedeflenen okuyucular sistemden ne beklendiğini farklı anlayabiliyorsa gereksinim belirsizdir. Ayrıntısı verilmemiş bir kapsam veya nesne tek başına belirsizlik sayılmaz. Puan 0 yalnızca gereksinimdeki nesne veya eylem iki farklı biçimde okunabiliyorsa verilir.\n3. Kaçınma ifadeleri ve mantıksal alternatif için kullanılan eğik çizgi (/) ise doğrudan kusurdur.\n4. Yalnızca gereksinim metninde tespit edilen kusurlar için puanlayınız. Terim sözlüğünün veya referans listesinin görülmemesini kusur saymayınız.",
         "en": "1. Vague adjectives, adverbs, and quantity expressions; universal quantifiers; temporal expressions; pronouns with unclear referents; open-ended expressions; superfluous infinitives; double negatives; and logical connectives (e.g., 'or', 'and/or') are defects only when they make the meaning unclear in context; their presence alone is not a defect.\n2. A requirement is ambiguous when its intended readers could understand differently what is expected of the system. Scope or an object left without detail is not by itself ambiguity. Score 0 only when the object or action in the requirement can be read in two different ways.\n3. Escape clauses and the oblique symbol ('/') used for logical alternatives are defects in themselves.\n4. Score only the defects identified in the requirement text. Do not treat the absence of a glossary or a reference list as a defect.",
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
@@ -130,10 +130,10 @@
       "samples": [
         {
           "score": 0,
-          "text": "Sistem, aldığı her alarmı hızlıca göstermelidir.",
-          "text_en": "The system shall display each alarm it receives quickly.",
-          "reason_tr": "'hızlıca' belirsiz.",
-          "reason_en": "'quickly' is vague."
+          "text": "Sistem, aldığı her alarmı/olayı alındıktan sonra 10 saniye içinde operatör ekranında göstermelidir.",
+          "text_en": "The system shall display each alarm/event it receives on the operator screen within 10 seconds of receipt.",
+          "reason_tr": "'alarmı/olayı' hangi öğenin gösterileceğini açık bırakıyor; ana yükümlülüğün nesnesi iki türlü okunabilir.",
+          "reason_en": "'alarm/event' leaves open which item is displayed; the object of the main obligation can be read in two ways."
         },
         {
           "score": 1,
@@ -144,10 +144,10 @@
         },
         {
           "score": 2,
-          "text": "Sistem, alarm yükü saniyede 100 alarmı aşmadığı sürece, aldığı her alarmı alındıktan sonra 10 saniye içinde operatör ekranında göstermelidir.",
-          "text_en": "As long as the alarm load does not exceed 100 alarms per second, the system shall display each alarm it receives on the operator screen within 10 seconds of receipt.",
-          "reason_tr": "koşul ölçülebilir biçimde tanımlı; olay, süre ve gösterim yeri açık.",
-          "reason_en": "the condition is defined measurably; the event, time limit, and display location are clear."
+          "text": "Sistem, alarm yükü saniyede 100 alarmı aşmadığı sürece, aldığı tüm alarmları alındıktan sonra 10 saniye içinde operatör ekranında göstermelidir.",
+          "text_en": "As long as the alarm load does not exceed 100 alarms per second, the system shall display all alarms it receives on the operator screen within 10 seconds of receipt.",
+          "reason_tr": "koşul ölçülebilir biçimde tanımlı; olay, süre ve gösterim yeri açık; 'tüm' bağlamda açık.",
+          "reason_en": "the condition is defined measurably; the event, time limit, and display location are clear; 'all' is clear in context."
         }
       ],
       "name_tr_status": "confirmed (user decision, 11 Nov 2026)"
@@ -194,17 +194,17 @@
         },
         {
           "score": 1,
-          "text": "Sistem, art arda başarısız oturum açma girişimleri izin verilen sayıyı aştığında kullanıcı hesabını kilitlemelidir.",
-          "text_en": "The system shall lock the user account when consecutive failed login attempts exceed the allowed number.",
-          "reason_tr": "'izin verilen sayı' verilmemiş.",
-          "reason_en": "the 'allowed number' is not given."
+          "text": "Sistem, art arda beş başarısız oturum açma girişiminden sonra kullanıcı hesabını DSB dakika süreyle kilitlemelidir.",
+          "text_en": "The system shall lock the user account for TBD minutes after five consecutive failed login attempts.",
+          "reason_tr": "olay ve sayı verilmiş; kilit süresi yer tutucuyla (DSB) boş bırakılmış.",
+          "reason_en": "the event and the number are given; the lock duration is left as a placeholder (TBD)."
         },
         {
           "score": 2,
           "text": "Sistem, art arda beş başarısız oturum açma girişiminden sonra kullanıcı hesabını kilitlemelidir.",
           "text_en": "The system shall lock the user account after five consecutive failed login attempts.",
-          "reason_tr": "kilitleme olayı ve sayı verilmiş.",
-          "reason_en": "the locking event and the number are given."
+          "reason_tr": "kilitleme olayı ve sayı verilmiş; gereksinimde hiç geçmeyen kilit süresi eksik sayılmaz.",
+          "reason_en": "the locking event and the number are given; a lock duration that the requirement does not mention is not missing."
         }
       ],
       "name_tr_status": "confirmed (user decision, 11 Nov 2026)"
@@ -258,10 +258,10 @@
         },
         {
           "score": 2,
-          "text": "Sistem, aldığı her alarm olayını tarih, saat ve alarm türüyle birlikte olay günlüğüne kaydetmelidir.",
-          "text_en": "The system shall record each alarm event it receives in the event log with its date, time, and alarm type.",
-          "reason_tr": "tek kayıt işlevi; tarih, saat ve tür aynı kaydın öğeleri.",
-          "reason_en": "one logging function; date, time, and type are items of the same entry."
+          "text": "Sistem, aldığı her alarm olayını tarih, saat ve alarm türüyle birlikte olay günlüğüne kaydetmelidir. Olay günlüğü olay sonrası analiz için kullanılır.",
+          "text_en": "The system shall record each alarm event it receives in the event log with its date, time, and alarm type. The event log is used for post-event analysis.",
+          "reason_tr": "tek kayıt işlevi; tarih, saat ve tür aynı kaydın öğeleri; ikinci cümle yalnızca açıklama, ayrı bir gereksinim değil.",
+          "reason_en": "one logging function; date, time, and type are items of the same entry; the second sentence only explains and is not a separate requirement."
         }
       ],
       "name_tr_status": "confirmed (user decision, 11 Nov 2026)"
@@ -277,8 +277,8 @@
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "guidance": {
-        "tr": "1. Ölçülebilir bir büyüklüğü (ör. süre, sıcaklık, hız, veri hacmi) ifade eden sayısal değerlerin birimi belirtilmelidir; olay veya öğe sayıları (ör. \"üç başarısız giriş\") ile sayılan öğenin kendisini birim olarak kullanan oranlar (ör. \"saniyede 70 devir\") için ayrıca birim gerekmez.\n2. Sürekli bir büyüklüğün hedef değerini veren performans gereksinimlerinde sayısal sınır veya tolerans belirtilmelidir; \"en az\" ve \"en fazla\" gibi sınır ifadesi içeren değerler ile kesin olay sayıları için ayrıca tolerans gerekmez.\n3. Gereksinim bir zamanlama, performans veya süre iddiası içeriyorsa bu iddia sınırlandırılmalıdır.\n4. Ana yükümlülüğün değeri (süre, sınır, oran) yalnızca öznel bir sözcükle veriliyorsa ('kabul edilebilir süre', 'hızlı', 'uzun yıllar') ana yükümlülük doğrulanamaz sayılır.\n5. Ana yükümlülüğün eylemi gözlenebilir bir sonuç tanımlamıyor ve nesnesi, değeri veya koşulu da onu gözlenebilir kılmıyorsa gereksinim doğrulanamaz sayılır (ör. 'gürültü etkilerini dikkate almak', 'hataları çözmeye yardımcı olmak').\n6. Ölçüt, açıkça atıf yapılan bir dokümanda, bölümde veya standartta veriliyorsa ölçütü verilmiş kabul ediniz; atıf yapılan içeriği değerlendirmeyiniz.\n7. Sayısal değer içermeyen gereksinimlerde sayısal eşik bulunmaması tek başına kusur değildir; nesnel ve gözlemlenebilir kabul ölçütleri yeterlidir.",
-        "en": "1. Numerical values that express a measurable quantity (e.g., time, temperature, speed, data volume) need a unit; counts of events or items (e.g., \"three failed attempts\") and rates that use the counted item as the unit (e.g., \"70 revolutions per second\") need no separate unit.\n2. Quantitative performance requirements that give a target value of a continuous quantity need a numerical limit or tolerance; values that already carry a limit expression such as \"at least\" or \"at most\", and exact event counts, need no separate tolerance.\n3. If the requirement makes a timing, performance, or duration claim, that claim needs to be bounded.\n4. If the main obligation's value (time, limit, rate) is given only by a subjective word ('acceptable time', 'fast', 'many years'), the main obligation is not verifiable.\n5. If the action of the main obligation defines no observable outcome and its object, value, or condition does not make one observable, the requirement is not verifiable (e.g., 'consider noise effects', 'help resolve errors').\n6. If the criterion is given in an explicitly cited document, section, or standard, treat the criterion as provided; do not evaluate the cited content.\n7. For qualitative requirements, the absence of a numerical threshold is not by itself a defect; objective, observable acceptance criteria are sufficient.",
+        "tr": "1. Ölçülebilir bir büyüklüğü (ör. süre, sıcaklık, hız, veri hacmi) ifade eden sayısal değerlerin birimi belirtilmelidir; olay veya öğe sayıları (ör. \"üç başarısız giriş\") ile sayılan öğenin kendisini birim olarak kullanan oranlar (ör. \"saniyede 70 devir\") için ayrıca birim gerekmez.\n2. Sürekli bir büyüklüğün hedef değerini veren performans gereksinimlerinde sayısal sınır veya tolerans belirtilmelidir; \"en az\" ve \"en fazla\" gibi sınır ifadesi içeren değerler ile kesin olay sayıları için ayrıca tolerans gerekmez.\n3. Gereksinim bir zamanlama veya süre iddiası içeriyorsa bu iddia sınırlandırılmalıdır.\n4. Ana yükümlülüğün değeri (süre, sınır, oran) yalnızca öznel bir sözcükle veriliyorsa ('kabul edilebilir süre', 'hızlı', 'uzun yıllar') ana yükümlülük doğrulanamaz sayılır.\n5. Ana yükümlülüğün eylemi gözlenebilir bir sonuç tanımlamıyor ve nesnesi, değeri veya koşulu da onu gözlenebilir kılmıyorsa gereksinim doğrulanamaz sayılır (ör. 'gürültü etkilerini dikkate almak', 'hataları çözmeye yardımcı olmak').\n6. Ölçüt, açıkça atıf yapılan bir dokümanda, bölümde veya standartta veriliyorsa ölçütü verilmiş kabul ediniz; atıf yapılan içeriği değerlendirmeyiniz.\n7. Sayısal değer içermeyen gereksinimlerde sayısal eşik bulunmaması tek başına kusur değildir; nesnel ve gözlemlenebilir kabul ölçütleri yeterlidir.",
+        "en": "1. Numerical values that express a measurable quantity (e.g., time, temperature, speed, data volume) need a unit; counts of events or items (e.g., \"three failed attempts\") and rates that use the counted item as the unit (e.g., \"70 revolutions per second\") need no separate unit.\n2. Quantitative performance requirements that give a target value of a continuous quantity need a numerical limit or tolerance; values that already carry a limit expression such as \"at least\" or \"at most\", and exact event counts, need no separate tolerance.\n3. If the requirement makes a timing or duration claim, that claim needs to be bounded.\n4. If the main obligation's value (time, limit, rate) is given only by a subjective word ('acceptable time', 'fast', 'many years'), the main obligation is not verifiable.\n5. If the action of the main obligation defines no observable outcome and its object, value, or condition does not make one observable, the requirement is not verifiable (e.g., 'consider noise effects', 'help resolve errors').\n6. If the criterion is given in an explicitly cited document, section, or standard, treat the criterion as provided; do not evaluate the cited content.\n7. For qualitative requirements, the absence of a numerical threshold is not by itself a defect; objective, observable acceptance criteria are sufficient.",
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "anchors": {
@@ -334,8 +334,8 @@
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "guidance": {
-        "tr": "1. Tam cümle olmaması; sorumlu öznenin, \"-malıdır/-melidir\" kipinin veya etken çatının bulunmaması; koşul yan cümlesinde koşulun hangi olay veya durum olduğunun belirtilmemesi (örneğin 'bu durumda', 'gerektiğinde'); belirsiz olumsuz ifade; yazım, dil bilgisi, noktalama veya büyük-küçük harf hatası; gereksiz sözcük tekrarı; dil bilgisine aykırı sözcük sırası; cümle içinde amaç veya gerekçe bulunması (gerekçe ayrı bir alanda yazılmalıdır) kusurdur.\n2. Ayrı bir cümlede verilen ve gereksinim sayılmayan açıklama veya gerekçe kusur değildir; gereksinim sayılan bir cümlenin içinde amaç veya gerekçe bulunması kusurdur.\n3. Edilgen ek (ör. \"alınan\") tek başına edilgenlik kanıtı değildir; ana cümlenin öznesine bakınız.",
-        "en": "1. The following are defects: an incomplete sentence; a missing explicit responsible subject, 'shall', or active voice; a condition clause that does not state which event or state the condition is (for example, 'in this case', 'when needed'); an unclear negative statement; spelling, grammar, punctuation, or capitalization errors; unnecessary word repetition; ungrammatical word order; a purpose or rationale stated in the sentence (the rationale belongs in a separate field).\n2. An explanation or rationale given in a separate sentence that does not count as a requirement is not a defect; a purpose or rationale inside a sentence that counts as a requirement is a defect.\n3. A past participle (e.g., 'received') alone is not evidence of passive voice; check the subject of the main clause.",
+        "tr": "1. Tam cümle olmaması; sorumlu öznenin, \"-malıdır/-melidir\" kipinin veya etken çatının bulunmaması; koşul yan cümlesinde koşulun hangi olay veya durum olduğunun belirtilmemesi (örneğin 'bu durumda', 'gerektiğinde'); belirsiz olumsuz ifade; yazım, dil bilgisi, noktalama veya büyük-küçük harf hatası; gereksiz sözcük tekrarı; dil bilgisine aykırı sözcük sırası; gereksinim cümlesinin içinde amaç veya gerekçe bulunması (amaç veya gerekçe, gereksinimin ayrı bir gerekçe özniteliğinde kaydedilebilir) kusurdur.\n2. Birden fazla cümleden oluşan kayıtta, gereksinim sayılmayan ayrı bir cümlede verilen açıklama veya gerekçe kusur değildir.\n3. Edilgen ek (ör. \"alınan\") tek başına edilgenlik kanıtı değildir; ana cümlenin öznesine bakınız.",
+        "en": "1. The following are defects: an incomplete sentence; a missing explicit responsible subject, 'shall', or active voice; a condition clause that does not state which event or state the condition is (for example, 'in this case', 'when needed'); an unclear negative statement; spelling, grammar, punctuation, or capitalization errors; unnecessary word repetition; ungrammatical word order; a purpose or rationale stated inside the requirement sentence (a purpose or rationale may be recorded in a separate Rationale attribute of the requirement).\n2. In a record with more than one sentence, an explanation or rationale given in a separate sentence that does not count as a requirement is not a defect.\n3. A past participle (e.g., 'received') alone is not evidence of passive voice; check the subject of the main clause.",
         "en_status": "v1.12 workbook (EN; reviewed)"
       },
       "anchors": {
@@ -358,10 +358,10 @@
       "samples": [
         {
           "score": 0,
-          "text": "Sistem tarafından alınan her ağ alarmı olay günlüğüne kaydedilecektir.",
-          "text_en": "Each network alarm received by the system will be recorded in the event log.",
-          "reason_tr": "edilgen ana yapı, sorumlu özne yok; ayrıca kip uyumsuz ('-ecektir').",
-          "reason_en": "passive main clause, no responsible subject; also a modal mismatch ('will')."
+          "text": "Sistem tarafından alınan her ağ alarmını olay günlüğüne kaydetmelidir.",
+          "text_en": "Shall record each network alarm received by the system in the event log.",
+          "reason_tr": "sorumlu özne yok (belirleyici kusur); 'sistem tarafından alınan' sıfat-fiil, tek başına edilgenlik değil.",
+          "reason_en": "no responsible subject (decisive defect); 'received by the system' is a participle and is not passive voice by itself."
         },
         {
           "score": 1,
