@@ -7,7 +7,7 @@ Mapping (sheet -> JSON):
   Ornekler         B metric, D source, E topic, F score, G/H text EN/TR, I/J rationale EN/TR.
                    Filled L/M (rationale) and P/Q (text) replace I/J and G/H.
   3_Level_Scale    rows 2-4: A label.tr, E label.en, C definition.tr, F definition.en
-  Tooltip          A metric id, C score, D tooltip TR, E tooltip EN
+  Tooltip          A metric id, C score, D tooltip TR, E tooltip EN. Filled F/G replace D/E.
 Degerlendirme_Yonerge is not part of this JSON (the instruction items are in ui_texts.json).
 """
 import argparse, json, re
@@ -87,7 +87,8 @@ def main():
     tips = {}
     for r in wb["Tooltip"].iter_rows(min_row=2, values_only=True):
         if r[0]:
-            tips[(txt(r[0]), str(r[2]))] = {"tr": txt(r[3]), "en": txt(r[4])}
+            new = [txt(v) for v in r[5:7]] if len(r) > 6 else ["", ""]
+            tips[(txt(r[0]), str(r[2]))] = {"tr": new[0] or txt(r[3]), "en": new[1] or txt(r[4])}
     if set(tips) != {(i, s) for i in IDS for s in SCORES} or not all(all(v.values()) for v in tips.values()):
         fail("Tooltip: 6 metrics x 3 scores with TR and EN expected")
     sc = wb["3_Level_Scale"]

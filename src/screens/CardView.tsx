@@ -8,8 +8,8 @@ import type { RubricContent, RubricMetric, UiLang } from '../lib/config'
 export default function CardView({ metric, scale, lang }: { metric: RubricMetric; scale: RubricContent['scale']; lang: UiLang }) {
   const en = lang === 'en'
   const L = en
-    ? { examples: 'Examples', reason: 'Rationale', accept: 'Acceptable' }
-    : { examples: 'Örnekler', reason: 'Gerekçe', accept: 'Kabul edilenler' }
+    ? { examples: 'Examples', example: 'Example', reason: 'Rationale', accept: 'Acceptable' }
+    : { examples: 'Örnekler', example: 'Örnek', reason: 'Gerekçe', accept: 'Kabul edilenler' }
   // The accepted cases of level 2 start on their own line; the text itself is unchanged.
   const rule = (s: string) => s.replace(new RegExp(`\\s+(?=(${L.accept}|Not missing|Eksik sayılmayanlar)\\b)`), '\n')
   return (
@@ -29,6 +29,7 @@ export default function CardView({ metric, scale, lang }: { metric: RubricMetric
               return (
                 <div key={`${k}-${i}`} className={`ex3-cell s${k}${i === metric.examples.length - 1 ? ' last' : ''}`}
                   style={{ '--col': col, '--row': i + 4 } as CSSProperties}>
+                  <span className="ex3-no">{L.example} {i + 1}</span>
                   <p className="ex3-text">{x.text[lang]}</p>
                   {x.reason && <p className="ex3-why"><span className="sample-label">{L.reason}:</span> {x.reason[lang]}</p>}
                 </div>

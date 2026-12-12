@@ -58,16 +58,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Gereksinim, belirli bir ürün, marka, model, donanım veya ayrıntılı tasarımı (ör. algoritma, ekran düzeni) zorunlu tutar.",
-          "en": "The requirement mandates a specific product, brand, model, hardware, or detailed design (e.g., an algorithm or screen layout)."
+          "tr": "Gerekçe belirtmeden belirli bir ürün, marka, model veya ayrıntılı tasarım zorunlu tutar.",
+          "en": "Mandates a specific product, brand, model, or detailed design without a cited justification."
         },
         "1": {
-          "tr": "Gereksinim, ihtiyacı/sonucu açıkça belirtir ancak genel bir teknoloji veya çözüm türünü (ör. ilişkisel veri tabanı, web tabanlı arayüz, sekmeli pencere, SSL protokolü) de zorunlu tutar; belirli bir ürün veya ayrıntılı tasarım içermez.",
-          "en": "The requirement clearly states the need/outcome but also mandates a general technology or solution type (e.g., a relational database, a web-based interface, a tabbed window, the SSL protocol); it contains no specific product or detailed design."
+          "tr": "İhtiyacı belirtir, ancak genel bir teknoloji veya çözüm türünü zorunlu tutar.",
+          "en": "States the need but mandates a general technology or solution type."
         },
         "2": {
-          "tr": "Gereksinim, ihtiyacı/sonucu belirtir; belirli bir gerçekleştirim çözümünü zorunlu tutmaz ya da zorunlu tuttuğu seçimin gerekçesine açıkça atıf yapar.",
-          "en": "The requirement states the need/outcome and does not mandate a specific implementation solution, or it explicitly cites the justification for the choice it mandates."
+          "tr": "Çözüm dayatmadan ihtiyacı belirtir ya da kaynağı belirlenebilen bir gerekçeye atıf yapar.",
+          "en": "States the need without mandating a solution, or cites an identifiable justification."
         }
       },
       "examples": [
@@ -90,8 +90,8 @@
               "tr": "Sistem, olay günlüğü kayıtlarını harici izleme sistemine bir ileti kuyruğu üzerinden yayımlamalıdır."
             },
             "reason": {
-              "en": "a general technology type (message queue) is mandated",
-              "tr": "genel teknoloji türü (ileti kuyruğu) zorunlu tutulmuş"
+              "en": "no specific product is named; a general technology type (message queue) is mandated",
+              "tr": "belirli bir ürün adı yok; genel bir teknoloji türü (ileti kuyruğu) zorunlu tutulmuş"
             }
           },
           {
@@ -125,8 +125,8 @@
               "tr": "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu operatöre, web tabanlı bir gösterge paneli üzerinde göstermelidir."
             },
             "reason": {
-              "en": "Outcome is clear; a general technology type (web-based dashboard) is mandated.",
-              "tr": "Sonuç açık; genel bir teknoloji türü (web tabanlı gösterge paneli) zorunlu tutuluyor."
+              "en": "No layout or colours are fixed and the outcome is clear; a general technology type (web-based dashboard) is mandated.",
+              "tr": "Düzen veya renk sabitlenmiyor ve sonuç açık; genel bir teknoloji türü (web tabanlı gösterge paneli) zorunlu tutuluyor."
             }
           },
           {
@@ -135,7 +135,10 @@
               "en": "The system shall display the operational status of each component listed in Component List SCL-01 [1] to the operator at the control station.",
               "tr": "Sistem, Bileşen Listesi SCL-01 [1]'de listelenen her bileşenin çalışma durumunu kontrol istasyonunda operatöre göstermelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "No technology or design is mandated; only the outcome and its location (control station) are stated.",
+              "tr": "Teknoloji veya tasarım zorunlu tutulmuyor; yalnızca sonuç ve yeri (kontrol istasyonu) belirtiliyor."
+            }
           }
         ],
         [
@@ -157,8 +160,8 @@
               "tr": "Muharebe Yönetim Sistemi, algılanan izleri standart bir sıralama kütüphanesi kullanarak tehdit puanına göre azalan düzende sıralamalıdır."
             },
             "reason": {
-              "en": "Outcome is clear; a general solution type (standard sorting library) is mandated.",
-              "tr": "Sonuç açık; genel bir çözüm türü (standart sıralama kütüphanesi) zorunlu tutuluyor."
+              "en": "No algorithm is fixed and the outcome is clear; a general solution type (standard sorting library) is mandated.",
+              "tr": "Algoritma sabitlenmiyor ve sonuç açık; genel bir çözüm türü (standart sıralama kütüphanesi) zorunlu tutuluyor."
             }
           },
           {
@@ -167,7 +170,10 @@
               "en": "The Combat Management System shall rank detected tracks in descending order of threat score using the ranking method specified in Combat System Standard CSS-04 [1].",
               "tr": "Muharebe Yönetim Sistemi, algılanan izleri Muharebe Sistemi Standardı CSS-04 [1]'de belirtilen sıralama yöntemiyle tehdit puanına göre azalan düzende sıralamalıdır."
             },
-            "reason": null
+            "reason": {
+              "en": "The ranking method is mandated through an identifiable source (Combat System Standard CSS-04); a cited justification is acceptable.",
+              "tr": "Sıralama yöntemi, kaynağı belirlenebilen bir standartla (Muharebe Sistemi Standardı CSS-04) zorunlu tutuluyor; belirtilen gerekçe kabul edilir."
+            }
           }
         ]
       ]
@@ -196,16 +202,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Ana yükümlülük bütünüyle belirlenemez: eylemi, nesnesi veya değeri yalnızca belirsiz bir sözcükle verilmiştir (ör. 'hızlı', 'önemli').",
-          "en": "The main obligation as a whole cannot be determined: its action, object, or value is given only by a vague word (e.g., 'fast', 'important')."
+          "tr": "Ana yükümlülük belirlenemez; belirsiz bir sözcüğe dayanır.",
+          "en": "The main obligation cannot be determined; it rests on a vague word."
         },
         "1": {
-          "tr": "Ana yükümlülük anlaşılır; ancak ayrıntılarından birinin iki makul okuması vardır ya da belirsizlik yalnızca ana yükümlülüğün dışındadır (ör. kapsam, koşul, tetikleyici).",
-          "en": "The main obligation is understood, but one of its details has two plausible readings, or ambiguity exists only outside it (e.g., in a scope, condition, or trigger)."
+          "tr": "Ana yükümlülük açık; bir ayrıntı ya da kapsam, koşul veya tetikleyici belirsiz.",
+          "en": "The main obligation is clear; a detail, scope, condition, or trigger is ambiguous."
         },
         "2": {
-          "tr": "Gereksinim, hedeflenen tüm okuyucular tarafından aynı şekilde anlaşılır.",
-          "en": "The requirement is understood in the same way by all intended readers."
+          "tr": "Hedeflenen tüm okuyucular aynı şekilde anlar.",
+          "en": "All intended readers understand it the same way."
         }
       },
       "examples": [
@@ -228,8 +234,8 @@
               "tr": "Sistem, normal çalışma koşullarında, aldığı her alarmı alındıktan sonra 10 saniye içinde yetkili operatörlerin ekranlarında göstermelidir."
             },
             "reason": {
-              "en": "'normal operating conditions' is undefined",
-              "tr": "'normal çalışma koşulları' tanımsız"
+              "en": "which alarms are displayed is clear ('each alarm'); only the condition 'normal operating conditions' is undefined",
+              "tr": "hangi alarmların gösterileceği açık ('her alarm'); yalnızca 'normal çalışma koşulları' koşulu tanımsız"
             }
           },
           {
@@ -273,7 +279,10 @@
               "en": "When the operator confirms an order, the order management system shall assign a unique identifier to the order within 2 seconds after the confirmation.",
               "tr": "Sipariş yönetim sistemi, operatör bir siparişi onayladığında, siparişe onaydan sonraki 2 saniye içinde benzersiz bir kimlik atamalıdır."
             },
-            "reason": null
+            "reason": {
+              "en": "The time is given as a measurable limit (within 2 seconds after the confirmation) and no escape clause remains; one reading.",
+              "tr": "Süre ölçülebilir bir sınırla verilmiş (onaydan sonraki 2 saniye içinde) ve kaçınma ifadesi yok; tek anlamlı."
+            }
           }
         ],
         [
@@ -305,7 +314,10 @@
               "en": "The tracking system shall track at least 50 targets simultaneously.",
               "tr": "Takip sistemi, en az 50 hedefi aynı anda izlemelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "The quantity is given as a defined minimum ('at least 50') and no vague attribute remains; one reading.",
+              "tr": "Nicelik tanımlı bir alt sınırla verilmiş ('en az 50') ve muğlak nitelik yok; tek anlamlı."
+            }
           }
         ]
       ]
@@ -334,16 +346,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Sistemden ne beklendiği veya içerdiği koşul verilmemiştir (ör. yalnız genel fiil, yükümlülük içermeyen betimleme, yer tutucu veya yalnız hedefi belirlenemeyen atıf).",
-          "en": "What is expected of the system, or the condition it contains, is not given (e.g., only a generic verb, a description with no obligation, a placeholder, or only a reference without an identifiable target)."
+          "tr": "Sistemden ne beklendiği veya koşulu verilmemiş.",
+          "en": "What is expected of the system, or its condition, is not given."
         },
         "1": {
-          "tr": "Beklenen ve koşul verilmiştir; ancak gereksinimin söylediği bir şey (ör. nesne, değer, sınır, süre, ek koşul, kapsam) açık veya yer tutucuyla bırakılmıştır.",
-          "en": "What is expected and the condition are given, but something the requirement itself states (e.g., object, value, limit, time, additional condition, coverage) is left open or as a placeholder."
+          "tr": "Beklenen verilmiş, ancak gereksinimin söylediği bir şey açık bırakılmış.",
+          "en": "What is expected is given, but something the requirement states is left open."
         },
         "2": {
-          "tr": "Gereksinim, sistemden ne beklendiğini ve içerdiği koşulları yeterince tanımlar.",
-          "en": "The requirement sufficiently defines what is expected of the system and the conditions it contains."
+          "tr": "Beklenen ve koşulları yeterince tanımlı.",
+          "en": "What is expected and its conditions are sufficiently defined."
         }
       },
       "examples": [
@@ -411,7 +423,10 @@
               "en": "The system shall transmit the daily status report specified in Report Template RT-01 [1] to the control station within 5 seconds after the operator requests report transmission.",
               "tr": "Sistem, operatör rapor iletimini istedikten sonra 5 saniye içinde, Rapor Şablonu RT-01 [1]'de belirtilen günlük durum raporunu kontrol istasyonuna iletmelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "The action (transmit) and the object (via RT-01) are stated, and the time is given as a value (5 seconds).",
+              "tr": "Eylem (iletmek) ve nesne (RT-01'e atıfla) belirtilmiş; süre bir değerle verilmiş (5 saniye)."
+            }
           }
         ],
         [
@@ -443,7 +458,10 @@
               "en": "The monitoring system shall display the connection status of the sensors listed in Sensor List SL-01 [1].",
               "tr": "İzleme sistemi, Sensör Listesi SL-01 [1]'de listelenen sensörlerin bağlantı durumunu göstermelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "The action (display) and the object are stated; the covered sensors are identified by the cited list SL-01.",
+              "tr": "Eylem (göstermek) ve nesne belirtilmiş; kapsanan sensörler atıf yapılan SL-01 listesiyle belirleniyor."
+            }
           }
         ]
       ]
@@ -472,16 +490,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Gereksinim, birbirine bağlı olmayan birden fazla temel işlev, yetenek, özellik veya kısıt ya da kendi yükümlülüğünü içeren ek bir cümle içerir (ör. bağlaçla birleştirilmiş, alt maddede ya da parantez içinde verilmiş).",
-          "en": "The requirement contains more than one unlinked core function, capability, characteristic, or constraint, or an added sentence with its own obligation (e.g., joined by a conjunction, given in a subclause or in parentheses)."
+          "tr": "Birbirine bağlı olmayan birden fazla işlev ya da kendi yükümlülüğü olan ek cümle.",
+          "en": "More than one unlinked function, or an added sentence with its own obligation."
         },
         "1": {
-          "tr": "Gereksinim bir temel işlev, yetenek, özellik veya kısıt belirtir; aynı cümlede buna bağlı, ayrılabilir ikincil bir işlev ekler (ilk işlevin sonucunu kullanan ya da onun alt adımı olan eylem).",
-          "en": "The requirement states one core function, capability, characteristic, or constraint and adds, within the same sentence, a linked, separable secondary function (an action that uses the result of the first or is a sub-step of it)."
+          "tr": "Bir işlev ve aynı cümlede ona bağlı ikincil bir işlev.",
+          "en": "One function plus a linked secondary function in the same sentence."
         },
         "2": {
-          "tr": "Gereksinim tam olarak tek bir bağımsız işlev, yetenek, özellik veya kısıt ifade eder; koşullar, tetikleyiciler, değer listeleri ve bir nesnenin tek biçimini tanımlayan özellikler ek işlev sayılmaz.",
-          "en": "The requirement expresses exactly one independent function, capability, characteristic, or constraint; conditions, triggers, value lists, and properties that define one format of an object do not count as additional functions."
+          "tr": "Tam olarak tek bir işlev, yetenek, özellik veya kısıt.",
+          "en": "Exactly one function, capability, characteristic, or constraint."
         }
       },
       "examples": [
@@ -504,8 +522,8 @@
               "tr": "Sistem, aldığı her alarm olayını olay günlüğüne kaydetmeli ve oluşan kaydı operatör ekranında göstermelidir."
             },
             "reason": {
-              "en": "a linked secondary function that uses the result of the logging function (display)",
-              "tr": "kayıt işlevinin sonucunu kullanan bağlı ikincil işlev (gösterme)"
+              "en": "one logging function; the display uses its result, a linked secondary function in the same sentence",
+              "tr": "tek bir kayıt işlevi; gösterme onun sonucunu kullanıyor, aynı cümlede bağlı ikincil işlev"
             }
           },
           {
@@ -549,7 +567,10 @@
               "en": "1.1. When smoke is detected, the system shall activate the audible alarm.\n1.2. When smoke is detected, the system shall display the evacuation route.\n1.3. When smoke is detected, the system shall record the event.",
               "tr": "1.1. Sistem, duman algıladığında, sesli alarmı etkinleştirmelidir.\n1.2. Sistem, duman algıladığında, tahliye güzergâhını göstermelidir.\n1.3. Sistem, duman algıladığında, olayı kaydetmelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "The three unlinked functions are split into separate requirements; each states one function with the same trigger.",
+              "tr": "Birbirine bağlı olmayan üç işlev ayrı gereksinimlere bölünmüş; her biri aynı tetikleyiciyle tek bir işlev belirtiyor."
+            }
           }
         ],
         [
@@ -581,7 +602,10 @@
               "en": "2.1. The system shall display the current status of each equipment item listed in Equipment List EL-01 [1].\n2.2. The system shall log each status change of each equipment item listed in Equipment List EL-01 [1].\n2.3. On the first day of each month, the system shall generate the monthly maintenance report specified in Report Template RT-02 [2].",
               "tr": "2.1. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın güncel durumunu göstermelidir.\n2.2. Sistem, Ekipman Listesi EL-01 [1]'de listelenen her ekipmanın her durum değişikliğini kaydetmelidir.\n2.3. Sistem, Rapor Şablonu RŞ-02 [2]'de belirtilen aylık bakım raporunu her ayın ilk günü üretmelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "The functions are split into separate requirements; each states one function, and the monthly report has its own trigger.",
+              "tr": "İşlevler ayrı gereksinimlere bölünmüş; her biri tek bir işlev belirtiyor, aylık raporun kendi tetikleyicisi var."
+            }
           }
         ]
       ]
@@ -610,16 +634,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Ana yükümlülük nesnel bir yöntemle doğrulanamaz (ör. gözlenebilir sonuç yok, yalnız öznel ölçüt ya da ana değerin birimi yok).",
-          "en": "The main obligation cannot be objectively verified by any method (e.g., no observable outcome, only a subjective criterion, or a main value without a unit)."
+          "tr": "Ana yükümlülük nesnel olarak doğrulanamaz.",
+          "en": "The main obligation cannot be objectively verified."
         },
         "1": {
-          "tr": "Ana yükümlülük doğrulanabilir; ancak metindeki bir nicelik, başarım veya nitelik iddiası için ölçüt (ör. birim, sınır, tolerans, süre, kabul ölçütü, kapsam) eksik ya da yetersizdir.",
-          "en": "The main obligation is verifiable, but a criterion (e.g., unit, limit, tolerance, time bound, acceptance criterion, scope) is missing or insufficient for a quantity, performance, or quality claim in the text."
+          "tr": "Ana yükümlülük doğrulanabilir; metindeki bir iddia için ölçüt eksik.",
+          "en": "The main obligation is verifiable; a criterion for a claim in the text is missing."
         },
         "2": {
-          "tr": "Gereksinim Test, Analiz, Muayene veya Gösterim ile nesnel olarak doğrulanabilir; metindeki iddialar için gereken birim, sınır veya nitel ölçütler vardır.",
-          "en": "The requirement can be objectively verified by Test, Analysis, Inspection, or Demonstration, with the units, limits, or qualitative criteria needed for the claims made in the text."
+          "tr": "Nesnel olarak doğrulanabilir; metindeki iddiaların gerektirdiği ölçütler var.",
+          "en": "Objectively verifiable, with the criteria that the claims in the text need."
         }
       },
       "examples": [
@@ -642,8 +666,8 @@
               "tr": "Sistem, sıcaklık sensöründen aldığı her sıcaklık değerini kullanıcı arayüzünde yüksek doğrulukla °C biriminde göstermelidir."
             },
             "reason": {
-              "en": "the display function is verifiable, but 'high accuracy' is not",
-              "tr": "gösterme işlevi doğrulanabilir ancak 'yüksek doğruluk' doğrulanamaz"
+              "en": "the display in °C is verifiable; only the accuracy criterion ('high accuracy') is not",
+              "tr": "°C biriminde gösterme doğrulanabilir; yalnızca doğruluk ölçütü ('yüksek doğruluk') doğrulanamaz"
             }
           },
           {
@@ -687,7 +711,10 @@
               "en": "The alarm panel shall display the status label 'ACTIVE' next to each active alarm in the alarm list.",
               "tr": "Alarm paneli, alarm listesindeki her aktif alarmın yanında 'ACTIVE' durum etiketini göstermelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "An observable outcome (the 'ACTIVE' label next to each active alarm) replaces the subjective criterion; it can be checked by inspection or test.",
+              "tr": "Öznel ölçüt yerine gözlenebilir bir sonuç verilmiş (her aktif alarmın yanında 'ACTIVE' etiketi); muayene veya testle denetlenebilir."
+            }
           }
         ],
         [
@@ -719,7 +746,10 @@
               "en": "If no acknowledgment is received within 100 ms after a command is transmitted, the controller shall retransmit the command up to three times, waiting up to 100 ms for an acknowledgment after each retransmission.",
               "tr": "Kontrol birimi, komut iletildikten sonra 100 ms içinde onay alınmazsa, her yeniden iletimden sonra onay için en fazla 100 ms bekleyerek komutu en fazla üç kez yeniden iletmelidir."
             },
-            "reason": null
+            "reason": {
+              "en": "The retransmissions are bounded (up to three times) and the wait after each is limited (up to 100 ms); testable.",
+              "tr": "Yeniden iletimler sınırlandırılmış (en fazla üç kez) ve her birinden sonraki bekleme belirlenmiş (en fazla 100 ms); test edilebilir."
+            }
           }
         ],
         [
@@ -751,7 +781,10 @@
               "en": "The heater controller shall maintain the water temperature at 70 °C with a tolerance of ±2 °C.",
               "tr": "Isıtıcı kontrol birimi, su sıcaklığını ±2 °C toleransla 70 °C'de tutmalıdır."
             },
-            "reason": null
+            "reason": {
+              "en": "The tolerance has a unit (±2 °C), as does the setpoint (70 °C); compliance can be measured.",
+              "tr": "Tolerans (±2 °C) ve ayar değeri (70 °C) birimli; uygunluk ölçülebilir."
+            }
           }
         ]
       ]
@@ -780,16 +813,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Yükümlülük yapısını ciddi biçimde bozan kusur vardır: tam olmayan cümle, sorumlu öznenin olmaması, eyleyeni belirsiz edilgen ana cümle veya okunamayacak kadar bozuk söz dizimi.",
-          "en": "A defect seriously disrupts the obligation structure: an incomplete sentence, no responsible subject, a passive main clause with no identifiable actor, or word order too broken to read."
+          "tr": "Yapısal kusur: eksik cümle, sorumlu özne yok, eyleyensiz edilgen ya da okunamaz söz dizimi.",
+          "en": "Structural defect: incomplete sentence, no responsible subject, actorless passive, or unreadable word order."
         },
         "1": {
-          "tr": "Yapı korunur; sınırlı kusur vardır: kip uyumsuzluğu, sorumlu sistem öğesi dışında özne, eyleyeni belli edilgen ana cümle, yazım, dil bilgisi veya noktalama hatası, belirsiz olumsuzluk ya da koşul, cümle içinde amaç/gerekçe.",
-          "en": "The structure is preserved, with limited defects: a modal mismatch, a subject other than a system element, a passive main clause with a named actor, a spelling, grammar, or punctuation error, an unclear negative or condition, or a purpose/rationale in the sentence."
+          "tr": "Yapı korunur; sınırlı kusur var (ör. kip, özne, yazım veya noktalama).",
+          "en": "Structure preserved, with limited defects (e.g., modal, subject, spelling, punctuation)."
         },
         "2": {
-          "tr": "Sorumlu sistem öğesi, '-malıdır/-melidir' veya '-mamalıdır/-memelidir' kipli etken ana cümlenin öznesidir; yazım ve dil kuralları izlenmiştir.",
-          "en": "The responsible system element is the subject of an active main clause with 'shall' or 'shall not', and the writing and language rules are followed."
+          "tr": "Etken cümle, özne sistem, '-malıdır/-melidir' kipi; dil kuralları izlenmiş.",
+          "en": "Active clause, system as subject, with 'shall'; language rules followed."
         }
       },
       "examples": [
@@ -812,8 +845,8 @@
               "tr": "Operatör, aldığı her ağ alarmını olay günlüğüne kaydedebilmelidir."
             },
             "reason": {
-              "en": "active clause, but the subject is not the system (the operator)",
-              "tr": "etken yapı, ancak özne sistem değil (operatör)"
+              "en": "an active clause with 'shall' and a responsible subject, but the subject is the operator, not the system",
+              "tr": "'-malıdır' kipli etken cümle ve özne var, ancak özne sistem değil, operatör"
             }
           },
           {
@@ -892,7 +925,10 @@
               "en": "The controller shall record each detected fault in the event log. The event log is used to analyse faults during maintenance.",
               "tr": "Kontrol birimi, tespit edilen her arızayı olay günlüğüne kaydetmelidir. Olay günlüğü, bakım sırasında arızaların incelenmesi için kullanılır."
             },
-            "reason": null
+            "reason": {
+              "en": "'shall' is used instead of 'will', and the purpose is given in a separate explanatory sentence, which is acceptable.",
+              "tr": "'-ecektir' yerine '-malıdır' kullanılmış; amaç ayrı bir açıklama cümlesinde verilmiş, bu kabul edilir."
+            }
           }
         ]
       ]
