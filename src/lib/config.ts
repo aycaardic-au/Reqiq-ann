@@ -154,26 +154,22 @@ export interface ThankYouTexts {
   closed: string
 }
 
+export interface RubricExample {
+  score: number
+  text: Record<UiLang, string>
+  reason: Record<UiLang, string> | null
+}
+
+/** Scoring card of one metric (built by scripts/build_rubric.py from the scoring card workbook). */
 export interface RubricMetric {
   id: string
   name_en: string
   name_tr: string
-  partial_scope_note?: boolean
   question: Record<UiLang, string>
-  guidance: Record<UiLang, string>
-  anchors: Record<'0' | '1' | '2', Record<UiLang, string>>
-  samples?: { score: number; text: string | null; text_en?: string | null; reason_tr: string | null; reason_en: string | null }[]
-}
-
-export interface HintMetric {
-  id: string
-  rules: Record<UiLang, string[]>
-  bad: Record<UiLang, string[]>
-  /** Score-1 samples (catalogue v6.4.18+); optional for older hint versions. */
-  partial?: Record<UiLang, string[]>
-  good: Record<UiLang, string[]>
-  /** Rationale for the 0 and 1 samples, one item per topic; optional. */
-  rationale?: Record<UiLang, string[]>
+  card: Record<'0' | '1' | '2', Record<UiLang, string>>
+  tooltip: Record<'0' | '1' | '2', Record<UiLang, string>>
+  /** One group per topic: the examples for score 0, 1 and 2. */
+  examples: RubricExample[][]
 }
 
 export interface RubricContent {
@@ -188,7 +184,6 @@ export interface RubricContent {
   briefing?: { tr: BriefingTexts; en?: Partial<BriefingTexts> }
   batch_complete: { tr: BatchCompleteTexts; en?: Partial<BatchCompleteTexts> }
   thankyou: { tr: ThankYouTexts; en?: Partial<ThankYouTexts> }
-  hints: { source: string; metrics: HintMetric[] }
   session_bar: { tr: SessionBarTexts; en?: SessionBarTexts }
   common: { tr: CommonTexts; en?: CommonTexts }
   scale: Record<'0' | '1' | '2', { label: Record<UiLang, string> }>
@@ -207,12 +202,17 @@ export function rubricLangFor(languageTag: 'EN' | 'TR'): UiLang {
   return languageTag === 'EN' ? 'en' : 'tr'
 }
 
+/** True when every metric carries the scoring card fields. Content without them cannot be shown to participants. */
+export function hasCards(metrics: unknown): boolean {
+  return Array.isArray(metrics) && metrics.length > 0 && (metrics as Partial<RubricMetric>[]).every((m) => m.card && m.tooltip && m.examples?.length)
+}
+
 function isValid(c: unknown): c is RubricContent {
   const x = c as RubricContent | null
   return Boolean(
     x?.consent?.tr?.form_sections && x?.declined?.tr && x?.form?.tr?.language_options &&
       x?.intro?.tr?.items && x?.annotate?.tr?.step && x?.annotate_rubric?.en && x?.thankyou?.tr?.closed &&
-      x?.session_bar?.tr?.opt_withdraw && x?.common?.tr?.not_ready && x?.metrics?.length && x?.hints?.metrics?.length,
+      x?.session_bar?.tr?.opt_withdraw && x?.common?.tr?.not_ready && hasCards(x?.metrics),
   )
 }
 
@@ -226,12 +226,11 @@ export async function loadActiveConfig(): Promise<RubricContent> {
   if (!supabase) {
     if (import.meta.env.DEV) {
       // Local development without Supabase credentials: use the source files.
-      const [ui, rubric, hints] = await Promise.all([
+      const [ui, rubric] = await Promise.all([
         import('../../config/ui_texts.json'),
         import('../../config/rubric_v1.4.json'),
-        import('../../config/metric_hints.json'),
       ])
-      return { ...(rubric.default as object), ...(ui.default as object), hints: hints.default } as unknown as RubricContent
+      return { ...(rubric.default as object), ...(ui.default as object) } as unknown as RubricContent
     }
     throw new Error('Supabase is not configured')
   }
@@ -242,7 +241,7 @@ export async function loadActiveConfig(): Promise<RubricContent> {
     .limit(1)
     .single()
   if (error) throw error
-  if (!isValid(data?.content)) throw new Error('Active rubric_config lacks UI texts v2.3 or hints (run migrations 0010–0017)')
+  if (!isValid(data?.content)) throw new Error('Active rubric_config lacks UI texts or scoring cards (import config/rubric_v1.4.json)')
   return data.content
 }
 

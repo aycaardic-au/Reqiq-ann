@@ -355,9 +355,33 @@ dialog::backdrop { background: rgba(51, 65, 85, .28); }
   .mrow-note { padding: 6px 14px 8px; }
 }
 
+/* Scoring card: level rules, then examples by topic */
+.card-view h4 { margin: 14px 0 6px; font-size: .95rem; }
+/* Three example boxes: score colour on the header text and the border only (score buttons stay neutral, D-83) */
+.card-view .ex3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+.ex3 > * { grid-column: var(--col); grid-row: var(--row); background: var(--surface); border: 0 solid var(--score); border-left-width: 2px; border-right-width: 2px; }
+.ex3 .s0 { --score: #b42318; }
+.ex3 .s1 { --score: #9a6700; }
+.ex3 .s2 { --score: #2e7d32; }
+.card-view .ex3-head { margin: 0; padding: 8px; text-align: center; font-size: .95rem; color: var(--score); border-top-width: 2px; border-radius: 12px 12px 0 0; border-bottom: 1px solid var(--line); }
+.ex3-cell { padding: 10px 12px; border-top: 1px solid var(--line); }
+.ex3-head + .ex3-cell { border-top: 0; }
+.ex3-cell.last { border-bottom-width: 2px; border-radius: 0 0 12px 12px; }
+.card-view .ex3-text { margin: 0; white-space: pre-line; color: var(--fg); }
+.card-view .ex3-why { margin: 8px 0 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: .86rem; }
+@media (max-width: 760px) {
+  .card-view .ex3 { grid-template-columns: minmax(0, 1fr); }
+  .ex3 > * { grid-column: auto; grid-row: auto; }
+  .card-view .ex3-head:not(:first-child) { margin-top: 12px; }
+}
+
 /* Guide panels: visible close button and open/closed arrow on the toggle chips */
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .panel-head .panel-title { margin: 0; }
 .panel-close { flex: none; border: 1px solid var(--line, #cfd8d7); background: #fff; color: var(--fg); border-radius: 999px; padding: 3px 12px; font-size: .82rem; font-weight: 700; cursor: pointer; }
 .panel-close:hover { background: var(--surface-2); }
 .chip .chev { flex: none; margin-left: auto; }
+
+.ex3-head + .ex3-rule { border-top: 0; }
+.card-view .ex3-rule { white-space: pre-line; font-size: .92rem; }
+.card-view .ex3-sub { font-weight: 700; font-size: .92rem; background: var(--surface-2); }

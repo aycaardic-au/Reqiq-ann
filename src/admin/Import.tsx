@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { adminDb, fetchAll } from '../lib/adminClient'
+import { hasCards } from '../lib/config'
 import type { Cfg } from './exportData'
 import ParticipantImport from './ParticipantImport'
-import { normalizeHints, normalizeRubric } from '../lib/rationaleText'
 
 type Kind = 'requirements' | 'refs'
 const COLS: Record<Kind, string[]> = {
@@ -17,7 +17,7 @@ const RPC: Record<Kind, string> = { requirements: 'admin_import_requirements', r
 
 type Cell = string | number | boolean | null
 
-/** İçe aktar: requirement pool, reference labels (Excel/CSV) and texts/rubric/hints (JSON). */
+/** İçe aktar: requirement pool, reference labels (Excel/CSV) and texts/rubric (JSON). */
 export default function Import() {
   return (
     <div className="grid2">
@@ -95,7 +95,7 @@ function TableImport({ kind, title, note }: { kind: Kind; title: string; note: s
 }
 
 function JsonImport() {
-  const [kind, setKind] = useState<'ui' | 'hints' | 'rubric'>('ui')
+  const [kind, setKind] = useState<'ui' | 'rubric'>('ui')
   const [obj, setObj] = useState<Record<string, unknown> | null>(null)
   const [label, setLabel] = useState('')
   const [note, setNote] = useState('')
@@ -107,27 +107,21 @@ function JsonImport() {
   }
   const run = async () => {
     if (!obj) return
-    // Gerekçe cümleleri sonundaki ";" "." yapılır (Excel'de ";" kalır; bkz. src/lib/rationaleText.ts).
-    const fixHints = (h: unknown) => (h && typeof h === 'object' ? normalizeHints(h as Record<string, unknown>) : h)
-    const patch: Record<string, unknown> = kind === 'hints' ? { hints: fixHints(obj.hints ?? obj) }
-      : { ...obj, ...(obj.rubric && typeof obj.rubric === 'object' ? { rubric: normalizeRubric(obj.rubric as Record<string, unknown>) } : {}),
-          ...(Array.isArray(obj.metrics) ? normalizeRubric(obj) : {}),
-          ...(obj.hints ? { hints: fixHints(obj.hints) } : {}) }
+    if ('metrics' in obj && !hasCards(obj.metrics)) { setMsg('Hata: bu rubrik dosyasında puanlama kartı alanları yok; yüklenirse katılımcı ekranı açılmaz.'); return }
     // Sürüm adı: yalnız elle girilirse gönderilir. Girilmezse veritabanı (migrasyon 0045) birleşik içerikten
     // "UI <ekran metni sürümü> | Rubrik <rubrik sürümü>" biçiminde üretir.
-    const { data, error } = await adminDb!.rpc('admin_merge_config', { p_patch: patch, p_label: label.trim() || null, p_note: note || null })
+    const { data, error } = await adminDb!.rpc('admin_merge_config', { p_patch: obj, p_label: label.trim() || null, p_note: note || null })
     if (error) { setMsg(`Hata: ${error.message}`); return }
     const unchanged = String(data).endsWith('(unchanged)')
     setMsg(unchanged ? `Değişiklik yok; mevcut etkin sürüm: ${String(data).replace(' (unchanged)', '')}` : `Yeni etkin sürüm: ${data}`)
   }
   return (
     <section className="panel">
-      <h2>Ekran metinleri / ipuçları / rubrik</h2>
+      <h2>Ekran metinleri / rubrik</h2>
       <p className="muted">Depodaki JSON dosyası yüklenir; etkin yapılandırmanın aynı adlı anahtarlarının yerine geçen <b>yeni bir sürüm</b> oluşturulur, önceki sürüm saklanır (geri alınabilir). Yeni setler yeni sürümle atanır. Yükledikten sonra katılımcı ekranını yenileyip kontrol edin.</p>
       <div className="row">
         <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
           <option value="ui">Ekran metinleri (config/ui_texts.json)</option>
-          <option value="hints">İpuçları (config/metric_hints.json)</option>
           <option value="rubric">Rubrik (config/rubric_v1.4.json)</option>
         </select>
         <input type="file" accept=".json" onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
@@ -149,13 +143,16 @@ function Versions() {
   useEffect(() => { fetchAll<Cfg>('rubric_config', 'config_id').then((x) => setRows([...x].reverse())).catch((e) => setMsg(`Hata: ${(e as Error).message}`)) }, [tick])
   const activate = async (c: Cfg) => {
     if (!window.confirm(`"${c.version_label}" sürümü etkin yapılsın mı? Yeni setler bu sürümle atanır.`)) return
+    const { data, error: readError } = await adminDb!.from('rubric_config').select('content').eq('config_id', c.config_id).single()
+    if (readError) { setMsg(`Hata: ${readError.message}`); return }
+    if (!hasCards((data.content as { metrics?: unknown }).metrics)) { setMsg('Hata: bu sürümde puanlama kartı yok; etkinleştirilirse katılımcı ekranı açılmaz.'); return }
     const { error } = await adminDb!.rpc('admin_activate_config', { p_config_id: c.config_id })
     setMsg(error ? `Hata: ${error.message}` : `Etkin sürüm: ${c.version_label} (yapılandırma #${c.config_id})`); setTick(tick + 1)
   }
   return (
     <section className="panel">
       <h2>Yapılandırma sürümleri</h2>
-      <p className="muted">Rubrik, metinler ve ipuçları birlikte sürümlenir. Her set, atandığı andaki sürümle kaydedilir (dışa aktarımda <code>config_version</code>).</p>
+      <p className="muted">Rubrik (puanlama kartı) ve ekran metinleri birlikte sürümlenir. Her set, atandığı andaki sürümle kaydedilir (dışa aktarımda <code>config_version</code>).</p>
       {msg && <p className={msg.startsWith('Hata') ? 'err' : 'ok'}>{msg}</p>}
       {rows && (
         <div className="scroll">

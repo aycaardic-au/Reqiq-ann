@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { fill, rubricLangFor, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
 import { isSessionClosed, type BatchItem, type MetricScore } from '../lib/session'
-import { sampleItems as sharedSampleItems, sampleText as sharedSampleText, type Sample } from '../lib/rubricView'
-import HintLists from './HintLists'
+import CardView from './CardView'
 
 type Draft = Record<string, MetricScore>
 
@@ -29,7 +28,7 @@ function storeDrafts(d: Record<number, Draft>): void {
 
 /**
  * K5 Değerlendirme (FR-ANN-001..011, D-26, D-28, D-33). Layout B (table with inline note row, 22 Nov 2026).
- * One requirement per page; six metrics as table rows; details and hint panels open under the row; back navigation within the open batch;
+ * One requirement per page; six metrics as table rows; the scoring card opens under the row; back navigation within the open batch;
  * visible-time measurement (FR-QC-001); draft persistence (NFR-REL-005).
  */
 export default function Annotate({
@@ -294,8 +293,8 @@ function Bulb() {
 function tableLabels(english: boolean, ui: object) {
   const u = ui as Record<string, string | undefined>
   const d = english
-    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', hint_short: 'Metric guide', details_short: 'Scoring guide', close_short: 'Close', reason_label: 'Rationale', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
-    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', hint_short: 'Metrik rehberi', details_short: 'Puanlama rehberi', close_short: 'Kapat', reason_label: 'Gerekçe', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
+    ? { col_metric: 'Metric', col_question: 'Evaluation question', col_score: 'Score', col_note: 'Note', note_short: '✎ Note', details_short: 'Scoring guide', close_short: 'Close', pager_label: 'Requirement navigation', pager_item: 'Requirement {n}', pager_prev: 'Previous group of requirements', pager_next: 'Next group of requirements' }
+    : { col_metric: 'Metrik', col_question: 'Değerlendirme sorusu', col_score: 'Puan', col_note: 'Not', note_short: '✎ Not', details_short: 'Puanlama rehberi', close_short: 'Kapat', pager_label: 'Gereksinim gezintisi', pager_item: 'Gereksinim {n}', pager_prev: 'Önceki gereksinim grubu', pager_next: 'Sonraki gereksinim grubu' }
   return Object.fromEntries(Object.entries(d).map(([k, v]) => [k, u[k] ?? v])) as typeof d
 }
 
@@ -313,17 +312,13 @@ function MetricRow({
   // Panel labels and metric content follow the interface language (item 6, 28 Nov 2026)
   const trT = config.annotate.tr
   const enT = (config.annotate as unknown as { en?: Partial<typeof trT> }).en ?? {}
-  const t = (lang === 'en' ? { ...trT, ...enT } : trT) as typeof trT & { hint_heading?: string; details_heading?: string }
+  const t = (lang === 'en' ? { ...trT, ...enT } : trT) as typeof trT & { details_heading?: string }
   const st = t as typeof trT
   const lbl = tableLabels(lang === 'en', st)
-  const hint = useMemo(() => config.hints?.metrics?.find((h) => h.id === m.id), [config, m.id])
-  const [hintOpen, setHintOpen] = useState(false)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [noteOpen, setNoteOpen] = useState(Boolean(value?.note))
   const noteRef = useRef<HTMLTextAreaElement>(null)
   const group = `${m.id}-score`
-  const sampleText = (s: Sample) => sharedSampleText(s, lang)
-  const sampleItems = (s: Sample) => sharedSampleItems(s, lang)
   const noteLen = value?.note?.length ?? 0
   // Note field starts one line high (same height as a metric row) and grows with the text up to NOTE_MAX_LINES lines
   useEffect(() => {
@@ -360,10 +355,6 @@ function MetricRow({
           <span className="metric-en">{m.name_tr}</span>
         </div>
         <div className="mc-tools">
-          {hint && (
-            <button type="button" className="chip chip-metric hint-link" aria-expanded={hintOpen} aria-label={hintOpen ? t.hint_hide : t.hint_button} title={hintOpen ? t.hint_hide : t.hint_button}
-              onClick={() => setHintOpen(!hintOpen)}><Bulb />{lbl.hint_short}<Chevron open={hintOpen} /></button>
-          )}
           <button type="button" className="chip chip-scoring hint-link" aria-expanded={detailsOpen} aria-label={detailsOpen ? t.details_hide : t.details_button} title={detailsOpen ? t.details_hide : t.details_button}
             onClick={() => setDetailsOpen(!detailsOpen)}><Bulb />{lbl.details_short}<Chevron open={detailsOpen} /></button>
         </div>
@@ -372,7 +363,7 @@ function MetricRow({
           {(['0', '1', '2'] as const).map((k) => {
             const on = value?.score === Number(k)
             return (
-              <label key={k} className={`score s${k}${on ? ' on' : ''}`} title={`${config.scale[k].label[lang]}: ${m.anchors[k][lang]}`}>
+              <label key={k} className={`score s${k}${on ? ' on' : ''}`} title={`${config.scale[k].label[lang]}: ${m.tooltip[k][lang]}`}>
                 <input type="radio" name={group} checked={on} aria-label={`${k} ${config.scale[k].label[lang]}`}
                   onChange={() => onChange({ score: Number(k) })} />
                 <span className="score-head" lang={lang}><b>{k}</b></span>
@@ -392,44 +383,13 @@ function MetricRow({
         </div>
       )}
 
-      {hintOpen && hint && (
-        <div className="hint-panel" lang={lang}>
-          <div className="panel-head">
-            <h3 className="panel-title">{t.hint_heading ?? 'Metrik Rehberi'}</h3>
-            <button type="button" className="panel-close" onClick={() => setHintOpen(false)} aria-label={t.hint_hide}>{lbl.close_short} ✕</button>
-          </div>
-          <HintLists hint={hint} lang={lang} labels={{ rules: t.hint_rules, bad: t.hint_bad, partial: t.hint_partial ?? 'Kısmen uyumlu örnekler', good: t.hint_good, rationale: t.hint_rationale ?? 'Puan gerekçeleri (0 ve 1)' }} />
-        </div>
-      )}
-
       {detailsOpen && (
         <div className="details-panel" lang={lang}>
           <div className="panel-head">
             <h3 className="panel-title">{t.details_heading ?? 'Puanlama Rehberi'}</h3>
             <button type="button" className="panel-close" onClick={() => setDetailsOpen(false)} aria-label={t.details_hide}>{lbl.close_short} ✕</button>
           </div>
-          <p>{m.guidance[lang]}</p>
-          <dl>
-            {(['0', '1', '2'] as const).map((k) => {
-              const sample = m.samples?.find((s) => s.score === Number(k) && sampleText(s))
-              return (
-                <div key={k}>
-                  <dt><b>{k}</b> {config.scale[k].label[lang]}</dt>
-                  <dd>{m.anchors[k][lang]}</dd>
-                  {sample && (
-                    <dd className="sample">
-                      {sampleItems(sample).map((it, i) => (
-                        <div key={i}>
-                          <span className="sample-label">{t.sample_label ?? 'Örnek'}:</span> “{it.text}”
-                          {it.reason && <span className="muted"> — <span className="sample-label">{lbl.reason_label}:</span> {it.reason}</span>}
-                        </div>
-                      ))}
-                    </dd>
-                  )}
-                </div>
-              )
-            })}
-          </dl>
+          <CardView metric={m} scale={config.scale} lang={lang} />
         </div>
       )}
     </fieldset>

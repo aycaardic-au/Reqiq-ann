@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { fill, pickLang, type HintMetric, type LanguagePref, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
+import { fill, pickLang, type LanguagePref, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
 import { assignBatch, fetchBriefingMinSeconds, getBriefingProgress, isSessionClosed, saveBriefingView } from '../lib/session'
-import { sampleItems, sampleText } from '../lib/rubricView'
-import HintLists from './HintLists'
+import CardView from './CardView'
 
 /**
  * K4b Briefing (SRS v1.4 FR-BRF, D-39, D-40).
@@ -139,7 +138,6 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
   const m: RubricMetric = metrics[page]
   const last = page === metrics.length - 1
   const remaining = Math.max(0, Math.ceil(minSeconds - elapsed))
-  const hint: HintMetric | undefined = config.hints?.metrics?.find((h) => h.id === m.id)
 
   const next = async () => {
     if (!ready || saving) return
@@ -179,37 +177,9 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
           <div key={lang} className="bf-block" lang={lang}>
             <p className="question">{m.question[lang]}</p>
 
-            {hint && (
-              <div className="hint-panel">
-                <h3 className="bf-h">{t.hints_heading}</h3>
-                <HintLists hint={hint} lang={lang} labels={{ rules: t.hint_rules, bad: t.hint_bad, partial: t.hint_partial, good: t.hint_good, rationale: t.hint_rationale }} />
-              </div>
-            )}
-
             <div className="details-panel">
               <h3 className="bf-h">{t.guidance_heading}</h3>
-              <p>{m.guidance[lang]}</p>
-              <dl>
-                {(['0', '1', '2'] as const).map((k) => {
-                  const sample = m.samples?.find((s) => s.score === Number(k) && sampleText(s, lang))
-                  return (
-                    <div key={k}>
-                      <dt><b>{k}</b> {config.scale[k].label[lang]}</dt>
-                      <dd>{m.anchors[k][lang]}</dd>
-                      {sample && (
-                        <dd className="sample">
-                          {sampleItems(sample, lang).map((it, i) => (
-                            <div key={i}>
-                              <span className="sample-label">{t.sample_label}:</span> “{it.text}”
-                              {it.reason && <span className="muted"> — <span className="sample-label">{lang === 'en' ? 'Rationale' : 'Gerekçe'}:</span> {it.reason}</span>}
-                            </div>
-                          ))}
-                        </dd>
-                      )}
-                    </div>
-                  )
-                })}
-              </dl>
+              <CardView metric={m} scale={config.scale} lang={lang} />
             </div>
           </div>
         ))}
