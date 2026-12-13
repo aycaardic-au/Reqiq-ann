@@ -58,8 +58,8 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Gerekçe belirtmeden belirli bir ürün, marka, model veya ayrıntılı tasarım zorunlu tutar.",
-          "en": "Mandates a specific product, brand, model, or detailed design without a cited justification."
+          "tr": "Belirli bir ürün, marka, model veya ayrıntılı tasarım zorunlu tutar.",
+          "en": "Mandates a specific product, brand, model, or detailed design."
         },
         "1": {
           "tr": "İhtiyacı belirtir, ancak genel bir teknoloji veya çözüm türünü zorunlu tutar.",
@@ -350,12 +350,12 @@
           "en": "What is expected of the system, or its condition, is not given."
         },
         "1": {
-          "tr": "Beklenen verilmiş, ancak gereksinimin söylediği bir şey açık bırakılmış.",
+          "tr": "Ana yükümlülük verilmiş, ancak gereksinimin söylediği bir şey açık bırakılmış.",
           "en": "What is expected is given, but something the requirement states is left open."
         },
         "2": {
-          "tr": "Beklenen ve koşulları yeterince tanımlı.",
-          "en": "What is expected and its conditions are sufficiently defined."
+          "tr": "Sistemden ne beklendiği ve koşulları yeterince tanımlı.",
+          "en": "What is expected of the system and its conditions are sufficiently defined."
         }
       },
       "examples": [
@@ -490,16 +490,16 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Birbirine bağlı olmayan birden fazla işlev ya da kendi yükümlülüğü olan ek cümle.",
-          "en": "More than one unlinked function, or an added sentence with its own obligation."
+          "tr": "Birbirine bağlı olmayan birden fazla işlev ya da kendi yükümlülüğü olan ek cümle var.",
+          "en": "More than one unlinked function or constraint, or an added sentence with its own obligation."
         },
         "1": {
-          "tr": "Bir işlev ve aynı cümlede ona bağlı ikincil bir işlev.",
-          "en": "One function plus a linked secondary function in the same sentence."
+          "tr": "Bir işlev ve aynı cümlede ona bağlı ikincil bir işlev var.",
+          "en": "There is one primary function and a secondary function dependent upon it within the same sentence."
         },
         "2": {
-          "tr": "Tam olarak tek bir işlev, yetenek, özellik veya kısıt.",
-          "en": "Exactly one function, capability, characteristic, or constraint."
+          "tr": "Tam olarak tek bir işlev, yetenek, özellik veya kısıt var.",
+          "en": "There is exactly one function, capability, characteristic, or constraint."
         }
       },
       "examples": [
@@ -813,12 +813,12 @@
       },
       "tooltip": {
         "0": {
-          "tr": "Yapısal kusur: eksik cümle, sorumlu özne yok, eyleyensiz edilgen ya da okunamaz söz dizimi.",
+          "tr": "Yapısal kusur: eksik cümle, sorumlu özne yok, faili belirsiz edilgen ya da anlaşılamayan söz dizimi.",
           "en": "Structural defect: incomplete sentence, no responsible subject, actorless passive, or unreadable word order."
         },
         "1": {
-          "tr": "Yapı korunur; sınırlı kusur var (ör. kip, özne, yazım veya noktalama).",
-          "en": "Structure preserved, with limited defects (e.g., modal, subject, spelling, punctuation)."
+          "tr": "Yapı korunur; sınırlı kusur var (ör. kip uyumsuzluğu, özne, yazım veya noktalama).",
+          "en": "Structure preserved, with limited defects (e.g., modal mismatch, subject, spelling, punctuation)."
         },
         "2": {
           "tr": "Etken cümle, özne sistem, '-malıdır/-melidir' kipi; dil kuralları izlenmiş.",
