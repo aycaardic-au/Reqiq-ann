@@ -118,6 +118,7 @@ export interface MetricScore {
 export interface BatchItem {
   batch_item_id: number
   position: number
+  req_id?: string // from migration 0046
   language_tag: 'EN' | 'TR'
   text: string
   scores: MetricScore[]
@@ -179,6 +180,7 @@ function devRpc(fn: string, args: Record<string, unknown>): unknown {
       const items: BatchItem[] = Array.from({ length: 20 }, (_, i) => ({
         batch_item_id: devDone * 100 + i + 1,
         position: i + 1,
+        req_id: `${i % 2 ? 'TR' : 'EN'}_${1000 + i}`,
         language_tag: i % 2 ? 'TR' : 'EN',
         text: i % 2
           ? 'Sistem, kullanıcı oturum açtığında son 30 günün işlem özetini 2 saniye içinde göstermelidir.'

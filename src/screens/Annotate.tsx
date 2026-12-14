@@ -196,6 +196,7 @@ export default function Annotate({
       <section className="req" aria-labelledby="req-label" ref={reqRef} tabIndex={-1}>
         <div id="req-label" className="req-label">
           <span>{ui.requirement_title}</span>
+          {item.req_id && <span className="req-id">{item.req_id}</span>}
         </div>
         <p className="req-text" lang={reqLang}>{item.text}</p>
       </section>

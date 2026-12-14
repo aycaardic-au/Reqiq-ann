@@ -142,7 +142,8 @@ input[type=text], input[type=email], input[type=password], input[type=number], s
 .annotate { max-width: 880px; margin: 0 auto; padding: 20px 20px 8px; }
 .annotate.evaluate { max-width: 1200px; padding: 10px 20px 0; }
 .req { position: sticky; top: 0; z-index: 5; background: var(--req-bg); border: 1px solid var(--req-line); border-left: 6px solid var(--primary); border-radius: var(--radius); padding: 8px 22px 10px; margin-bottom: 8px; box-shadow: 0 6px 18px rgba(51, 65, 85, .08); }
-.req-label { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--primary); }
+.req-id { text-transform: none; letter-spacing: 0; color: var(--muted); }
+.req-label { display: flex; justify-content: flex-start; gap: 12px; font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--primary); }
 .req-meta { color: var(--muted); text-transform: none; font-weight: 600; letter-spacing: 0; }
 .req-text { font-family: 'Nunito', 'Nunito Sans', sans-serif; font-size: 1.2rem; line-height: 1.4; font-weight: 700; color: #2d3a4a; margin: 2px 0 0; }
 .metric { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
