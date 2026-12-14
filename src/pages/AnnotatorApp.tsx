@@ -142,7 +142,7 @@ export default function AnnotatorApp() {
       // K4b (SRS FR-BRF): one page per metric before the first item of every batch
       return (
         <>
-          <TopBar appName={appName} step={(config.briefing ? pick(config.briefing).step : undefined) ?? (english ? 'Step 3 / 4: Metric briefing' : 'Adım 3 / 4: Metrik bilgilendirmesi')} uiLang={uiLang} onUiLang={changeUiLang} />
+          <TopBar appName={appName} step={(config.briefing ? pick(config.briefing).step : undefined) ?? (english ? 'Step 3 / 4: Metric briefing' : 'Adım 3 / 4: Metrik bilgilendirmesi')} wide uiLang={uiLang} onUiLang={changeUiLang} />
           <Briefing config={config} sessionId={readSession()!.session_id} language={flow.language} uiLang={uiLang}
             onDone={() => update({ ...flow, step: 'annotate' })}
             onEnded={() => { clearLocal(); setFlow({ ...INITIAL_FLOW, uiLang }); setEnded('closed') }} />

@@ -390,6 +390,9 @@ function MetricRow({
             <button type="button" className="panel-close" onClick={() => setDetailsOpen(false)} aria-label={t.details_hide}>{lbl.close_short} ✕</button>
           </div>
           <CardView collapsed metric={m} scale={config.scale} lang={lang} />
+          <div className="panel-foot">
+            <button type="button" className="panel-close" onClick={() => setDetailsOpen(false)} aria-label={t.details_hide}>{lbl.close_short} ✕</button>
+          </div>
         </div>
       )}
     </fieldset>

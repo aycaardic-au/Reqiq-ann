@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { RubricContent, RubricMetric, UiLang } from '../lib/config'
 
 /** Level rule: plain lines are paragraphs, consecutive "- " lines form a list, a line ending with ":" is a sub-heading. */
@@ -24,6 +24,8 @@ function Rule({ text, more, collapsed }: { text: string; more: string; collapsed
 export default function CardView({ metric, scale, lang, collapsed = false }:
   { metric: RubricMetric; scale: RubricContent['scale']; lang: UiLang; collapsed?: boolean }) {
   const en = lang === 'en'
+  // Scoring screen only (collapsed): the examples can be closed; they start open. One switch for all three boxes keeps the rows aligned.
+  const [showEx, setShowEx] = useState(true)
   const L = en
     ? { examples: 'Examples', example: 'Example', reason: 'Rationale', more: 'Details' }
     : { examples: 'Örnekler', example: 'Örnek', reason: 'Gerekçe', more: 'Ayrıntılar' }
@@ -38,8 +40,12 @@ export default function CardView({ metric, scale, lang, collapsed = false }:
               <b>{k}</b> {scale[k].label[lang]}
             </h5>,
             <div key={`r${k}`} className={`ex3-cell ex3-rule s${k}`} style={{ '--col': col, '--row': 2 } as CSSProperties}><Rule text={metric.card[k as '0'][lang]} more={L.more} collapsed={collapsed} /></div>,
-            <div key={`t${k}`} className={`ex3-cell ex3-sub s${k}`} style={{ '--col': col, '--row': 3 } as CSSProperties}>{L.examples}</div>,
-            ...metric.examples.map((group, i) => {
+            <div key={`t${k}`} className={`ex3-cell ex3-sub s${k}${showEx ? '' : ' last'}`} style={{ '--col': col, '--row': 3 } as CSSProperties}>
+              {collapsed
+                ? <button type="button" className="ex3-toggle" aria-expanded={showEx} onClick={() => setShowEx(!showEx)}><span aria-hidden="true">{showEx ? '▼' : '▶'}</span> {L.examples}</button>
+                : L.examples}
+            </div>,
+            ...(showEx ? metric.examples : []).map((group, i) => {
               const x = group.find((e) => e.score === Number(k))!
               return (
                 <div key={`${k}-${i}`} className={`ex3-cell s${k}${i === metric.examples.length - 1 ? ' last' : ''}`}

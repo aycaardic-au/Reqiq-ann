@@ -83,7 +83,7 @@ export default function Export() {
           <option value="ALL">Tümü</option><option value="1">1</option><option value="2">2</option><option value="3+">3+</option></select></label>
         <label><input type="checkbox" checked={f.coverageMetOnly} onChange={(e) => set({ coverageMetOnly: e.target.checked })} /> Yalnızca kapsama hedefine ulaşan gereksinimler</label>
       </div>
-      <button className="btn btn-primary" onClick={load} disabled={busy}>{busy ? A.loading : 'Verileri oku'}</button>
+      <button className="btn btn-primary" onClick={load} disabled={busy}>{busy ? A.loading : 'Verileri Databaseden Al'}</button>
       {err && <p className="err">{A.error}{err}</p>}
       {sheets && (
         <>
