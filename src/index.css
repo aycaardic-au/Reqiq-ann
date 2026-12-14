@@ -383,6 +383,12 @@ dialog::backdrop { background: rgba(51, 65, 85, .28); }
 .chip .chev { flex: none; margin-left: auto; }
 
 .ex3-head + .ex3-rule { border-top: 0; }
-.card-view .ex3-rule { white-space: pre-line; font-size: .92rem; }
+.card-view .ex3-rule { font-size: .92rem; }
+.card-view .ex3-rule p { margin: 0 0 6px; color: var(--fg); }
+.card-view .ex3-rule ul { margin: 0 0 6px; padding-left: 1.1em; }
+.card-view .ex3-rule li { margin: 0 0 3px; }
+.card-view .ex3-rule .ex3-lead { margin-top: 10px; font-weight: 700; }
+.card-view .ex3-more summary { cursor: pointer; font-weight: 700; color: #2f4b6e; padding: 4px 0; }
+.card-view .ex3-more[open] summary { margin-bottom: 6px; }
 .card-view .ex3-sub { font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--fg); background: var(--surface-2); }
 .card-view .ex3-no { display: block; margin-bottom: 2px; font-size: .78rem; font-weight: 800; color: var(--muted); }

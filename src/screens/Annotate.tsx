@@ -389,7 +389,7 @@ function MetricRow({
             <h3 className="panel-title">{t.details_heading ?? 'Puanlama Rehberi'}</h3>
             <button type="button" className="panel-close" onClick={() => setDetailsOpen(false)} aria-label={t.details_hide}>{lbl.close_short} ✕</button>
           </div>
-          <CardView metric={m} scale={config.scale} lang={lang} />
+          <CardView collapsed metric={m} scale={config.scale} lang={lang} />
         </div>
       )}
     </fieldset>

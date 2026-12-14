@@ -1,17 +1,32 @@
 import type { CSSProperties } from 'react'
 import type { RubricContent, RubricMetric, UiLang } from '../lib/config'
 
+/** Level rule: plain lines are paragraphs, consecutive "- " lines form a list, a line ending with ":" is a sub-heading. */
+function Rule({ text, more, collapsed }: { text: string; more: string; collapsed: boolean }) {
+  const blocks: (string | string[])[] = []
+  for (const line of text.split('\n')) {
+    if (!line.startsWith('- ')) blocks.push(line)
+    else if (Array.isArray(blocks[blocks.length - 1])) (blocks[blocks.length - 1] as string[]).push(line.slice(2))
+    else blocks.push([line.slice(2)])
+  }
+  const nodes = blocks.map((b, i) => Array.isArray(b)
+    ? <ul key={i}>{b.map((item, j) => <li key={j}>{item}</li>)}</ul>
+    : <p key={i} className={i > 0 && b.endsWith(':') ? 'ex3-lead' : undefined}>{b}</p>)
+  // When collapsed, only the first paragraph of the rule stays visible; lists and sub-headings open on demand.
+  if (!collapsed || nodes.length < 2) return <>{nodes}</>
+  return <>{nodes[0]}<details className="ex3-more"><summary>{more}</summary>{nodes.slice(1)}</details></>
+}
+
 /**
  * Scoring card of one metric: three boxes, one per score, each with its level rule and its examples.
  * The same row holds the same requirement at score 0, 1 and 2. Shared by the briefing pages and the annotation screen.
  */
-export default function CardView({ metric, scale, lang }: { metric: RubricMetric; scale: RubricContent['scale']; lang: UiLang }) {
+export default function CardView({ metric, scale, lang, collapsed = false }:
+  { metric: RubricMetric; scale: RubricContent['scale']; lang: UiLang; collapsed?: boolean }) {
   const en = lang === 'en'
   const L = en
-    ? { examples: 'Examples', example: 'Example', reason: 'Rationale', accept: 'Acceptable' }
-    : { examples: 'Örnekler', example: 'Örnek', reason: 'Gerekçe', accept: 'Kabul edilenler' }
-  // The accepted cases of level 2 start on their own line; the text itself is unchanged.
-  const rule = (s: string) => s.replace(new RegExp(`\\s+(?=(${L.accept}|Not missing|Eksik sayılmayanlar)\\b)`), '\n')
+    ? { examples: 'Examples', example: 'Example', reason: 'Rationale', more: 'Details' }
+    : { examples: 'Örnekler', example: 'Örnek', reason: 'Gerekçe', more: 'Ayrıntılar' }
   return (
     <div className="card-view">
       {/* One box per score. Cells of one topic share a grid row; on narrow screens the three boxes stack. */}
@@ -22,7 +37,7 @@ export default function CardView({ metric, scale, lang }: { metric: RubricMetric
             <h5 key={k} className={`ex3-head s${k}`} style={{ '--col': col, '--row': 1 } as CSSProperties}>
               <b>{k}</b> {scale[k].label[lang]}
             </h5>,
-            <div key={`r${k}`} className={`ex3-cell ex3-rule s${k}`} style={{ '--col': col, '--row': 2 } as CSSProperties}>{rule(metric.card[k as '0'][lang])}</div>,
+            <div key={`r${k}`} className={`ex3-cell ex3-rule s${k}`} style={{ '--col': col, '--row': 2 } as CSSProperties}><Rule text={metric.card[k as '0'][lang]} more={L.more} collapsed={collapsed} /></div>,
             <div key={`t${k}`} className={`ex3-cell ex3-sub s${k}`} style={{ '--col': col, '--row': 3 } as CSSProperties}>{L.examples}</div>,
             ...metric.examples.map((group, i) => {
               const x = group.find((e) => e.score === Number(k))!
