@@ -39,8 +39,8 @@
       "name_en": "Appropriate",
       "name_tr": "Uygunluk",
       "question": {
-        "tr": "Gereksinim, sistemin nasıl yapacağını değil, ne yapacağını mı belirtiyor?",
-        "en": "Does the requirement state what the system is to do, rather than how it is to do it?"
+        "tr": "Gereksinim, sistemin nasıl gerçekleştirileceğini değil, ne yapması gerektiğini mi belirtiyor?",
+        "en": "Does the requirement specify what the system must do, rather than how it should be built?"
       },
       "card": {
         "0": {
