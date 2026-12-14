@@ -6,7 +6,7 @@ import ParticipantImport from './ParticipantImport'
 
 type Kind = 'requirements' | 'refs'
 const COLS: Record<Kind, string[]> = {
-  requirements: ['req_id', 'base_id', 'language_tag', 'project_id', 'text_en', 'text_tr', 'eligible', 'req_type'],
+  requirements: ['req_id', 'base_id', 'language_tag', 'project_id', 'text_en', 'text_tr', 'eligible'],
   refs: ['base_id', 'metric_id', 'llm_score', 'llm_model'],
 }
 const REQUIRED: Record<Kind, string[]> = {
