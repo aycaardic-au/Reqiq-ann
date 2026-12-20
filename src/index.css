@@ -393,7 +393,7 @@ dialog::backdrop { background: rgba(51, 65, 85, .28); }
 .card-view .ex3-sub { font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--fg); background: var(--surface-2); }
 .panel-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
 .annotate.briefing { max-width: 1200px; }
-.card-view .ex3-no { display: block; margin-bottom: 2px; font-size: .78rem; font-weight: 800; color: var(--muted); }
+.card-view .ex3-no { display: block; margin-bottom: 3px; font-size: .92rem; font-weight: 800; color: #2f4b6e; }
 
 /* Card toggles ("Ayrıntılar", "Örnekler"): same chevron as the guide button (down = closed, up = open) */
 .card-view .ex3-toggle { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; text-align: left; }
