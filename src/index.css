@@ -413,5 +413,5 @@ dialog::backdrop { background: rgba(51, 65, 85, .28); }
 .bf-metric .metric-en { font-size: .8em; }
 @media (max-width: 900px) {
   /* Narrow screens: the floating guide icon sits in the page flow above the content instead of over it */
-  .guide-link.floating { position: static; display: grid; width: 26px; margin: 8px 16px 0 auto; }
+  .guide-link.floating { position: static; display: grid; width: 20px; margin: 8px 16px 0 auto; }
 }
