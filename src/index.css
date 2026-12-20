@@ -410,6 +410,8 @@ dialog::backdrop { background: rgba(51, 65, 85, .28); }
 .guide-link { display: inline-grid; place-items: center; line-height: 0; color: #2f4b6e; border-radius: 50%; }
 .guide-link:hover { color: var(--primary-hover); background: var(--primary-soft); }
 .guide-link.floating { position: fixed; top: 12px; right: 16px; z-index: 20; background: var(--surface); }
+/* Consent page: line the icon up with the right edge of the 1120px content column (.welcome) on wide screens */
+.guide-link.floating.wide { right: max(16px, calc((100% - 1120px) / 2 + 20px)); }
 .bf-metric .metric-en { font-size: .8em; }
 @media (max-width: 900px) {
   /* Narrow screens: the floating guide icon sits in the page flow above the content instead of over it */

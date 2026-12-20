@@ -13,10 +13,10 @@ export function LangToggle({ value, onChange }: { value: UiLang; onChange: (l: U
 }
 
 /** Link to the user guide (PDF, in /public). Opens in a new tab. The guide is in Turkish only. */
-export function GuideLink({ uiLang = 'tr', floating = false }: { uiLang?: UiLang; floating?: boolean }) {
+export function GuideLink({ uiLang = 'tr', floating = false, wide = false }: { uiLang?: UiLang; floating?: boolean; wide?: boolean }) {
   const label = uiLang === 'en' ? 'User guide (PDF, Turkish)' : 'Kullanım kılavuzu (PDF)'
   return (
-    <a className={`guide-link${floating ? ' floating' : ''}`} href={`${import.meta.env.BASE_URL}Degerlendirme_Araci_Kullanim_Kilavuzu.pdf`}
+    <a className={`guide-link${floating ? ' floating' : ''}${floating && wide ? ' wide' : ''}`} href={`${import.meta.env.BASE_URL}Degerlendirme_Araci_Kullanim_Kilavuzu.pdf`}
       target="_blank" rel="noopener noreferrer" title={label} aria-label={label}>
       <svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
         <circle cx="13" cy="13" r="11.2" fill="none" stroke="currentColor" strokeWidth="1.6" />

@@ -112,7 +112,7 @@ export default function AnnotatorApp() {
 
   switch (flow.step) {
     case 'consent':
-      return <><GuideLink floating uiLang="tr" /><ConsentPage t={config.consent.tr} d={config.declined.tr} onAgree={() => update({ ...flow, step: 'form' })} /></>
+      return <><GuideLink floating wide uiLang="tr" /><ConsentPage t={config.consent.tr} d={config.declined.tr} onAgree={() => update({ ...flow, step: 'form' })} /></>
     case 'form':
       return (
         <>
