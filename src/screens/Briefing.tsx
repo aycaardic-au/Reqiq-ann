@@ -64,7 +64,10 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
   const [minSeconds, setMinSeconds] = useState(10)
   const [page, setPage] = useState(0)
   const [unlocked, setUnlocked] = useState<Set<number>>(() => new Set())
-  const [elapsed, setElapsed] = useState(0) // visible seconds on the current page
+  // Visible seconds on a page. Stored together with the page number so that a value counted on the previous page is never
+  // read as the time of the next one (it used to unlock every second page at once).
+  const [timer, setTimer] = useState({ page: 0, sec: 0 })
+  const elapsed = timer.page === page ? timer.sec : 0
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -103,7 +106,7 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
     if (!loaded) return
     visibleMs.current = 0
     shownAt.current = document.visibilityState === 'visible' ? performance.now() : null
-    setElapsed(0)
+    setTimer({ page, sec: 0 })
     const onVis = () => {
       if (document.visibilityState === 'visible') shownAt.current = performance.now()
       else if (shownAt.current !== null) { visibleMs.current += performance.now() - shownAt.current; shownAt.current = null }
@@ -111,7 +114,7 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
     document.addEventListener('visibilitychange', onVis)
     const tick = window.setInterval(() => {
       const running = shownAt.current !== null ? performance.now() - shownAt.current : 0
-      setElapsed((visibleMs.current + running) / 1000)
+      setTimer({ page, sec: (visibleMs.current + running) / 1000 })
     }, 250)
     window.scrollTo(0, 0)
     return () => {
@@ -170,7 +173,7 @@ export default function Briefing({ config, sessionId, language, uiLang, onDone, 
 
       <section className="panel bf-page">
         <h2 className="bf-metric">
-          {m.name_tr} <span className="metric-en">/ {m.name_en}</span>
+          {uiLang === 'en' ? m.name_en : m.name_tr} <span className="metric-en">({uiLang === 'en' ? m.name_tr : m.name_en})</span>
         </h2>
 
         {langs.map((lang) => (

@@ -14,15 +14,18 @@ React 19 + Vite + TypeScript · HashRouter · Supabase (PostgreSQL, Auth) · Git
 src/pages/AnnotatorApp.tsx   annotator flow K1–K6 + thank-you (state machine, localStorage resume)
                              K3 information form: InfoForm.tsx (required language and type, optional follow-ups by type)
 src/screens/                 ConsentPage, InfoForm, Intro, AnnotateStep, Annotate, Briefing, BatchEnd, SessionChrome
+                             (SessionChrome.tsx also holds GuideLink = the "i" icon that opens the user guide)
                              HintLists.tsx = metric-guide lists (examples + labelled rationale), shared by Annotate and Briefing
 src/pages/AdminApp.tsx       admin shell (/#/admin): Özet, Oturumlar, Gereksinimler, Parametreler, Dışa aktar, İçe aktar
 src/admin/                   admin views; exportData.ts = pure export builder (filters, sanitising)
 src/lib/                     config loader, session + RPC client (retry), admin client, error boundary/reporting,
                              rubricView.ts (sample and rationale helpers for the guide panels)
+public/                      Degerlendirme_Araci_Kullanim_Kilavuzu.pdf (user guide, Turkish only; opened from the "i" icon;
+                             to update it, replace this file and redeploy)
 config/                      ui_texts.json (screen texts), rubric_v1.4.json, metric_hints.json
 scripts/                     build_rubric.py (rubric workbook -> rubric_v1.4.json), build_hints.py (metric workbook -> metric_hints.json),
                              build_ui_texts_sql.py (versioned config SQL)
-supabase/migrations/         0001–0045, forward-only, run in order in the Supabase SQL Editor
+supabase/migrations/         0001–0046, forward-only, run in order in the Supabase SQL Editor
                              (0036 was never applied; 0037 supersedes it)
 ```
 
@@ -72,7 +75,7 @@ migration has run; old code keeps working after a migration.
 - Back up: admin → Dışa aktar → Excel, regularly and before any reset.
 - After the pilot: admin → Parametreler → "Çalışma verilerini sıfırla" (type SIFIRLA). Rater codes restart at R001.
 - Rater codes (R001, …) are stored per session (migration 0039) and never renumbered or reused.
-- Delete a test session: admin → Oturumlar → "Sil" (only sessions without scores whose last activity is at least 60 minutes old; the server refuses others and the page shows why).
+- Delete a test session: admin → Oturumlar → "Sil" (only sessions without scores whose last activity is at least 60 minutes old; the server refuses others and the page shows why; last activity = last score save or batch assignment, so reading the briefing or pausing does not refresh it; the Oturumlar column "Son kayıt" shows the same value).
 - Withdrawal ("Oturumu sonlandır ve yanıtlarımı sil", migration 0040): all data of the session (scores, items, batches, briefing views, client errors, answers) is deleted; only a minimal record (code, consent version, times, `excluded`) stays.
 - Testing as a participant: `/#/reset` clears this browser's state.
 

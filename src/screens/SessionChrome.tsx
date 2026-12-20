@@ -12,6 +12,21 @@ export function LangToggle({ value, onChange }: { value: UiLang; onChange: (l: U
   )
 }
 
+/** Link to the user guide (PDF, in /public). Opens in a new tab. The guide is in Turkish only. */
+export function GuideLink({ uiLang = 'tr', floating = false }: { uiLang?: UiLang; floating?: boolean }) {
+  const label = uiLang === 'en' ? 'User guide (PDF, Turkish)' : 'Kullanım kılavuzu (PDF)'
+  return (
+    <a className={`guide-link${floating ? ' floating' : ''}`} href={`${import.meta.env.BASE_URL}Degerlendirme_Araci_Kullanim_Kilavuzu.pdf`}
+      target="_blank" rel="noopener noreferrer" title={label} aria-label={label}>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <circle cx="13" cy="13" r="11.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="13" cy="7.8" r="1.4" fill="currentColor" />
+        <path d="M13 11.4 V18.6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    </a>
+  )
+}
+
 /** Top bar with step label, progress (K5) and the interface-language toggle. */
 export function TopBar({ appName, step, right, wide, uiLang, onUiLang }: {
   appName: string; step: string; right?: ReactNode; wide?: boolean; uiLang?: UiLang; onUiLang?: (l: UiLang) => void
@@ -21,12 +36,11 @@ export function TopBar({ appName, step, right, wide, uiLang, onUiLang }: {
       <div className={`top-in${wide ? ' wide' : ''}`}>
         <span className="appname">{appName}</span>
         <span className="stepnow">{step}</span>
-        {(right || (uiLang && onUiLang)) && (
-          <div className="top-end">
-            {right}
-            {uiLang && onUiLang && <LangToggle value={uiLang} onChange={onUiLang} />}
-          </div>
-        )}
+        <div className="top-end">
+          {right}
+          <GuideLink uiLang={uiLang} />
+          {uiLang && onUiLang && <LangToggle value={uiLang} onChange={onUiLang} />}
+        </div>
       </div>
     </header>
   )

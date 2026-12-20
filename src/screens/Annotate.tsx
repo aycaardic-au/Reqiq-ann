@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fill, rubricLangFor, type RubricContent, type RubricMetric, type UiLang } from '../lib/config'
 import { isSessionClosed, type BatchItem, type MetricScore } from '../lib/session'
-import CardView from './CardView'
+import CardView, { Chevron } from './CardView'
 
 type Draft = Record<string, MetricScore>
 
@@ -264,15 +264,6 @@ export default function Annotate({
 }
 
 /** Lit yellow bulb (light rays included), shown on both K5 links. */
-/** Open/closed indicator on the guide buttons (down = closed, up = open). */
-function Chevron({ open }: { open: boolean }) {
-  return (
-    <svg className="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-      <path d={open ? 'M2 8 L6 4 L10 8' : 'M2 4 L6 8 L10 4'} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
 function Bulb() {
   return (
     <svg className="bulb" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -338,7 +329,7 @@ function MetricRow({
     const full = el.scrollHeight + border
     const scrolls = lines > NOTE_MAX_LINES
     el.classList.toggle('scrolls', scrolls)
-    el.style.height = `${scrolls ? Math.ceil(border + padTop + NOTE_MAX_LINES * lh + 2) : full}px`
+    el.style.height = `${scrolls ? Math.round(border + NOTE_MAX_LINES * lh) : full}px`
     el.style.overflowY = scrolls ? 'auto' : 'hidden'
   }, [noteOpen, value?.note])
   const toggleNote = () => {
@@ -352,8 +343,8 @@ function MetricRow({
       <legend className="sr-only">{fill(st.metric_label, { n: String(n) })}: {m.name_tr} / {m.name_en}</legend>
       <div className="mrow-main">
         <div className="mc-name">
-          <span className="metric-name">{m.name_en}</span>
-          <span className="metric-en">{m.name_tr}</span>
+          <span className="metric-name">{lang === 'en' ? m.name_en : m.name_tr}</span>
+          <span className="metric-en">({lang === 'en' ? m.name_tr : m.name_en})</span>
         </div>
         <div className="mc-tools">
           <button type="button" className="chip chip-scoring hint-link" aria-expanded={detailsOpen} aria-label={detailsOpen ? t.details_hide : t.details_button} title={detailsOpen ? t.details_hide : t.details_button}

@@ -116,13 +116,13 @@ export function buildSheets(d: RawData, filterNote = ''): Record<string, Row[]> 
   const raw: Row[] = d.scores.map((s) => {
     const it = itemBy.get(s.batch_item_id); const r = reqBy.get(s.req_id); const se = sesBy.get(s.session_id)
     return {
-      rater_code: code.get(s.session_id) ?? null, session_id: s.session_id,
+      rater_code: code.get(s.session_id) ?? null, req_id: s.req_id, session_id: s.session_id,
       annotator_type: se?.annotator_type ?? null, annotator_type_other: se?.annotator_type_other ?? null,
       ...profileCols(se),
       language_pref: se?.language_pref ?? null, session_excluded: se?.excluded ?? null,
       batch_number: it ? batchNo.get(it.batch_id) ?? null : null, batch_key: it ? batchKey(it.batch_id) : null, position: it?.position ?? null,
       batch_item_id: s.batch_item_id, is_attention_check: it?.is_attention_check ?? null,
-      req_id: s.req_id, base_id: r?.base_id ?? null, project_id: r?.project_id ?? null, language_tag: s.annotation_language,
+      base_id: r?.base_id ?? null, project_id: r?.project_id ?? null, language_tag: s.annotation_language,
       requirement_text: (s.annotation_language === 'EN' ? r?.text_en : r?.text_tr) ?? null, text_en: r?.text_en ?? null, text_tr: r?.text_tr ?? null,
       config_version: it ? cfgLabel.get(batBy.get(it.batch_id)?.config_id ?? -1) ?? null : null,
       metric_id: s.metric_id, score: s.score, note: s.note,

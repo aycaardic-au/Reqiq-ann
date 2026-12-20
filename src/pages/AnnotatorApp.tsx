@@ -8,7 +8,7 @@ import Intro from '../screens/Intro'
 import AnnotateStep from '../screens/AnnotateStep'
 import Briefing from '../screens/Briefing'
 import { BatchComplete, ThankYou } from '../screens/BatchEnd'
-import { Ended, EndSession, TopBar, type EndChoice } from '../screens/SessionChrome'
+import { Ended, EndSession, GuideLink, TopBar, type EndChoice } from '../screens/SessionChrome'
 
 /**
  * Annotator flow (D-24):
@@ -103,16 +103,16 @@ export default function AnnotatorApp() {
   }
   const end = <EndSession t={bar} c={common} hasSession={Boolean(readSession())} onChoose={choose} />
 
-  if (ended === 'pause') return <Ended title={bar.paused_title} body={bar.paused_body} button={bar.paused_button} onRestart={() => setEnded(null)} />
+  if (ended === 'pause') return <><GuideLink floating uiLang={uiLang} /><Ended title={bar.paused_title} body={bar.paused_body} button={bar.paused_button} onRestart={() => setEnded(null)} /></>
   if (ended) {
-    return <Ended title={bar.ended_title}
+    return <><GuideLink floating uiLang={uiLang} /><Ended title={bar.ended_title}
       body={ended === 'withdraw' ? bar.withdrawn_body : ended === 'closed' ? (common.session_closed ?? bar.ended_body) : ended === 'unsaved' ? (bar.ended_body_unsaved ?? bar.ended_body) : bar.ended_body}
-      button={bar.ended_button} onRestart={() => setEnded(null)} />
+      button={bar.ended_button} onRestart={() => setEnded(null)} /></>
   }
 
   switch (flow.step) {
     case 'consent':
-      return <ConsentPage t={config.consent.tr} d={config.declined.tr} onAgree={() => update({ ...flow, step: 'form' })} />
+      return <><GuideLink floating uiLang="tr" /><ConsentPage t={config.consent.tr} d={config.declined.tr} onAgree={() => update({ ...flow, step: 'form' })} /></>
     case 'form':
       return (
         <>
@@ -175,7 +175,8 @@ export default function AnnotatorApp() {
       )
     }
     case 'batch_complete':
-      return (
+      return (<>
+        <GuideLink floating uiLang={uiLang} />
         <BatchComplete
           t={pick(config.batch_complete)}
           batchCount={flow.summary?.batchCount ?? 0}
@@ -185,10 +186,11 @@ export default function AnnotatorApp() {
           onContinue={() => { setProgress(null); update({ ...flow, step: 'briefing' }) }}
           onStop={() => update({ ...flow, step: 'thankyou' })}
         />
-      )
+      </>)
     case 'thankyou': {
       const sid = readSession()!.session_id
-      return (
+      return (<>
+        <GuideLink floating uiLang={uiLang} />
         <ThankYou
           t={pick(config.thankyou)}
           c={common}
@@ -196,7 +198,7 @@ export default function AnnotatorApp() {
           sessionId={sid}
           onSubmit={async (comment) => { await finishSession(sid, comment); clearLocal() }}
         />
-      )
+      </>)
     }
   }
 }

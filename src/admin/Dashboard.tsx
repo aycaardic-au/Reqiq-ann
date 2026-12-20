@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminDb, fetchAll } from '../lib/adminClient'
 import { Bars, Stacked } from './Charts'
-import type { Ses } from './exportData'
+import type { Ses, Sc, Item } from './exportData'
 import { A, PROFILE_LABELS } from './texts'
 
 interface Dash {
@@ -25,8 +25,21 @@ export default function Dashboard({ tick }: { tick: number }) {
   const [st, setSt] = useState<{ ended: number; withdrawn: number; strategy: string; config_version: string; flag_consistency: number; flag_speed: number; client_errors_24h: number } | null>(null)
   const [err, setErr] = useState('')
   const [ses, setSes] = useState<Ses[] | null>(null)
+  const [langCnt, setLangCnt] = useState<{ TR: number; EN: number } | null>(null)
   useEffect(() => {
     fetchAll<Ses>('sessions', 'created_at').then(setSes).catch(() => setSes(null))
+    // Distinct requirements scored per requirement language (attention-check copies and excluded sessions left out).
+    Promise.all([fetchAll<Ses>('sessions', 'created_at'), fetchAll<Item>('batch_items', 'batch_item_id'), fetchAll<Sc>('scores', 'score_id')])
+      .then(([ss, its, sc]) => {
+        const out = new Set(ss.filter((x) => x.excluded).map((x) => x.session_id))
+        const att = new Set(its.filter((i) => i.is_attention_check).map((i) => i.batch_item_id))
+        const tr = new Set<string>(), en = new Set<string>()
+        for (const r of sc) {
+          if (out.has(r.session_id) || att.has(r.batch_item_id)) continue
+          if (r.annotation_language === 'TR') tr.add(r.req_id); else if (r.annotation_language === 'EN') en.add(r.req_id)
+        }
+        setLangCnt({ TR: tr.size, EN: en.size })
+      }).catch(() => setLangCnt(null))
     adminDb!.rpc('admin_dashboard').then(({ data, error }) => {
       if (error) setErr(error.message); else setD(data as Dash)
     })
@@ -45,6 +58,7 @@ export default function Dashboard({ tick }: { tick: number }) {
         <Tile label="En az bir seti bitiren" value={d.sessions_batch_done} />
         <Tile label="Tamamlanan set" value={`${d.batches_done} / ${d.batches}`} />
         <Tile label="Puanlanan öğe (gereksinim × oturum)" value={d.items_scored} />
+        <Tile label="Puanlanan gereksinim (farklı): Türkçe / İngilizce" value={langCnt ? `${langCnt.TR} / ${langCnt.EN}` : '—'} />
         <Tile label="Ortanca süre / öğe" value={d.median_seconds == null ? '—' : `${Math.round(d.median_seconds)} sn`} />
         <Tile label={`Kapsama hedefine (${d.coverage_target}) ulaşan gereksinim`} value={`${d.coverage.target ?? 0} / ${reqTotal}`} />
         <Tile label="Dışlanan oturum" value={d.sessions_excluded} />
