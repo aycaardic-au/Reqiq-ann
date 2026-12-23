@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of all annotator-facing screen texts (ADD-02 §7). K1 and K2 are Turkish; from the information form on the interface language follows the top-bar toggle (default Turkish, D-86); 'en' blocks are optional and missing English keys fall back to Turkish. Edit here, then run: python scripts/build_ui_texts_sql.py --out <file>.sql and run the SQL in Supabase SQL Editor. Drafts until advisor and ethics approval (NFR-ETH-001).",
-  "ui_texts_version": "2.41",
+  "ui_texts_version": "2.43",
   "app_name": {
     "en": "Requirements Quality Metrics Evaluation Survey",
     "tr": "Gereksinim Kalite Metrikleri Değerlendirme Araştırması"
@@ -198,10 +198,10 @@
         "Her sette yer alan gereksinim sayısı ve ilerleme durumunuz sağ üstte gösterilir. İhtiyaç duyduğunuzda önceki gereksinimlere dönüp puanlarınızı değiştirebilirsiniz.",
         "Ara vermek veya oturumu sonlandırmak için sayfanın altındaki \"Ara ver / Oturumu sonlandır\" bağlantısını kullanınız. Ara verdiğiniz çalışmaya aynı tarayıcıdan (browser) devam edebilirsiniz.",
         "Yalnızca gereksinim metninde görülen bilgiyi puanlayınız. Görülmeyen doküman, sözlük, bağlam, üst seviye gereksinim veya gerekçenin varlığı ya da yokluğu konusunda varsayımda bulunmayınız. Bağlam görülemiyor olsa da her metriği puanlayınız.",
-        "\"Hızlı\", \"kolay\" gibi belirsizliğe yol açabilecek ifadeleri otomatik olarak kusur saymayınız; gereksinimde belirsizlik yaratıp yaratmadıklarını değerlendiriniz.",
         "Kusur sayısını otomatik olarak puana dönüştürmeyiniz; kusurun ciddiyetini değerlendiriniz. Tek bir ciddi kusur birkaç küçük kusurdan daha belirleyici olabilir.",
-        "Aynı kusur birden fazla metriği etkiliyorsa her metrikte ayrı ayrı değerlendiriniz.",
-        "Gereksinimin başındaki başlık önekini, sonu noktayla bitse bile puanlamaya katmayınız. Birden fazla cümleden oluşan kayıtta bütün cümleler puanlamaya katılır. Gereksinim metni kesikse yalnızca değerlendirilebilen kısmı puanlayınız."
+        "Aynı kusur birden fazla metriği etkiliyorsa her metrikte ayrı ayrı değerlendiriniz; bir metrikte kusur sayılan bir durum diğerinde otomatik olarak kusur değildir.",
+        "Gereksinimin başındaki başlık önekini, sonu noktayla bitse bile puanlamaya katmayınız. Birden fazla cümleden oluşan kayıtta bütün cümleler puanlamaya katılır. Gereksinim metni kesikse yalnızca değerlendirilebilen kısmı puanlayınız.",
+        "Önce metriğin kabul hükümlerine bakınız: kabul listesindeki bir durum kusur sayılmaz. Bu, gereksinimde başka kusur olmadığı anlamına gelmez; kalan kusurlar için önce 0, sonra 1 ölçütlerini uygulayınız. Hiçbiri geçerli değilse 2 veriniz."
       ],
       "button": "Devam"
     },
@@ -216,10 +216,10 @@
         "The number of requirements in each set and your progress are shown at the top right. When needed, you can go back to previous requirements and change your scores.",
         "To pause or end the session, use the \"Pause / End session\" link at the bottom of the page. You can continue the work you paused from the same browser.",
         "Score only the information stated in the requirement text. Do not make assumptions about the presence or absence of any document, glossary, context, higher-level requirement, or rationale that is not visible. Score every metric even if the context cannot be seen.",
-        "Do not automatically treat expressions such as \"fast\" or \"easy\", which may cause ambiguity, as defects; assess whether they create ambiguity in the requirement.",
         "Do not automatically convert the number of defects into a score; assess the severity of each defect. A single serious defect can be more decisive than several minor ones.",
-        "If the same defect affects more than one metric, assess it separately under each metric.",
-        "Do not score the heading prefix at the start of the requirement, even if it ends with a full stop. In a record with more than one sentence, all sentences are included in the scoring. If the requirement text is truncated, score only the part that can be assessed."
+        "If the same defect affects more than one metric, assess it separately under each metric; a defect under one metric is not automatically a defect under another.",
+        "Do not score the heading prefix at the start of the requirement, even if it ends with a full stop. In a record with more than one sentence, all sentences are included in the scoring. If the requirement text is truncated, score only the part that can be assessed.",
+        "First apply the acceptance items for the metric: do not count an accepted case as a defect for that item. Then check the 0 criteria, then the 1 criteria; if none applies, score 2."
       ],
       "button": "Continue"
     }
