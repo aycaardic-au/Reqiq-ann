@@ -5,6 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: '/Reqiq-ann/',
   plugins: [react()],
-  // index.html: Turkish entry; index2.html: English entry for participants abroad (same application)
-  build: { rolldownOptions: { input: ['index.html', 'index2.html'] } },
+  // index.html: Turkish entry; index-en.html: English entry for participants abroad (same application)
+  build: { rolldownOptions: { input: ['index.html', 'index-en.html'] } },
 })

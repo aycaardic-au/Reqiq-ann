@@ -15,7 +15,7 @@ import { Ended, EndSession, GuideLink, LangToggle, TopBar, type EndChoice } from
  * Annotator flow (D-24):
  * K1 Giriş + Onam → K3 Bilgi formu → K4 Yönerge → K5 Değerlendirme → K6 Set tamamlandı → Teşekkürler
  * Implemented: K1–K6 and Teşekkürler. Texts all from rubric_config (FR-CFG-TXT-001). The interface language, K1 and K2 included, follows
- * the language toggle (default: language of the entry page, index.html Turkish, index2.html English; D-86) and is independent of the requirement language chosen in K3.
+ * the language toggle (default: language of the entry page, index.html Turkish, index-en.html English; D-86) and is independent of the requirement language chosen in K3.
  */
 export default function AnnotatorApp() {
   const [config, setConfig] = useState<RubricContent | null>(null)
