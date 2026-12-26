@@ -92,6 +92,15 @@ code { font-size: .88em; background: var(--surface-2); padding: 1px 6px; border-
 .langtoggle .langsep { color: #c3c9cf; font-size: .8rem; }
 .langtoggle button:focus-visible { outline: 3px solid #9db0ca; outline-offset: 0; }
 
+/* K1 only: larger toggle with full language names, so it is noticed on arrival */
+.langtoggle.prominent { gap: 0; padding: 3px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: var(--shadow); }
+.langtoggle.prominent .langsep { display: none; }
+.langtoggle.prominent button { font-size: .95rem; letter-spacing: 0; padding: 4px 14px; min-height: 32px; color: var(--muted); border-radius: 999px; }
+.langtoggle.prominent button:hover { color: var(--primary-hover); }
+.langtoggle.prominent button[aria-pressed="true"] { background: var(--primary); color: #fff; font-weight: 700; }
+.k1-top { max-width: 1120px; margin: 0 auto; padding: 14px 20px 0; display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.k1-top + .welcome { padding-top: 16px; }
+
 /* K1 welcome + consent */
 .welcome { max-width: 1120px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 36px; align-items: start; }
 .steps { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 10px; }

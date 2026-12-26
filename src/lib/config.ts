@@ -1,3 +1,4 @@
+import { ENTRY_LANG } from './entry'
 import { supabase } from './supabase'
 
 /** Annotator-facing texts (ADD-02 §7). Source: config/ui_texts.json → rubric_config. */
@@ -175,8 +176,9 @@ export interface RubricMetric {
 export interface RubricContent {
   ui_texts_version: string
   app_name: Record<UiLang, string>
-  consent: { tr: ConsentTexts }
-  declined: { tr: DeclinedTexts }
+  /** K1 and K2 follow the language toggle; without 'en' the toggle is not shown on K1. */
+  consent: { tr: ConsentTexts; en?: ConsentTexts }
+  declined: { tr: DeclinedTexts; en?: DeclinedTexts }
   form: { tr: FormTexts; en?: Partial<FormTexts> }
   intro: { tr: IntroTexts; en?: Partial<IntroTexts> }
   annotate: { tr: AnnotateTexts; en?: Partial<AnnotateTexts> }
@@ -242,6 +244,10 @@ export async function loadActiveConfig(): Promise<RubricContent> {
     .single()
   if (error) throw error
   if (!isValid(data?.content)) throw new Error('Active rubric_config lacks UI texts or scoring cards (import config/rubric_v1.4.json)')
+  // The English page never falls back to the Turkish consent form: without the English texts it does not open.
+  if (ENTRY_LANG === 'en' && !(data.content.consent.en?.form_sections && data.content.declined.en)) {
+    throw new Error('Active rubric_config lacks the English consent texts (import config/ui_texts.json, 2.44 or later)')
+  }
   return data.content
 }
 

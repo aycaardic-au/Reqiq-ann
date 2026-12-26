@@ -1,8 +1,13 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { ConsentTexts, DeclinedTexts } from '../lib/config'
 
 /** K1 Giriş + Onam (FR-ONB-002, FR-ONB-005) and K2 Katılmama (NFR-ETH-002). Nothing is stored here. */
-export default function ConsentPage({ t, d, onAgree }: { t: ConsentTexts; d: DeclinedTexts; onAgree: () => void }) {
+export default function ConsentPage({ t, d, top, onAgree }: {
+  t: ConsentTexts; d: DeclinedTexts
+  /** Row above the consent form (language toggle, user guide); not shown on K2. */
+  top?: ReactNode
+  onAgree: () => void
+}) {
   const [choice, setChoice] = useState<'yes' | 'no' | null>(null)
   const [error, setError] = useState(false)
   const [declined, setDeclined] = useState(false)
@@ -28,7 +33,8 @@ export default function ConsentPage({ t, d, onAgree }: { t: ConsentTexts; d: Dec
     onAgree()
   }
 
-  return (
+  return (<>
+    {top && <div className="k1-top">{top}</div>}
     <main className="welcome">
       <div className="wleft">
         <h1>{t.title}</h1>
@@ -64,5 +70,5 @@ export default function ConsentPage({ t, d, onAgree }: { t: ConsentTexts; d: Dec
         <button type="submit" className="btn btn-primary btn-block">{t.start_button}</button>
       </form>
     </main>
-  )
+  </>)
 }

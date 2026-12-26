@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { fill, loadActiveConfig, pickLang, type RubricContent, type UiLang } from '../lib/config'
+import { ENTRY_LANG } from '../lib/entry'
 import { clearLocal, consumeResetHash, INITIAL_FLOW, readFlow, writeFlow, type FlowState } from '../lib/flowState'
 import { createSession, endSession, finishSession, readSession, saveBackground, saveUiLang, withdrawSession } from '../lib/session'
 import ConsentPage from '../screens/ConsentPage'
@@ -8,13 +9,13 @@ import Intro from '../screens/Intro'
 import AnnotateStep from '../screens/AnnotateStep'
 import Briefing from '../screens/Briefing'
 import { BatchComplete, ThankYou } from '../screens/BatchEnd'
-import { Ended, EndSession, GuideLink, TopBar, type EndChoice } from '../screens/SessionChrome'
+import { Ended, EndSession, GuideLink, LangToggle, TopBar, type EndChoice } from '../screens/SessionChrome'
 
 /**
  * Annotator flow (D-24):
  * K1 Giriş + Onam → K3 Bilgi formu → K4 Yönerge → K5 Değerlendirme → K6 Set tamamlandı → Teşekkürler
- * Implemented: K1–K6 and Teşekkürler. Texts all from rubric_config (FR-CFG-TXT-001). K1 and K2 are Turkish; from K3 on the interface
- * language follows the top-bar toggle (default Turkish, D-86) and is independent of the requirement language chosen in K3.
+ * Implemented: K1–K6 and Teşekkürler. Texts all from rubric_config (FR-CFG-TXT-001). The interface language, K1 and K2 included, follows
+ * the language toggle (default: language of the entry page, index.html Turkish, index2.html English; D-86) and is independent of the requirement language chosen in K3.
  */
 export default function AnnotatorApp() {
   const [config, setConfig] = useState<RubricContent | null>(null)
@@ -24,6 +25,8 @@ export default function AnnotatorApp() {
   const [flow, setFlow] = useState<FlowState>(() => {
     if (consumeResetHash()) return INITIAL_FLOW // /#/reset: start again at K1 (FR-SES-010)
     const f = readFlow()
+    // Consent given on the other entry page but no session yet: show the consent form of this page.
+    if (f.step === 'form' && !readSession() && (f.entry ?? 'tr') !== ENTRY_LANG) return INITIAL_FLOW
     // Steps after the form need the stored session; without it, start again (FR-SES-004).
     return f.step !== 'consent' && f.step !== 'form' && !readSession() ? INITIAL_FLOW : f
   })
@@ -58,11 +61,9 @@ export default function AnnotatorApp() {
 
   useEffect(() => {
     if (!config) return
-    // K1 and K2 are Turkish regardless of the toggle
-    const shownLang: UiLang = flow.step === 'consent' ? 'tr' : uiLang
-    document.documentElement.lang = shownLang
-    document.title = config.app_name[shownLang]
-  }, [config, uiLang, flow.step])
+    document.documentElement.lang = uiLang
+    document.title = config.app_name[uiLang]
+  }, [config, uiLang])
 
   const update = (s: FlowState) => {
     writeFlow(s)
@@ -90,7 +91,7 @@ export default function AnnotatorApp() {
   const changeUiLang = (l: UiLang) => {
     if (l === uiLang) return
     const s = { ...flow, uiLang: l }
-    writeFlow(s)
+    if (flow.step !== 'consent') writeFlow(s) // K1: not stored, so each entry page opens in its own language
     setFlow(s)
     const sid = readSession()?.session_id
     if (sid) saveUiLang(sid, l) // best effort; no effect on the flow when it fails
@@ -112,7 +113,15 @@ export default function AnnotatorApp() {
 
   switch (flow.step) {
     case 'consent':
-      return <><GuideLink floating wide uiLang="tr" /><ConsentPage t={config.consent.tr} d={config.declined.tr} onAgree={() => update({ ...flow, step: 'form' })} /></>
+      // key: a language change starts K1 again, so consent is always given on the text that is shown
+      return (
+        <ConsentPage key={uiLang} t={pick(config.consent)} d={pick(config.declined)}
+          top={<>
+            {config.consent.en && config.declined.en && <LangToggle prominent value={uiLang} onChange={changeUiLang} />}
+            <GuideLink uiLang={uiLang} />
+          </>}
+          onAgree={() => update({ ...flow, step: 'form', uiLang, entry: ENTRY_LANG, consentLang: config.consent.en ? uiLang : 'tr' })} />
+      )
     case 'form':
       return (
         <>
@@ -121,10 +130,11 @@ export default function AnnotatorApp() {
             t={pick(config.form)}
             c={common}
             onSubmit={async (lang, background) => {
-              const s = await createSession(lang, config.ui_texts_version)
+              // Consent version records which consent text was accepted: "2.44" Turkish, "2.44-EN" English
+              const s = await createSession(lang, flow.consentLang === 'en' ? `${config.ui_texts_version}-EN` : config.ui_texts_version)
               await saveBackground(s.session_id, background)
               saveUiLang(s.session_id, uiLang) // best effort (migration 0044)
-              update({ step: 'intro', language: lang, uiLang })
+              update({ step: 'intro', language: lang, uiLang, entry: flow.entry, consentLang: flow.consentLang })
             }}
           />
           {end}

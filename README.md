@@ -29,6 +29,14 @@ supabase/migrations/         0001–0046, forward-only, run in order in the Supa
                              (0036 was never applied; 0037 supersedes it)
 ```
 
+## Entry pages
+- `index.html` (`…/Reqiq-ann/`) opens in Turkish; `index2.html` (`…/Reqiq-ann/index2.html`) opens in English, for participants abroad.
+  Both load the same application (`src/lib/entry.ts`). The first screen (K1) has a larger Türkçe | English toggle; the consent form
+  follows it, and a language change clears the consent choice.
+- Consent version stored with the session: `2.44` for the Turkish form, `2.44-EN` for the English form.
+- English consent texts: `consent.en`, `declined.en` in `ui_texts.json` (2.44 or later). Without them in the active configuration
+  the K1 toggle is hidden and `index2.html` does not open: import `ui_texts.json` before deploying.
+
 ## Local development
 ```bash
 npm ci

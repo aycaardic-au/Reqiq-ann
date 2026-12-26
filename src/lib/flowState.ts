@@ -1,4 +1,5 @@
 import type { LanguagePref, UiLang } from './config'
+import { ENTRY_LANG } from './entry'
 
 /**
  * Flow progress kept in localStorage (D-24):
@@ -12,14 +13,18 @@ export interface BatchSummary { batchCount: number; batchNumber?: number; total:
 export interface FlowState {
   step: Step
   language: LanguagePref | null
-  /** Interface language from the top-bar toggle; missing = Turkish (D-86). */
+  /** Interface language from the toggle; missing = Turkish (D-86). */
   uiLang?: UiLang
+  /** Entry page on which consent was given; missing = Turkish page. */
+  entry?: UiLang
+  /** Language of the consent form that was accepted; missing = Turkish. */
+  consentLang?: UiLang
   summary?: BatchSummary
 }
 
 const KEY = 'reqiq_ann_flow'
 const STEPS: Step[] = ['consent', 'form', 'intro', 'briefing', 'annotate', 'batch_complete', 'thankyou']
-export const INITIAL_FLOW: FlowState = { step: 'consent', language: null }
+export const INITIAL_FLOW: FlowState = { step: 'consent', language: null, uiLang: ENTRY_LANG }
 
 export function readFlow(): FlowState {
   try {

@@ -1,6 +1,6 @@
 {
-  "_comment": "Single source of all annotator-facing screen texts (ADD-02 §7). K1 and K2 are Turkish; from the information form on the interface language follows the top-bar toggle (default Turkish, D-86); 'en' blocks are optional and missing English keys fall back to Turkish. Edit here, then run: python scripts/build_ui_texts_sql.py --out <file>.sql and run the SQL in Supabase SQL Editor. Drafts until advisor and ethics approval (NFR-ETH-001).",
-  "ui_texts_version": "2.43",
+  "_comment": "Single source of all annotator-facing screen texts (ADD-02 §7). K1 and K2 are Turkish on index.html and English on index2.html (consent.en, declined.en); from the information form on the interface language follows the top-bar toggle (default Turkish, D-86); 'en' blocks are optional and missing English keys fall back to Turkish. Edit here, then run: python scripts/build_ui_texts_sql.py --out <file>.sql and run the SQL in Supabase SQL Editor. Drafts until advisor and ethics approval (NFR-ETH-001).",
+  "ui_texts_version": "2.44",
   "app_name": {
     "en": "Requirements Quality Metrics Evaluation Survey",
     "tr": "Gereksinim Kalite Metrikleri Değerlendirme Araştırması"
@@ -58,7 +58,7 @@
         {
           "heading": "Araştırmaya Dahil Olacak Toplam Gönüllü Sayısı",
           "paragraphs": [
-            "Araştırmaya, gereksinim mühendisliği, sistem mühendisliği veya yazılım mühendisliği konusunda iş deneyimi olan ya da bu konuyu okulda öğrenmiş bireyler arasından toplam 60 gönüllü dahil edilmesi planlanmaktadır."
+            "Araştırmaya, gereksinim mühendisliği, sistem mühendisliği veya yazılım mühendisliği konusunda iş deneyimi olan ya da bu konuyu okulda öğrenmiş bireyler arasından toplam 140 gönüllü dahil edilmesi planlanmaktadır."
           ]
         },
         {
@@ -75,6 +75,64 @@
       "decline": "Katılmak istemiyorum.",
       "start_button": "Başla",
       "choice_required": "Devam etmek için bir seçenek işaretleyiniz."
+    },
+    "en": {
+      "title": "Requirements Quality Metrics Evaluation Survey",
+      "lede": "This study aims to score the quality of the sentences in written requirement specifications against six criteria.",
+      "steps": [],
+      "form_title": "Informed Consent Form",
+      "form_sections": [
+        {
+          "heading": "",
+          "paragraphs": [
+            "Dear volunteer,",
+            "You are invited to take part in the thesis study titled “Automated Quality Assessment of Requirement Specifications Using Large Language Models”, conducted within the Master’s Program with Thesis in Artificial Intelligence Technologies at the Graduate School of Natural and Applied Sciences, Ankara University. Only volunteers who are at least 18 years old can take part in this study. Before you agree to take part, you need to understand the purpose of the study and make your decision freely on the basis of this information."
+          ]
+        },
+        {
+          "heading": "Purpose and Scope of the Study",
+          "paragraphs": [
+            "The purpose of this study is to score the quality of the sentences in written requirement specifications against six criteria (Appropriate, Unambiguous, Complete, Singular, Verifiable and Conforming). The labelled data produced from these scores will be used in the later stages of the thesis to train small language models that run on local computers. The requirement quality metrics and criteria were prepared using ISO/IEC/IEEE 29148:2018, NASA SP-2016-6105 Rev 2, MIL-STD-961E (Change 5) and the INCOSE Guide for Writing Requirements.",
+            "The requirements you are asked to score are taken from the publicly available Promise+ dataset. You are expected to evaluate the English requirements, or their Turkish counterparts obtained by translation, according to the given scoring criteria (with a score of 0, 1 or 2). The technical information you will need is given on the following pages."
+          ]
+        },
+        {
+          "heading": "Time Required from Participants",
+          "paragraphs": [
+            "Volunteers are expected first to complete the Participant Information Form and then to complete at least 1 set (20 requirements) in the online evaluation tool. Each set is expected to take 25–45 minutes, depending on the participant’s experience in this field. You can pause the evaluation at any time and continue later using the same browser."
+          ]
+        },
+        {
+          "heading": "Voluntary Participation",
+          "paragraphs": [
+            "Taking part in this study is entirely voluntary. You have the right not to take part, to leave the study at any time after joining, or to end the session. You will not face any negative consequences if you refuse to take part or leave the study before completing it.",
+            "You will not be charged any fee for taking part in this study, and you will not be paid for your participation. The information obtained will be used for scientific research. Personal information such as your name, student number or e-mail address will not be recorded.",
+            "Taking part in this study depends entirely on your own wish. If you want to withdraw from the study, you can use the “End the session and delete my answers” option; in that case, all your data recorded in that session are deleted immediately and irreversibly. A deleted session is not included in the analyses; only the session ID and a record that the data were deleted are kept. The information obtained from you will be kept confidential and stored in encrypted form, and your identity will not be disclosed in publications or presentations. Participant data will be deleted 1 year after the thesis defence and the publications arising from this thesis are completed."
+          ]
+        },
+        {
+          "heading": "Recorded Data",
+          "paragraphs": [
+            "Only the following data are recorded in the study: session ID, rater code, session times, evaluation language and participant type; depending on the participant type, and optionally, your role at work, range of years of work experience, level of study, year of undergraduate study and school / department; the scores you give, your explanatory notes, if any, the time spent on evaluating each requirement, the time for which the metric explanations are displayed, the answers given to attention questions, and the consistency and speed indicators calculated from these answers; error records (browser information, error message); and any optional comments written on the thank-you screen.",
+            "No audio or video will be recorded.",
+            "Please do not write your name or contact information in the free-text fields of the information form, such as “Other” and “School / Department”. Optional multiple-choice questions and text fields can be left blank. Your session ID will be shown to you on the screen at the end of the evaluation.",
+            "The application code will be hosted on GitHub. The data recorded by the application will be stored in encrypted form on Supabase, outside Türkiye (in the European Union, eu-west-1 region, Ireland), and will be accessible only to the research team."
+          ]
+        },
+        {
+          "heading": "Volunteer Consent",
+          "paragraphs": [
+            "I have read the information in the Informed Consent Form, I agree to take part in the study voluntarily, and I declare that I am at least 18 years old.",
+            "Under these conditions, I declare that I accept, of my own free will and without any pressure or coercion, that the information obtained in the study may be used for scientific purposes and may be presented and published, provided that the confidentiality rules are followed."
+          ]
+        }
+      ],
+      "contact": "If you have any questions about the study, you can contact Ayca ARDIÇ (ayca.ardic@ankara.edu.tr), Burak Taha YAMAN (buraktahayaman@gmail.com) or the thesis advisor, Dr. Rukiye SAVRAN KIZILTEPE (rukiyekiziltepe@ankara.edu.tr).",
+      "choice_title": "Volunteer Consent",
+      "agree": "I have read the information in the Informed Consent Form, I agree to take part in the study voluntarily, and I declare that I am at least 18 years old.",
+      "decline": "I do not want to take part.",
+      "start_button": "Start",
+      "choice_required": "Please select an option to continue."
     }
   },
   "declined": {
@@ -82,6 +140,11 @@
       "title": "Teşekkür ederiz",
       "body": "Araştırmaya katılmamayı seçtiniz. Hiçbir yanıtınız kaydedilmedi.",
       "button": "Başa dön"
+    },
+    "en": {
+      "title": "Thank you",
+      "body": "You have chosen not to take part in the study. None of your answers have been recorded.",
+      "button": "Back to start"
     }
   },
   "form": {

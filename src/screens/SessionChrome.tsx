@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { CommonTexts, SessionBarTexts, UiLang } from '../lib/config'
 
-/** Interface-language toggle (28 Nov 2026, item 6): Türkçe | English. Not shown on K1 and K2. */
-export function LangToggle({ value, onChange }: { value: UiLang; onChange: (l: UiLang) => void }) {
+/**
+ * Interface-language toggle (28 Nov 2026, item 6): TR | EN in the top bar.
+ * prominent: larger, with full language names, for the first screen (K1; 26 Dec 2026).
+ */
+export function LangToggle({ value, onChange, prominent = false }: { value: UiLang; onChange: (l: UiLang) => void; prominent?: boolean }) {
   return (
-    <div className="langtoggle" role="group" aria-label="Arayüz dili / Interface language">
-      <button type="button" lang="tr" aria-pressed={value === 'tr'} aria-label="TR – Türkçe" onClick={() => onChange('tr')}>TR</button>
+    <div className={`langtoggle${prominent ? ' prominent' : ''}`} role="group" aria-label="Arayüz dili / Interface language">
+      <button type="button" lang="tr" aria-pressed={value === 'tr'} aria-label="TR – Türkçe" onClick={() => onChange('tr')}>{prominent ? 'Türkçe' : 'TR'}</button>
       <span className="langsep" aria-hidden="true">|</span>
-      <button type="button" lang="en" aria-pressed={value === 'en'} aria-label="EN – English" onClick={() => onChange('en')}>EN</button>
+      <button type="button" lang="en" aria-pressed={value === 'en'} aria-label="EN – English" onClick={() => onChange('en')}>{prominent ? 'English' : 'EN'}</button>
     </div>
   )
 }
