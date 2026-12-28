@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminDb, fetchAll } from '../lib/adminClient'
 import { Bars, Stacked } from './Charts'
-import type { Ses, Sc, Item } from './exportData'
+import type { Ses, Sc, Item, Req } from './exportData'
 import { A, PROFILE_LABELS } from './texts'
 
 interface Dash {
@@ -25,23 +25,40 @@ export default function Dashboard({ tick }: { tick: number }) {
   const [st, setSt] = useState<{ ended: number; withdrawn: number; strategy: string; config_version: string; flag_consistency: number; flag_speed: number; client_errors_24h: number } | null>(null)
   const [err, setErr] = useState('')
   const [ses, setSes] = useState<Ses[] | null>(null)
-  const [langCnt, setLangCnt] = useState<{ TR: number; EN: number } | null>(null)
+  const [perSet, setPerSet] = useState<number | null>(null) // work items per set, without attention checks
+  const [cov, setCov] = useState<{ n: number; TR: number; EN: number }[] | null>(null)
   useEffect(() => {
     fetchAll<Ses>('sessions', 'created_at').then(setSes).catch(() => setSes(null))
-    // Distinct requirements scored per requirement language (attention-check copies and excluded sessions left out).
-    Promise.all([fetchAll<Ses>('sessions', 'created_at'), fetchAll<Item>('batch_items', 'batch_item_id'), fetchAll<Sc>('scores', 'score_id')])
-      .then(([ss, its, sc]) => {
+    // Raters per requirement (attention-check copies and excluded sessions left out).
+    Promise.all([fetchAll<Ses>('sessions', 'created_at'), fetchAll<Item>('batch_items', 'batch_item_id'), fetchAll<Sc>('scores', 'score_id'),
+      fetchAll<Req>('requirements', 'req_id')])
+      .then(([ss, its, sc, reqs]) => {
         const out = new Set(ss.filter((x) => x.excluded).map((x) => x.session_id))
         const att = new Set(its.filter((i) => i.is_attention_check).map((i) => i.batch_item_id))
-        const tr = new Set<string>(), en = new Set<string>()
+        const raters = new Map<string, Set<string>>() // req_id -> sessions that scored it (same rule as req_score_sessions)
         for (const r of sc) {
           if (out.has(r.session_id) || att.has(r.batch_item_id)) continue
-          if (r.annotation_language === 'TR') tr.add(r.req_id); else if (r.annotation_language === 'EN') en.add(r.req_id)
+          let q = raters.get(r.req_id)
+          if (!q) { q = new Set(); raters.set(r.req_id, q) }
+          q.add(r.session_id)
         }
-        setLangCnt({ TR: tr.size, EN: en.size })
-      }).catch(() => setLangCnt(null))
+        // Eligible requirements by exact number of raters, split by requirement language (28 Dec 2026)
+        const by = new Map<number, { n: number; TR: number; EN: number }>()
+        for (const q of reqs) {
+          if (!q.eligible || (q.language_tag !== 'TR' && q.language_tag !== 'EN')) continue
+          const n = raters.get(q.req_id)?.size ?? 0
+          const row = by.get(n) ?? { n, TR: 0, EN: 0 }
+          row[q.language_tag] += 1
+          by.set(n, row)
+        }
+        setCov([...by.values()].sort((a, b) => a.n - b.n))
+      }).catch(() => setCov(null))
     adminDb!.rpc('admin_dashboard').then(({ data, error }) => {
       if (error) setErr(error.message); else setD(data as Dash)
+    })
+    adminDb!.from('app_config').select('batch_size, attention_check_count').eq('id', 1).single().then(({ data }) => {
+      const n = data ? Number(data.batch_size) - Number(data.attention_check_count) : 0
+      setPerSet(n > 0 ? n : null)
     })
     adminDb!.rpc('admin_status').then(({ data }) => setSt(data as typeof st))
   }, [tick])
@@ -50,15 +67,21 @@ export default function Dashboard({ tick }: { tick: number }) {
 
   const reqTotal = Object.values(d.requirements).reduce((a, b) => a + b, 0)
   const covKeys = Object.keys(d.coverage).filter((k) => k !== 'target').sort((a, b) => Number(a) - Number(b))
+  // Still needed to reach the coverage target, per requirement language. Sets are a minimum: every set must be full and complete.
+  const need = (l: 'TR' | 'EN') => (cov ?? []).filter((c) => c.n < d.coverage_target)
+    .reduce((a, c) => ({ reqs: a.reqs + c[l], missing: a.missing + c[l] * (d.coverage_target - c.n) }), { reqs: 0, missing: 0 })
+  const left = cov ? { TR: need('TR'), EN: need('EN') } : null
+  const sets = (missing: number) => (perSet ? Math.ceil(missing / perSet) : '—')
   return (
     <div className="dash">
       <div className="tiles">
         <Tile label="Oturum (bilgi formunu gönderen)" value={d.sessions} />
         <Tile label="Puan veren oturum" value={d.sessions_scored} />
         <Tile label="En az bir seti bitiren" value={d.sessions_batch_done} />
-        <Tile label="Tamamlanan set" value={`${d.batches_done} / ${d.batches}`} />
+        <Tile label="Tamamlanan set / Açılan set" value={`${d.batches_done} / ${d.batches}`} />
         <Tile label="Puanlanan öğe (gereksinim × oturum)" value={d.items_scored} />
-        <Tile label="Puanlanan gereksinim (farklı): Türkçe / İngilizce" value={langCnt ? `${langCnt.TR} / ${langCnt.EN}` : '—'} />
+        <Tile label={`Hedefe (${d.coverage_target} puan) ulaşmayan gereksinim: Türkçe / İngilizce`} value={left ? `${left.TR.reqs} / ${left.EN.reqs}` : '—'} />
+        <Tile label="Hedef için gereken en az set: Türkçe / İngilizce" value={left && perSet ? `${sets(left.TR.missing)} / ${sets(left.EN.missing)}` : '—'} />
         <Tile label="Ortanca süre / öğe" value={d.median_seconds == null ? '—' : `${Math.round(d.median_seconds)} sn`} />
         <Tile label={`Kapsama hedefine (${d.coverage_target}) ulaşan gereksinim`} value={`${d.coverage.target ?? 0} / ${reqTotal}`} />
         <Tile label="Dışlanan oturum" value={d.sessions_excluded} />
@@ -73,8 +96,34 @@ export default function Dashboard({ tick }: { tick: number }) {
         <section className="panel">
           <h2>Kaç gereksinim kaç kez puanlandı</h2>
           <p className="muted">Farklı oturum sayısına göre gereksinim sayısı (dikkat soruları ve dışlanan oturumlar hariç).</p>
-          <Bars rows={[...covKeys.map((k) => ({ label: `${k} kez`, value: d.coverage[k] })),
-            ...(d.coverage.target ? [{ label: `≥ ${d.coverage_target} kez`, value: d.coverage.target }] : [])]} />
+          {cov ? (
+            <>
+              <Bars rows={cov.map((c) => ({ label: `${c.n} kez${c.n === d.coverage_target ? ' (hedef)' : ''}`, value: c.TR + c.EN }))} />
+              <table className="tbl mt">
+                <thead><tr><th>Puan sayısı</th><th>Türkçe</th><th>İngilizce</th><th>Toplam</th></tr></thead>
+                <tbody>
+                  {cov.map((c) => <tr key={c.n}><td>{c.n} kez</td><td>{c.TR}</td><td>{c.EN}</td><td>{c.TR + c.EN}</td></tr>)}
+                </tbody>
+              </table>
+              {left && (
+                <>
+                  <h2 className="mt">Hedefe ({d.coverage_target} puan) kalan</h2>
+                  <table className="tbl">
+                    <thead><tr><th></th><th>Türkçe</th><th>İngilizce</th><th>Toplam</th></tr></thead>
+                    <tbody>
+                      <tr><td>Hedefe ulaşmayan gereksinim</td><td>{left.TR.reqs}</td><td>{left.EN.reqs}</td><td>{left.TR.reqs + left.EN.reqs}</td></tr>
+                      <tr><td>Eksik puan</td><td>{left.TR.missing}</td><td>{left.EN.missing}</td><td>{left.TR.missing + left.EN.missing}</td></tr>
+                      <tr><td>Gereken en az set</td><td>{sets(left.TR.missing)}</td><td>{sets(left.EN.missing)}</td><td>{sets(left.TR.missing + left.EN.missing)}</td></tr>
+                    </tbody>
+                  </table>
+                  {perSet && <p className="muted">Bir sette {perSet} gereksinim var (dikkat soruları hariç). Yarım kalan setler nedeniyle gerçek sayı daha yüksek olur. "Her iki dil" setleri iki dile de katkı verdiği için toplam, iki dilin toplamından küçük olabilir.</p>}
+                </>
+              )}
+            </>
+          ) : (
+            <Bars rows={[...covKeys.map((k) => ({ label: `${k} kez`, value: d.coverage[k] })),
+              ...(d.coverage.target ? [{ label: `≥ ${d.coverage_target} kez`, value: d.coverage.target }] : [])]} />
+          )}
         </section>
         <section className="panel">
           <h2>Metrik başına puan dağılımı</h2>
